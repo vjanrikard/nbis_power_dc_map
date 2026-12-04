@@ -22,6 +22,12 @@ consistent so `analysts.json` updates stay easy.
 
 <!-- ═══ NEW ENTRIES BELOW THIS LINE — PREPEND ABOVE THE SEED BLOCK ═══ -->
 
+## 2026-12-03 — Rosenblatt Securities — Reiterates — $304 (no change vs prev $304) — Buy
+
+**Analyst:** John McPeake. **Source:** [TipRanks – Why Is Nebius Stock Climbing Today, December 3?](https://www.tipranks.com/news/why-is-nebius-stock-climbing-today-december-3) · scan 2026-12-04 (datePublished 2026-12-03T17:37Z). Also: [GuruFocus – NBIS Maintained Buy by Rosenblatt, Price Target Held at $304](https://www.gurufocus.com/news/9237479/nbis-maintained-buy-by-rosenblatt-price-target-held-at-304), [MarketBeat – Nebius Group's (NBIS) Buy Rating Reaffirmed at Rosenblatt Securities](https://www.marketbeat.com/instant-alerts/analyst-nebius-groups-nbis-buy-rating-reaffirmed-at-rosenblatt-securities-2026-12-03/) (page not opened, 403).
+
+After meeting Nebius management, Rosenblatt held Buy and $304 (~168% upside), calling the Vineland, NJ (Microsoft) delay temporary, driven by power-capacity talks and a switch to Bloom Energy fuel cells rather than a cancellation, and saying 2027 capex is "substantially covered" by an expected $17–20B in customer prepayments; shares rose ~14% to ~$116 intraday. Matches `analysts.json` ratings[] (Rosenblatt $304, 2026-10-07): only the date would update.
+
 ## 2026-11-23 — Freedom Broker (Freedom Capital Markets) — Reiterates — $314 (no change vs prev $314) — Buy
 
 **Analyst:** n/a (not named in source). **Source:** [TheFly via TipRanks – Nebius stock drop presents buying opportunity, says Freedom Broker](https://www.tipranks.com/news/the-fly/nebius-stock-drop-presents-buying-opportunity-says-freedom-broker-thefly-news) · scan 2026-11-24 (datePublished 2026-11-23T19:35Z). Also: [GuruFocus – NBIS Maintains Rating by Freedom Capital Markets -- Target at $314](https://gurufocus.com/news/9215637/nbis-maintains-rating-by-freedom-capital-markets-target-at-314) (page not opened, 403).
