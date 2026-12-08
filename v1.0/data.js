@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════
 // Nebius Power DC Map — Data v1.0
 // Updated: 2026-12-08
-// 20 sites, sorted by MW descending (largest first)
+// 27 sites, sorted by MW descending (largest first)
 // Regions: Americas / Europe / Middle East / APAC
 // Each site: id, name, lat, lng, status, mw, region, chips,
 //            partner, delivery, online, note, desc, risk, riskReason, sources
@@ -42,10 +42,10 @@ const SITES = [
     // [2026-10-20] Phase 1 2028 -> 2027: Nebius Q1 2026 shareholder letter (2026-05-13) says Missouri operational in 2027 (no quarter given);
     //   Q2 2026 letter (SEC 6-K ex99-2, 2026-08-12) lists Missouri with capacity coming online through 2027. Source: https://assets.nebius.com/assets/aa1bc2e6-df83-40cd-a6a2-95e7cda3d16c/Nebius%20SHL_Q1%202026.pdf
     delivery: "2027", online: "2027 (first operations, per Nebius Q1 2026 shareholder letter; quarter not given)",
-    note: "Eastgate 398-acre; 250 MW Oct 2027 → 1.1 GW Dec 2029; city moratorium Jul 2026 (Nebius excluded); GUARD Alliance TRO hearing Oct 22 2026 9 a.m. CT",
-    desc: "Largest US AI factory. Council approval Mar 3 2026, groundbreaking May 12 2026. 398-acre Eastgate Commerce Center, 10 buildings. IPP power plant: 250 MW Oct 2027 → 1.1 GW Dec 2029. Jul 7 2026: City Council voted 7-0 for a 6-month moratorium on NEW data center approvals — Nebius construction continues unaffected, but zoning reclassification (>2.5 MW = special use permit) is under review. Power (city FAQ): IPP Blue Valley plant initial phase 200 MW, +600 MW when fully operational (>=800 MW needed; city Dec 8 2025 presentation cited a 225 MW initial generator estimate - secondary source). KC Star (Jan 28 2026): Blue Valley reopens Oct 2027; bridge power via city pass-through contracts reimbursed by Nebius - NextEra ~$10.7M (Jun 2026-May 2027) and Evergy ~$5.6M (Jun-Nov 2027). The 180-day moratorium (from Jul 6 2026, i.e. to ~Jan 2 2027) explicitly excludes Nebius. Politics: Apr 7 2026 voters ousted two at-large council members who backed the tax abatement (McCandless, Fears); Sep 1 2026 District 1 Councilman John Perkins was recalled (~68%). Legal: Independence GUARD Alliance suit (filed Aug 2026) vs the city, Missouri ADC Holdings (Nebius) and IPP; hearing on TRO + motion to dismiss Oct 22 2026, 9 a.m., Eastern Jackson County Courthouse (a TRO could carry a bond).",
+    note: "Eastgate 398-acre; 1.2 GW campus design (nebius.com/independence) vs 1.1 GW under contract (Nebius Q3 letter 2026-11-12) - map keeps 1,200 MW design; 250 MW Oct 2027 → 1.1 GW Dec 2029; city moratorium Jul 2026 (Nebius excluded, to ~Jan 2 2027); Oct 22 2026 TRO hearing: request reportedly withdrawn, suit continues, no halt ordered (The Examiner 2026-10-31 via Fjord Journal 2026-11-16 - UVERIFISERT)",
+    desc: "Largest US AI factory. Council approval Mar 3 2026, groundbreaking May 12 2026. 398-acre Eastgate Commerce Center, 10 buildings. IPP power plant: 250 MW Oct 2027 → 1.1 GW Dec 2029. Jul 7 2026: City Council voted 7-0 for a 6-month moratorium on NEW data center approvals — Nebius construction continues unaffected, but zoning reclassification (>2.5 MW = special use permit) is under review. Power (city FAQ): IPP Blue Valley plant initial phase 200 MW, +600 MW when fully operational (>=800 MW needed; city Dec 8 2025 presentation cited a 225 MW initial generator estimate - secondary source). KC Star (Jan 28 2026): Blue Valley reopens Oct 2027; bridge power via city pass-through contracts reimbursed by Nebius - NextEra ~$10.7M (Jun 2026-May 2027) and Evergy ~$5.6M (Jun-Nov 2027). The 180-day moratorium (from Jul 6 2026, i.e. to ~Jan 2 2027) explicitly excludes Nebius. Politics: Apr 7 2026 voters ousted two at-large council members who backed the tax abatement (McCandless, Fears); Sep 1 2026 District 1 Councilman John Perkins was recalled (~68%). Legal: Independence GUARD Alliance suit (filed Aug 2026) vs the city, Missouri ADC Holdings (Nebius) and IPP; hearing on TRO + motion to dismiss Oct 22 2026, 9 a.m., Eastern Jackson County Courthouse (a TRO could carry a bond). Update 2026-12-08: Nebius Q3 shareholder letter (SEC 6-K, 2026-11-12): '300 MW expansion in Missouri, where we now have 1.1 GW site under contract'; Missouri expected to deploy capacity in 2027. Map keeps 1,200 MW (campus design per nebius.com/independence); 1.1 GW is the contracted figure. TRO: residents reportedly withdrew their TRO request while the underlying suit continues (The Examiner 2026-10-31 via Fjord Journal 2026-11-16 - UVERIFISERT; court filing not retrieved). No halt ordered as of 2026-12-08.",
     risk: "HIGH",
-    riskReason: "Largest single CapEx commitment ($10.6B/yr 2028-2030); greenfield IPP power plant scaling 250 MW → 1.1 GW from scratch by 2029. Rising local opposition: Jul 2026 city moratorium on new DC approvals, Independence Guard Alliance threatening legal action — Vineland-style community-risk pattern. Oct 2026: GUARD Alliance TRO hearing Oct 22 could pause construction; 2 pro-abatement council members ousted (Apr 2026) + 1 recalled (Sep 2026).",
+    riskReason: "Largest single CapEx commitment ($10.6B/yr 2028-2030); greenfield IPP power plant scaling 250 MW → 1.1 GW from scratch by 2029. Rising local opposition: Jul 2026 city moratorium on new DC approvals, Independence Guard Alliance threatening legal action — Vineland-style community-risk pattern. Oct 22 2026 GUARD Alliance TRO hearing: request reportedly withdrawn, underlying suit continues, no halt ordered (secondary, UVERIFISERT); 2 pro-abatement council members ousted (Apr 2026) + 1 recalled (Sep 2026).",
     sources: [
       "https://nebius.com/newsroom/nebius-secures-approval-for-its-first-gigawatt-scale-ai-factory",
       "https://www.datacenterdynamics.com/en/news/nebius-plans-800mw-data-center-campus-in-kansas-city-missouri/",
@@ -56,20 +56,27 @@ const SITES = [
       "https://www.govtech.com/artificial-intelligence/independence-mo-to-reopen-old-power-plant-for-ai-data-center",
       "https://www.kcur.org/politics-elections-and-government/2026-04-09/after-these-independence-councilmembers-supported-an-ai-data-center-voters-ousted-them",
       "https://www.kshb.com/news/local-news/independence-mo-councilman-recalled-by-voters-in-his-district-after-his-vote-for-data-center-tax-incentives",
-      "https://fjordjournal.com/projects/nebius-independence/"
+      "https://fjordjournal.com/projects/nebius-independence/",
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+      "https://nebius.com/independence",
+      "https://northwiseproject.com/research/nbis-stock-independence-mo-data-center"
     ]
   },
-  { id: 20, name: "Pennsylvania, USA", lat: 40.2732, lng: -76.8867,
+  { id: 20, name: "Highridge, Pennsylvania (Schuylkill Co.)", lat: 40.78, lng: -76.26,
     status: "planned", mw: 1200, region: "Americas",
-    chips: ["TBD"], partner: "TBD (Meta/Microsoft named as customers/financing)",
-    delivery: "2027-EOY (lights-up)", online: "End 2027: 250-350 MW",
-    note: "Announced May 13-14 2026; 2nd US GW-campus; +300 MW/yr to 1.2 GW; site undisclosed",
-    desc: "Second US gigawatt-scale campus. Up to 1.2 GW secured power and land, announced May 13-14 2026. Lights-up end of 2027 with 250-350 MW, then ~300 MW added per year up to 1.2 GW. Exact site/county not yet disclosed. Note: Bloom Energy SOFC deal (May 21 2026, up to 328 MW behind-the-meter at an undisclosed US site) may be linked to this or another US site.",
+    chips: ["TBD"], partner: "Self-owned (Nebius); power: PPL Electric Utilities ESA",
+    delivery: "2027-EOY (260 MW)", online: "EOY 2027: 260 MW (Nebius PA page); 660 MW early 2029; 1,000+ MW EOY 2029",
+    note: "Highridge Business Park, Butler Twp, Schuylkill Co. (named on nebius.com/schuylkillcountypa, read 2026-12-08); ~600 acres; PPL energy service agreement; 260 MW EOY 2027 → 660 MW early 2029 → 1,000+ MW EOY 2029; land $187.5M closed May 1 2026 (DCD 2026-07-27); Q3 call 2026-11-12: PA 'probably contributing to future revenues' - revenue may come after 2027; coordinates approximate (near Frackville)",
+    desc: "Second US gigawatt-scale campus. Up to 1.2 GW secured power and land, announced May 13-14 2026. Lights-up end of 2027 with 250-350 MW, then ~300 MW added per year up to 1.2 GW. Exact site/county not disclosed at announcement; site later named as Highridge Business Park, Schuylkill County (see update below). Note: Bloom Energy SOFC deal (May 21 2026, up to 328 MW behind-the-meter at an undisclosed US site) may be linked to this or another US site. Update 2026-12-08: site named by Nebius as Highridge Business Park (I-81 / Gordon Mountain Road), Butler Township, Schuylkill County - first phase 260 MW expected operational by October 2027 / end of 2027, 660 MW early 2029, more than 1 GW by end of 2029 (nebius.com/schuylkillcountypa; DCD 2026-07-27). Dedicated energy service agreement with PPL. Pennsylvania DEP permits under review as of 2026-11-18 (Northwise, secondary). Map coordinates are approximate.",
     risk: "MEDIUM",
-    riskReason: "Early-stage: site, power source and investment not disclosed. Part of raised $20-25B 2026 CapEx plan.",
+    riskReason: "Early-stage: site named (Highridge) and PPL ESA announced Jul 2026, but DEP permits still under review (Northwise 2026-11-18, secondary); first 260 MW targeted EOY 2027; Q3 call hints revenue contribution may come after 2027. CapEx 2026 guidance ~$27B, above the earlier $20-25B range (Q3 letter 2026-11-12).",
     sources: [
       "https://www.datacenterdynamics.com/en/news/nebius-plans-second-us-gigawatt-scale-data-center-campus-in-pennsylvania/",
-      "https://www.theaiconsultingnetwork.com/blog/nebius-pennsylvania-1-2gw-ai-data-center-cre-investors-2026"
+      "https://www.theaiconsultingnetwork.com/blog/nebius-pennsylvania-1-2gw-ai-data-center-cre-investors-2026",
+      "https://nebius.com/schuylkillcountypa",
+      "https://www.datacenterdynamics.com/en/news/nebius-details-plans-for-12gw-data-center-campus-in-pennsylvania/",
+      "https://northwiseproject.com/research/nebius-pennsylvania",
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm"
     ]
   },
   { id: 8, name: "Lappeenranta, Finland", lat: 61.0587, lng: 28.1887,
@@ -90,11 +97,11 @@ const SITES = [
     // [2026-10-19] mw 400 -> 300: site designed for ~300 MW per Vineland Planning Board minutes 2026-08-17 (applicant testimony), WHYY 2026-08-18, nj.com 2026-08-18
     status: "construction", mw: 300, region: "Americas",
     chips: ["NVIDIA Blackwell", "B200"], partner: "DataOne / Microsoft",
-    delivery: "2026-11", online: "Nov 2026 (full)",
-    note: "$17.4B MSFT anchor; phased 100 MW; Nov 2026 target; Phase 2 (Bloom fuel cells + LNG) site plan approved 8-1 Aug 17 2026; NJDEP $1.07M fine Sep 22 2026 for 62 unpermitted gas generators, permit-or-cease deadline ~early Nov 2026",
-    desc: "First major US AI data center. ~2.6M sqft. Built by DataOne with Nebius-designed infrastructure. Phased in 100 MW modules. PILOT ordinance approved Jan 27 2026. $17.4B Microsoft contract anchor through 2031. Construction began early 2025 ahead of final NJDEP air permits; DataOne holds firm on Nov 2026 phase-1 delivery, while nebius.com/vinelandnj cites 2027 for full operation. Aug 17 2026: Vineland Planning Board approved DataOne's amended Phase 2 site plan 8-1 (Bloom fuel-cell power areas, LNG tank + filling station, water treatment; per NBC10 the Phase 2 building was approved earlier and the vote covered the power-source change). Sep 22 2026: NJDEP assessed a $1.07M penalty (largest ever vs a NJ data center) for installing and operating 62 Caterpillar G3516H natural-gas generators (~123 MW) without air permits, found at a Jul 29 inspection; order requires permit applications within 45 days of receipt (~early Nov 2026) or the generators must stop. DataOne disputes the finding but says it will apply.",
+    delivery: "2026-12 (over 50%) → 2027-Q2 (rest)", online: "Over 50% of MSFT capacity by YE26; rest 2Q27 (Nebius Q3 letter 2026-11-12); was 'Nov 2026 (full)'",
+    note: "$17.4B MSFT anchor; phased 100 MW; Q3 letter 2026-11-12: over 50% of MSFT capacity by YE26, remaining tranches 2Q27 (was Nov 2026 full); Phase 2 (Bloom fuel cells + LNG) site plan approved 8-1 Aug 17 2026; NJDEP $1.07M fine Sep 22 2026 for 62 unpermitted gas generators, permit-or-cease deadline ~early Nov 2026; federal class action 1:26-cv-15404 (D.N.J.) filed Dec 2 2026 vs DataOne, Nebius, Microsoft - no TRO/PI/ruling/halt found; MW: design up to 300 MW (Nebius 2025-03-05), a 140 MW figure is UVERIFISERT, WHYY says 300 MW (secondary)",
+    desc: "First major US AI data center. ~2.6M sqft. Built by DataOne with Nebius-designed infrastructure. Phased in 100 MW modules. PILOT ordinance approved Jan 27 2026. $17.4B Microsoft contract anchor through 2031. Construction began early 2025 ahead of final NJDEP air permits; DataOne holds firm on Nov 2026 phase-1 delivery, while nebius.com/vinelandnj cites 2027 for full operation. Aug 17 2026: Vineland Planning Board approved DataOne's amended Phase 2 site plan 8-1 (Bloom fuel-cell power areas, LNG tank + filling station, water treatment; per NBC10 the Phase 2 building was approved earlier and the vote covered the power-source change). Sep 22 2026: NJDEP assessed a $1.07M penalty (largest ever vs a NJ data center) for installing and operating 62 Caterpillar G3516H natural-gas generators (~123 MW) without air permits, found at a Jul 29 inspection; order requires permit applications within 45 days of receipt (~early Nov 2026) or the generators must stop. DataOne disputes the finding but says it will apply. Update 2026-12-08: Nebius Q3 shareholder letter (SEC 6-K, 2026-11-12): more than half of the capacity contracted with Microsoft expected delivered by end of 2026, remaining tranches now scheduled for 2Q27; DataOne began retiring temporary generation in late Q3 ahead of the move to Bloom fuel cells as main power (Bloom already online and scaling). Dec 2 2026: federal class action Hernandez et al. v. DataOne USA LLC et al., 1:26-cv-15404 (D.N.J.), private/public nuisance and negligence claims over noise, vs DataOne, Nebius, Microsoft; no TRO/PI motion, ruling or halt reported as of 2026-12-08 (only the complaint is publicly posted).",
     risk: "CRITICAL",
-    riskReason: "Single-customer anchor concentration ($17.4B MSFT through 2031). NJDEP air permit still pending as of Jul 2026: technical deficiency notices probe common control with neighboring Corning plant — single-source aggregation would trigger federal (EPA) permitting and public hearings, potentially adding 1-2 years. Ongoing NJ EJ Law community opposition (Sierra Club, Sustain South Jersey, local farmers, Feb 2026). Sep 22 2026: NJDEP $1.07M penalty over 62 unpermitted gas generators (~123 MW) with a 45-day permit-or-cease order (~early Nov 2026); NJDEP said in Aug 2026 that no generator permits were issued or under review.",
+    riskReason: "Single-customer anchor concentration ($17.4B MSFT through 2031). NJDEP air permit still pending as of Jul 2026: technical deficiency notices probe common control with neighboring Corning plant — single-source aggregation would trigger federal (EPA) permitting and public hearings, potentially adding 1-2 years. Ongoing NJ EJ Law community opposition (Sierra Club, Sustain South Jersey, local farmers, Feb 2026). Sep 22 2026: NJDEP $1.07M penalty over 62 unpermitted gas generators (~123 MW) with a 45-day permit-or-cease order (~early Nov 2026); NJDEP said in Aug 2026 that no generator permits were issued or under review. Dec 2 2026: federal class action 1:26-cv-15404 (D.N.J., noise nuisance) vs DataOne, Nebius and Microsoft; no TRO/PI or halt found. Nov 12 2026: remaining Microsoft tranches slipped to 2Q27 after DataOne retired temporary generation.",
     sources: [
       "https://northwiseproject.com/nbis-stock-vineland-nj-data-center/",
       "https://cleanview.co/data-centers/new-jersey/798/nebius--dataone-vineland-phase-1",
@@ -108,53 +115,110 @@ const SITES = [
       "https://dep.nj.gov/wp-content/uploads/newsrel/2026/dataone75894-aonocapa.pdf",
       "https://www.nj.gov/governor/news/2026/20260922a.shtml",
       "https://www.enr.com/articles/63694-nj-fines-data-center-1m-over-123-mw-of-unpermitted-generation",
-      "https://www.theguardian.com/environment/2026/aug/27/new-jersey-vineland-datacenter-permits"
+      "https://www.theguardian.com/environment/2026/aug/27/new-jersey-vineland-datacenter-permits",
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+      "https://www.datacenterdynamics.com/en/news/nebius-signs-12bn-in-deals-for-q3-all-deals-reportedly-cover-its-capex/",
+      "https://storage.courtlistener.com/recap/gov.uscourts.njd.614169/gov.uscourts.njd.614169.1.0.pdf",
+      "https://www.lieffcabraser.com/2026/12/lieff-cabraser-and-co-counsel-announce-federal-class-action-lawsuit-for-data-center-harms-against-microsoft-nebius-and-dataone/",
+      "https://www.inquirer.com/south-jersey/dataone-microsoft-nebius-vineland-data-center-ai-lawsuit-20261202.html",
+      "https://www.nj.com/business/2026/12/neighbors-say-njs-largest-data-center-is-ruining-their-lives-so-theyre-suing-microsoft.html"
     ]
   },
   { id: 4, name: "Birmingham, AL (BHM01)", lat: 33.5186, lng: -86.8104,
     status: "construction", mw: 300, region: "Americas",
     chips: ["NVIDIA Blackwell"], partner: "Hoar Construction",
-    delivery: "2027-2028", online: "Phase 1: Spring 2027",
-    note: "Construction underway; new zoning ordinance active Jun 13 2026; neighbor lawsuit Jul 9 2026 adds to SELC/Humane Society litigation",
+    delivery: "2027-2028", online: "2027 (Nebius Q1/Q3 letters; was 'Spring 2027', no primary source); initial energization target Q4 2026 (Nebius project page, not confirmed - UVERIFISERT)",
+    note: "Construction underway; new zoning ordinance active Jun 13 2026; neighbor lawsuit Jul 9 2026 adds to SELC/Humane Society litigation; Nebius project page: initial commissioning/energization Q4 2026 (unconfirmed), build-out through 2028; Phase 1 ~100 MW / Phase 2 ~200 MW fall 2028 (UVERIFISERT, AAIG secondary); court hearing 2027-03-08 (Northwise 2026-11-09)",
     desc: "80 acres at 201 Milan Parkway. GC: Hoar Construction. Phase 1 ~100 MW spring 2027, Phase 2 ~200 MW fall 2028. Substation variance approved after April 2026 delay. Jun 13 2026: city moratorium ended, replaced by new DC zoning ordinance — Nebius withdrew a design change (basement + added building height) to comply. Jul 9 2026: two neighbors filed a fresh lawsuit to stop the project, on top of SELC/Humane Society suits — same EJ playbook as Vineland.",
     risk: "HIGH",
-    riskReason: "Multiple active lawsuits (SELC + Humane Society + Jul 2026 neighbor suit). Rising local opposition (protests, water/noise/power concerns). Environmental Justice exposure mirrors Vineland NJ. New Birmingham zoning ordinance constrains future design changes; Phase 1 timing at risk.",
+    riskReason: "Multiple active lawsuits (SELC + Humane Society + Jul 2026 neighbor suit). Rising local opposition (protests, water/noise/power concerns). Environmental Justice exposure mirrors Vineland NJ. New Birmingham zoning ordinance constrains future design changes; Phase 1 timing at risk. Court proceedings continue 2027-03-08 with a permanent construction injunction among the remedies sought (Northwise 2026-11-09, secondary).",
     sources: [
       "https://yellowhammernews.com/permit-filed-for-multibillion-dollar-75-acre-data-center-in-birmingham/",
       "https://www.wbrc.com/2026/04/19/birmingham-residents-rally-against-proposed-ai-factory/",
       "https://www.al.com/business/2026/06/ai-company-backtracks-on-change-to-data-center-campus-after-birminghams-new-rules.html",
-      "https://www.wbrc.com/2026/07/09/nebius-ai-data-center-construction-draws-neighbor-concerns"
+      "https://www.wbrc.com/2026/07/09/nebius-ai-data-center-construction-draws-neighbor-concerns",
+      "https://nebius.com/birminghamal",
+      "https://northwiseproject.com/research/nbis-alabama-data-center",
+      "https://aaig.substack.com/p/aaig-technical-series-breaking-down",
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm"
     ]
   },
   { id: 9, name: "Béthune, France", lat: 50.5306, lng: 2.6388,
     status: "construction", mw: 240, region: "Europe",
     chips: ["NVIDIA Blackwell", "Vera Rubin"], partner: "Azur Datacenter",
     delivery: "2026-Q4 (partial; was 2026-Q3)", online: "Partial ops since ~Nov 2026 (MW not disclosed; 0 MW confirmed)",
-    note: "DELAYED vs plan. Original (DCD Feb 12 2026): Phase 1 late summer 2026, ~120 MW EOY 2026, 240 MW EOY 2027. Latest: L'Informé Oct 26 2026 = Phase 1 60 MW opens Dec 2026; La Voix du Nord Dec 7 2026 = equipment running 'for a few weeks', far from full capacity. 0 MW confirmed online by Nebius.",
-    desc: "240 MW on former Bridgestone tyre plant (Azur Datacenter builds/operates, Nebius tenant). Original plan (CCO Tom Blackwell, DCD Feb 12 2026): Phase 1 online late summer 2026, ~120 MW by EOY 2026, full 240 MW EOY 2027. Status Dec 2026: first equipment running for a few weeks (La Voix du Nord, Dec 7 2026), second white room under construction (ICI, Dec 7 2026); Phase 1 = 60 MW reported for Dec 2026 (L'Informé, Oct 26 2026, unconfirmed). Grid (secondary, GridReadiness Nov 2026): ~45 MW available at start, permanent connection ~3 years away; gas filing 48.3 MWth as top-up/backup. Nebius has not disclosed active MW (Q3 2026 letter gives no site figure).",
+    note: "DELAYED vs plan. Original (DCD Feb 12 2026): Phase 1 late summer 2026, ~120 MW EOY 2026, 240 MW EOY 2027. Latest: L'Informé Oct 26 2026 = Phase 1 60 MW opens Dec 2026; La Voix du Nord Dec 7 2026 = equipment running 'for a few weeks', far from full capacity. 0 MW confirmed online by Nebius. | 2026-12-08: Phase 1 size UVERIFISERT: 50 MW IT (ICPE 2026-08-25) vs 60 MW (L'Informé 2026-10-26; La Voix du Nord 2026-10-14). Grid 37-47 MW (ICPE 2026-08-25; prefecture 2026-02-04: 37.5 of 45 MW) + 17 MW electrical from gas until RTE HTB2 connection (no date: Reporterre 2026-12-04/07). 'Full capacity 2029' (X thread) UVERIFISERT.",
+    desc: "240 MW on former Bridgestone tyre plant (Azur Datacenter builds/operates, Nebius tenant). Original plan (CCO Tom Blackwell, DCD Feb 12 2026): Phase 1 online late summer 2026, ~120 MW by EOY 2026, full 240 MW EOY 2027. Status Dec 2026: first equipment running for a few weeks (La Voix du Nord, Dec 7 2026), second white room under construction (ICI, Dec 7 2026); Phase 1 = 60 MW reported for Dec 2026 (L'Informé, Oct 26 2026, unconfirmed). Grid (secondary, GridReadiness Nov 2026): ~45 MW available at start, permanent connection ~3 years away; gas filing 48.3 MWth as top-up/backup. Nebius has not disclosed active MW (Q3 2026 letter gives no site figure). GridReadiness (secondary, 2026-11-12) says ~45 MW from grid at first and permanent connection ~3 years away; ICPE 2026-08-25 and Reporterre 2026-12-04/07 show no date for the RTE HTB2 connection.",
     risk: "MEDIUM",
-    riskReason: "Phase 1 slipped from late summer to ~Nov/Dec 2026; ~120 MW EOY 2026 unlikely with ~45 MW initial grid (secondary); full 240 MW depends on permanent grid connection reportedly ~3 years away (secondary source). Active MW undisclosed.",
-    sources: ["https://www.datacenterdynamics.com/en/news/nebius-plans-240mw-data-center-in-b%C3%A9thune-france/", "https://www.lavoixdunord.fr/1761746/article/2026-12-07/nebius-bethune-demarre-ce-qui-doit-devenir-le-plus-gros-data-center-d-europe", "https://www.ici.fr/hauts-de-france/pas-de-calais-62/bethune/l-ancien-site-de-bridgestone-accueille-un-data-center-a-bethune-7328220", "https://synapsepicardie.fr/article/data-center-lezennes-association-19-octobre-2026-complexe-moto-mel-bethune-nebius-pme-hauts-de-france", "https://gridreadiness.com/blog/bethune-nebius-grid-45-mw-gas-bridge-case-study.html"]
+    riskReason: "Phase 1 slipped from late summer to ~Nov/Dec 2026; ~120 MW EOY 2026 unlikely with ~37-47 MW grid supply (ICPE 2026-08-25) plus 17 MW electrical from gas. Active MW undisclosed. Phase 1 MW UVERIFISERT (50 MW IT per ICPE vs 60 MW per press); RTE HTB2 permanent connection has no date.",
+    sources: [
+      "https://www.datacenterdynamics.com/en/news/nebius-plans-240mw-data-center-in-b%C3%A9thune-france/",
+      "https://www.lavoixdunord.fr/1761746/article/2026-12-07/nebius-bethune-demarre-ce-qui-doit-devenir-le-plus-gros-data-center-d-europe",
+      "https://www.ici.fr/hauts-de-france/pas-de-calais-62/bethune/l-ancien-site-de-bridgestone-accueille-un-data-center-a-bethune-7328220",
+      "https://synapsepicardie.fr/article/data-center-lezennes-association-19-octobre-2026-complexe-moto-mel-bethune-nebius-pme-hauts-de-france",
+      "https://gridreadiness.com/blog/bethune-nebius-grid-45-mw-gas-bridge-case-study.html",
+      "https://www.bethune.fr/fileadmin/user_upload/Elements_en_lienavec_les_installations_de_puissance_sup%C3%A9rieure_ou_%C3%A9gale_%C3%A0_20_MW_-_AZUR_DATACENTER_-_25_08_26.pdf",
+      "https://reporterre.net/A-cause-de-l-IA-une-ruee-vers-le-gaz-fossile-debute-en-France",
+      "https://www.pas-de-calais.gouv.fr/Publications/Consultation-du-public/Participation-du-public-par-voie-electronique/Societe-SIG-REVERSE-INDUSTRY-a-Bethune",
+      "https://www.lavoixdunord.fr/1746081/article/2026-10-14/electricite-chaleur-quelle-sera-la-facture-ecologique-du-data-center-de-bethune"
+    ]
   },
-  { id: 5, name: "Minneapolis, MN", lat: 44.9778, lng: -93.2650,
+  { id: 21, name: "Israel - Mega Or expansion (Beit Shemesh/Masmiya)", lat: 31.75, lng: 34.995,
+    status: "planned", mw: 134, region: "Middle East",
+    chips: ["NVIDIA GPU"], partner: "Mega Or / Mega DC",
+    delivery: "By 2028-Q2", online: "By end of Q2 2028 (conditional on power approvals)",
+    note: "Third Mega Or agreement (Bizportal 2026-11-18; Ctech 2026-11-19; DCD 2026-11-20): +134 MW IT, about 67 MW each at Beit Shemesh (MDCIL-4) and Masmiya/Yoav. Israel total on map = 88 + 134 = 222 MW. NVIDIA 2026-11-30: 'more than 200 MW of contracted capacity in Israel' (secondary). Conditional on power approvals; Masmiya grid application frozen (Ctech). Coordinates approximate (near Beit Shemesh)",
+    desc: "New 134 MW IT lease with Mega Or announced 2026-11-18/19, 7 years + 5-year option, delivery by end of Q2 2028. Beit Shemesh (MDCIL-4) is under construction with grid approval (max 135 MW IT, Nebius takes about half); the Masmiya (MDCIL-7) part is land for future development without grid-connection approval. Deals are conditional on power approvals by set deadlines, otherwise automatically cancelled (Bizportal). The original 58 MW (Beit Shemesh) and 22 MW (Masmiyya) from the Jan 2026 deal stay as separate entries.",
+    risk: "MEDIUM",
+    riskReason: "Conditional on power approvals (auto-cancel if not obtained); Masmiya grid application frozen by the power authority (Ctech 2026-11-19); geopolitical exposure.",
+    sources: [
+      "https://www.bizportal.co.il/capitalmarket/news/article/20049048",
+      "https://www.calcalistech.com/ctechnews/article/zrt5oaw9s",
+      "https://www.datacenterdynamics.com/en/news/nebius-expands-israel-data-center-lease-with-mega-or-by-134mw/",
+      "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Partners-Power-Israels-AI-Infrastructure-Buildout/default.aspx",
+      "https://tv10.co.il/news/capital-market/tel-aviv-stocks/127068/"
+    ]
+  },
+  { id: 22, name: "Alberta, Canada (multi-campus)", lat: 51.0447, lng: -114.0719,
+    status: "planned", mw: 100, region: "Americas",
+    chips: ["TBD"], partner: "TBD (exclusive site rights secured; campuses not named)",
+    delivery: "2027", online: "2027 target (Q3 letter 2026-11-12); location UVERIFISERT",
+    note: "Nebius Q3 letter 2026-11-12: exclusive site rights for a planned 100 MW multi-campus AI data center project in Alberta, delivery targeted 2027, potential to scale to several hundred MW. Campuses not named - location UVERIFISERT, marker at Calgary is a regional placeholder (approximate). Not stated whether 100 MW is IT or total power",
+    desc: "Planned 100 MW across several Alberta campuses, delivery targeted for 2027, with potential to reach several hundred MW (Nebius Q3 2026 shareholder letter, SEC 6-K 2026-11-12). No campus, partner or power source has been disclosed (Northwise 2026-11-21, secondary). The map marker is a regional placeholder.",
+    risk: "MEDIUM",
+    riskReason: "Location, power source and approvals undisclosed (UVERIFISERT); Alberta grid capacity for 2027-28 is allocated (AESO, Northwise 2026-11-21, secondary); Alberta Bill 42 proposes new data centre approvals.",
+    sources: [
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+      "https://northwiseproject.com/research/nbis-stock-future-data-center-sites"
+    ]
+  },
+  { id: 5, name: "Minnesota (Woodbury, us-north1)", lat: 44.9239, lng: -92.9594,
     status: "online", mw: 100, region: "Americas",
-    chips: ["NVIDIA Blackwell"], partner: "Cloud Capital / Arcapita JV",
-    delivery: "2026-01", online: "Jan 2026",
-    note: "21 MW stabilized; adaptive reuse, anchor tenant",
-    desc: "Adaptive reuse strategy. 21 MW stabilized acquired Jan 2026 by Cloud Capital/Arcapita JV; Nebius is anchor tenant.",
+    chips: ["NVIDIA Blackwell"], partner: "TBD (landlord not disclosed)",
+    delivery: "2026 (colo contract Feb 2026; go-live UVERIFISERT)", online: "Private region us-north1 (Woodbury) documented; MW and go-live date UVERIFISERT",
+    note: "UVERIFISERT: MW 100 has no source. Nebius docs list us-north1 = Woodbury, MN (private region), no MW or landlord (Northwise 2026-09-17, secondary). Earlier Minneapolis link (1001 3rd Ave S, Cloud Capital/Arcapita, 21 MW + 10 MW; DCD 2026-01-14) is not confirmed as Nebius' site - anchor tenant there is G42/Core42 (Bloomberg 2026-05-06). Nebius 20-F 2026-04-30: Minnesota colo contract Feb 2026. Coordinates approximate (Woodbury city)",
+    desc: "Nebius' documented Minnesota region (us-north1) is in Woodbury, MN, listed as a private region for existing deployments. MW, landlord and go-live date are not disclosed by Nebius (UVERIFISERT); the 100 MW on this map has no source. Corrected 2026-12-08: the earlier Minneapolis attribution to Cloud Capital/Arcapita (21 MW stabilized, 2026-01-14) could not be tied to Nebius; Bloomberg (2026-05-06) reports G42/Core42 as anchor tenant of that building.",
     risk: "LOW",
-    riskReason: "Anchor tenant via JV (no Nebius capital at risk); 21 MW stabilized via adaptive reuse.",
-    sources: ["https://northwiseproject.com/nbis-minneapolis-minnesota/"]
+    riskReason: "MW, landlord and go-live unverified (UVERIFISERT); earlier Cloud Capital/Arcapita attribution removed 2026-12-08 (JR-approved).",
+    sources: [
+      "https://northwiseproject.com/research/nbis-minneapolis-minnesota",
+      "https://www.datacenterdynamics.com/en/news/cloud-capital-and-bahrain-asset-manager-arcapita-acquire-data-center-in-minneapolis-minnesota/",
+      "https://www.bloomberg.com/news/articles/2026-05-06/uae-s-ai-leader-anchors-new-downtown-minneapolis-data-center",
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm"
+    ]
   },
   { id: 6, name: "Oklahoma", lat: 35.4676, lng: -97.5164,
     status: "planned", mw: 100, region: "Americas",
     chips: ["NVIDIA GPU"], partner: "TBD",
-    delivery: "2027", online: "2027",
-    note: "Part of 16-DC by 2026 expansion strategy",
+    delivery: "2027", online: "2027 (UVERIFISERT)",
+    note: "UVERIFISERT: 100 MW and 2027 have no source. Nebius lists Oklahoma on its Q2/Q3 2026 site map without MW (Q3 letter 2026-11-12); colo contract Feb 2026 (20-F 2026-04-30); Oklahoma City per NBIS Tracker 2026-10-01 (secondary); not among sites named for 2027 delivery",
     desc: "Planned US expansion site. Part of Nebius's strategy to establish 16 global data center locations by end of 2026.",
     risk: "LOW",
-    riskReason: "Planned but not yet committed; small (100 MW) within 16-DC strategy. Site partner TBD.",
-    sources: []
+    riskReason: "Planned but not yet committed; small (100 MW) within 16-DC strategy. Site partner TBD. MW, timeline and partner UVERIFISERT (no Nebius source).",
+    sources: [
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+      "https://nbistracker.com/sites/oklahoma"
+    ]
   },
   { id: 7, name: "Mäntsälä, Finland", lat: 60.6333, lng: 25.3167,
     status: "online", mw: 75, region: "Europe",
@@ -170,50 +234,118 @@ const SITES = [
       "https://www.piller.com/major-expansion-of-high-performance-data-center-in-southern-finland/"
     ]
   },
+  { id: 24, name: "Mäntsälä-2, Finland", lat: 60.636, lng: 25.326,
+    status: "construction", mw: 70, region: "Europe",
+    chips: ["TBD"], partner: "Self (owns land)",
+    delivery: "2027", online: "Capacity from 2027 (Q3 letter 2026-11-12; DCD 2026-08-13)",
+    note: "Up to 70 MW next to existing 75 MW site (DCD 2026-08-13); groundwork since summer 2026, Jatke builds (Finnish AI Region 2026-11-23; completion date not given); Caverion substation ready autumn 2027 (2026-10-02) - first capacity likely late 2027 is an inference (UVERIFISERT). Coordinates approximate (adjacent to Mäntsälä)",
+    desc: "Second Mäntsälä data center, up to 70 MW, coming online from 2027 (DCD 2026-08-13). Nebius Q3 letter 2026-11-12 lists 'our second Mäntsälä site' among owned sites expected to deploy capacity in 2027. Finland total 455 MW across three sites (DCD).",
+    risk: "LOW",
+    riskReason: "Owned land and established Mäntsälä operations; no delay found; substation timing (autumn 2027) points to late-2027 first capacity (inference).",
+    sources: [
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+      "https://www.datacenterdynamics.com/en/news/nebius-expands-european-presence-announces-deployment-in-estonia-and-second-data-center-in-m%C3%A4nts%C3%A4l%C3%A4-finland/",
+      "https://www.fairedih.fi/en/2026/10/02/nebius-taps-caverion-for-e15m-substation-as-its-mantsala-footprint-doubles-to-145mw/",
+      "https://www.fairedih.fi/en/2026/11/23/finnish-builder-jatke-to-construct-70mw-data-centre-for-ai-firm-nebius/"
+    ]
+  },
   { id: 16, name: "Beit Shemesh, Israel", lat: 31.7456, lng: 34.9885,
     status: "construction", mw: 58, region: "Middle East",
     chips: ["NVIDIA GPU"], partner: "Mega Or / Mega DC",
-    delivery: "2026-Q3 → 2027-Q1", online: "Q3 2026 → Q1 2027",
-    note: "Part of $880M deal; expandable to 222 MW",
+    delivery: "2026-Q3 → 2027-Q1", online: "Q3 2026 → Q1 2027; handover 'by early 2027' (Mega Or via TV10 2026-11-11); Nebius to take possession of phase 1 'as early as Q4 2026' (Ctech 2026-11-19); not confirmed delivered",
+    note: "Part of $880M deal; handover 'by early 2027' (Mega Or via TV10 2026-11-11), possession of 58 MW phase 1 as early as Q4 2026 (Ctech 2026-11-19) - inside original Q3 2026-Q1 2027 window; not confirmed delivered; +134 MW new agreement tracked in separate entry (id 21)",
     desc: "58 MW delivery in stages from Q3 2026 through Q1 2027. Expandable to 222 MW. Part of $880M Mega Or deal.",
     risk: "MEDIUM",
-    riskReason: "Geopolitical exposure + phased Q3 2026 → Q1 2027 delivery; expandable to 222 MW.",
-    sources: ["https://www.datacenterdynamics.com/en/news/nebius-signs-80mw-data-center-lease-with-mega-or-in-israel/"]
+    riskReason: "Geopolitical exposure + phased Q3 2026 → Q1 2027 delivery; +134 MW new agreement tracked separately (id 21).",
+    sources: [
+      "https://www.datacenterdynamics.com/en/news/nebius-signs-80mw-data-center-lease-with-mega-or-in-israel/",
+      "https://tv10.co.il/news/capital-market/tel-aviv-stocks/127068/",
+      "https://www.calcalistech.com/ctechnews/article/zrt5oaw9s"
+    ]
+  },
+  { id: 23, name: "CLT1 Moore, SC (AIB colo)", lat: 34.8, lng: -82.0,
+    status: "planned", mw: 50, region: "Americas",
+    chips: ["TBD"], partner: "AIB Data Centers",
+    delivery: "2027-Q4 / 2028-Q1", online: "Hall 1 (25 MW) Q4 2027; hall 2 (25 MW) Q1 2028 (AIB 10-Q 2026-11-16)",
+    note: "Nebius's eighth US site (Q3 letter 2026-11-12: online 2027). 12-year, 50 MW critical IT colo with AIB (DCD 2026-10-01); AIB 2026-11-16: 25 MW Q4 2027 + 25 MW Q1 2028 (hall 2 slipped from late 2027, Northwise 2026-11-21). Spartanburg County Council final approval 2026-11-16. Coordinates approximate (Moore, SC)",
+    desc: "Conversion of a former Bitcoin mine at 389 Tyger River Industrial Drive, Moore, Spartanburg County SC into a 50 MW (2 x 25 MW) AI colocation facility for Nebius, developed by AIB Data Centers (CLT-01), backed by a Nebius guaranty. Power agreement service began 2026-10-01; permits and financing still to be secured (AIB 10-Q, via Northwise).",
+    risk: "MEDIUM",
+    riskReason: "Permits and financing still to close (AIB 10-Q 2026-11-16 via Northwise, secondary); local data center moratorium bypassed by county development agreement; hall 2 already slipped to Q1 2028.",
+    sources: [
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+      "https://www.datacenterdynamics.com/en/news/nebius-signs-50mw-lease-with-aib-data-centers/",
+      "https://northwiseproject.com/research/nbis-stock-clt1-south-carolina-data-center",
+      "https://colocationscout.com/news-aib-nebius-clt1-50mw.html"
+    ]
   },
   { id: 3, name: "Kansas City, MO", lat: 39.0997, lng: -94.5786,
     status: "online", mw: 40, region: "Americas",
     chips: ["NVIDIA Blackwell", "H200"], partner: "Patmos AI Campus",
-    delivery: "2025-01", online: "Q1 2025",
-    note: "5 MW live Q1 2025; expansion to 40 MW late 2026",
+    delivery: "2025-04", online: "Apr 2025",
+    note: "Launched Apr 2025 (Nebius 6-K 2025-08-07), compute added Jul 2025; 5 MW initial, up to 40 MW 'at full potential' (Nebius blog) - 40 MW reached is UVERIFISERT; Patmos describes a 25 MW retrofit (Northwise 2026-09-17, secondary)",
     desc: "US gateway facility at Patmos AI Campus (former KC Star). 5 MW live Q1 2025; contracted expansion to 40 MW late 2026.",
     risk: "LOW",
-    riskReason: "Operational since Q1 2025; small footprint; established Patmos partnership.",
+    riskReason: "Operational since Q1 2025; small footprint; established Patmos partnership. Whether 40 MW is reached: UVERIFISERT.",
     sources: [
       "https://www.businesswire.com/news/home/20241119926895/en/Patmos-Announces-Nebius-as-First-Tenant-in-New-Kansas-City-Data-Center",
-      "https://finance.yahoo.com/news/nebius-announces-300-mw-data-120018907.html"
+      "https://finance.yahoo.com/news/nebius-announces-300-mw-data-120018907.html",
+      "https://gpucloudadvisors.com/gpu-cloud-capacity/nebius/",
+      "https://northwiseproject.com/research/nbis-kansas-city-data-center"
     ]
   },
   { id: 15, name: "Masmiyya, Israel", lat: 31.7308, lng: 34.7644,
     status: "construction", mw: 22, region: "Middle East",
     chips: ["NVIDIA GPU"], partner: "Mega Or / Mega DC",
-    delivery: "2026-09", online: "Sep 2026",
-    note: "Part of $880M deal; expandable to 64 MW",
-    desc: "22 MW delivery Q3 2026. Expandable to 64 MW. 5-year lease. Part of $880M Mega Or deal.",
+    delivery: "2026-09 → early 2027", online: "Planned Sep 2026; handover 'by early 2027' (Mega Or via TV10 2026-11-11); not confirmed delivered",
+    note: "Part of $880M deal; delivery slipped about a quarter from Q3 2026 to 'by early 2027' (Mega Or via TV10 2026-11-11; slip is an interpretation); Nebius job ad for Masmiya with start Dec 2026; +134 MW new agreement tracked in separate entry (id 21)",
+    desc: "22 MW delivery Q3 2026. Expandable to 64 MW. 5-year lease. Part of $880M Mega Or deal. Update 2026-12-08: Mega Or expects handover 'by early 2027' (TV10 2026-11-11) - shift of about one quarter from Q3 2026 (interpretation).",
     risk: "MEDIUM",
-    riskReason: "Geopolitical exposure + construction risk; part of $880M Mega Or deal; Q3 2026 delivery.",
-    sources: ["https://www.datacenterdynamics.com/en/news/nebius-signs-80mw-data-center-lease-with-mega-or-in-israel/"]
+    riskReason: "Geopolitical exposure + construction risk; part of $880M Mega Or deal; Q3 2026 plan, handover now 'by early 2027' (Mega Or via TV10 2026-11-11).",
+    sources: [
+      "https://www.datacenterdynamics.com/en/news/nebius-signs-80mw-data-center-lease-with-mega-or-in-israel/",
+      "https://tv10.co.il/news/capital-market/tel-aviv-stocks/127068/"
+    ]
+  },
+  { id: 25, name: "Tallinn, Estonia", lat: 59.437, lng: 24.7536,
+    status: "planned", mw: 22, region: "Europe",
+    chips: ["TBD"], partner: "Greenergy (per Invest Estonia, secondary)",
+    delivery: "2026 (not confirmed)", online: "'Later this year' (2026) per Invest Estonia Aug 2026; opening not confirmed",
+    note: "22 MW first phase (Invest Estonia Aug 2026, quote Nebius CCO Blackwell - secondary); on Nebius Q2/Q3 site maps. Opening not confirmed as of 2026-12-08. Coordinates approximate (Tallinn; Hüüru site not pinned)",
+    desc: "First Nebius deployment in Estonia, announced alongside the second Mäntsälä site (DCD 2026-08-13); 22 MW first phase expected 'later this year' (Invest Estonia, Aug 2026). Estonia appears on Nebius' Q2/Q3 2026 site maps.",
+    risk: "LOW",
+    riskReason: "Colocation-style deployment; timeline and opening unconfirmed (secondary source only); colo timelines have shifted into 1H 2027 elsewhere (Q3 letter).",
+    sources: [
+      "https://estonia.ee/stories/estonia-to-open-its-first-ai-factory-this-year",
+      "https://www.datacenterdynamics.com/en/news/nebius-expands-european-presence-announces-deployment-in-estonia-and-second-data-center-in-m%C3%A4nts%C3%A4l%C3%A4-finland/",
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm"
+    ]
+  },
+  { id: 26, name: "Kao Data Harlow, UK", lat: 51.7667, lng: 0.1,
+    status: "planned", mw: 22, region: "Europe",
+    chips: ["NVIDIA Blackwell"], partner: "Kao Data",
+    delivery: "2027", online: "UK 65 MW fully ramped in 2027 (Nebius 2026-06-08); site status UVERIFISERT",
+    note: "22 MW, 10-year capacity agreement with Kao Data (DCD 2026-06-08); one of three new UK deployments totalling 65 MW when fully ramped in 2027 (Nebius newsroom 2026-06-08). Go-live not confirmed. Coordinates approximate (Harlow)",
+    desc: "Nebius signed a 22 MW capacity agreement with Kao Data at its Harlow campus (DCD 2026-06-08), part of Nebius' ~£1.7bn UK programme: three new NVIDIA deployments reaching 65 MW when fully ramped in 2027.",
+    risk: "LOW",
+    riskReason: "Colocation lease; go-live and phasing not confirmed (UVERIFISERT); how the 65 MW splits across the three deployments is not disclosed.",
+    sources: [
+      "https://www.datacenterdynamics.com/en/news/nebius-signs-22mw-capacity-agreement-with-kao-data-in-the-uk/",
+      "https://nebius.com/newsroom/nebius-expands-in-uk-with-more-nvidia-powered-infrastructure-more-customers-and-more-cloud-capabilities-for-agentic-and-enterprise-ai"
+    ]
   },
   { id: 11, name: "Longcross Park, UK", lat: 51.3920, lng: -0.5520,
     status: "online", mw: 16, region: "Europe",
     chips: ["NVIDIA B300 (Blackwell Ultra)"], partner: "Ark Data Centres",
     delivery: "2025-11", online: "Nov 2025",
-    note: "4,000 Blackwell Ultra GPUs; phase 2 = 3,000 B300s",
+    note: "4,000 Blackwell Ultra GPUs; phase 2 = 3,000 B300s; UK total 65 MW fully ramped in 2027 across three new deployments (Nebius newsroom 2026-06-08); Ark LP02 36 MW planned (DCD 2026-06-09), Nebius leases the whole existing building; LP02 MW not added to the map (share of the 65 MW UVERIFISERT)",
     desc: "First UK DC at Ark Longcross Park. 3 data halls, 126 racks, 16 MW. Phase 1: 4,000 Blackwell Ultra. Phase 2: 3,000 B300s.",
     risk: "LOW",
     riskReason: "Operational since Nov 2025; small (16 MW); Ark established UK colo partner.",
     sources: [
       "https://group.nebius.com/newsroom/nebius-launches-in-uk-expands-britains-ai-infrastructure-with-nvidia-blackwell-ultra",
-      "https://www.ark-d-c.com/insights/ark-data-centres-collaborates-with-nebius"
+      "https://www.ark-d-c.com/insights/ark-data-centres-collaborates-with-nebius",
+      "https://nebius.com/newsroom/nebius-expands-in-uk-with-more-nvidia-powered-infrastructure-more-customers-and-more-cloud-capabilities-for-agentic-and-enterprise-ai",
+      "https://www.datacenterdynamics.com/en/news/ark-dc-to-add-new-building-to-longcross-data-center-campus-outside-london-uk/"
     ]
   },
   { id: 10, name: "Saint-Denis (Paris), France", lat: 48.9362, lng: 2.3574,
@@ -258,34 +390,40 @@ const SITES = [
   { id: 18, name: "East London, UK", lat: 51.5424, lng: 0.0055,
     status: "planned", mw: 10, region: "Europe",
     chips: ["TBD"], partner: "Colocation TBD",
-    delivery: "2026", online: "2026 (estimated)",
-    note: "Announced Q1 2026; partner + capacity TBD",
+    delivery: "2026", online: "2026 (UVERIFISERT)",
+    note: "UVERIFISERT: no source links Nebius to East London; MW 10 and 2026 are undocumented. Green Mountain (2026-09-01) announced 14 MW at LON-East with an unnamed neocloud - not attributed to Nebius",
     desc: "Planned colocation in East London. Announced Q1 2026 as part of Nebius's expansion to 16 global data center locations. Partner and final capacity not yet disclosed.",
     risk: "LOW",
-    riskReason: "Early-stage; no committed CapEx disclosed; part of broader 16-DC expansion strategy.",
-    sources: []
+    riskReason: "Early-stage; no committed CapEx disclosed; part of broader 16-DC expansion strategy. Site, MW and timeline UVERIFISERT.",
+    sources: [
+      "https://greenmountain.no/green-mountain-global-signs-contract-with-major-neocloud-operator-at-lon-east-campus/"
+    ]
   },
   { id: 19, name: "Amsterdam, Netherlands", lat: 52.3676, lng: 4.9041,
     status: "planned", mw: 10, region: "Europe",
     chips: ["TBD"], partner: "Colocation TBD",
-    delivery: "2026", online: "2026 (estimated)",
-    note: "Announced Q1 2026; Nebius HQ city; partner + capacity TBD",
+    delivery: "2026", online: "2026 (UVERIFISERT)",
+    note: "UVERIFISERT: no Nebius source for an Amsterdam data center; MW 10 and 2026 undocumented. Rotterdam LOI with Volt (DCD 2026-10-12; MW for Nebius not disclosed, no delivery date) is a different city and is not mapped",
     desc: "Planned colocation in Amsterdam — Nebius Group headquarters city. Announced Q1 2026. Part of 16-DC global expansion. Partner and capacity not yet disclosed.",
     risk: "LOW",
-    riskReason: "Early-stage; no committed CapEx; HQ proximity may accelerate setup.",
-    sources: []
+    riskReason: "Early-stage; no committed CapEx; HQ proximity may accelerate setup. Site, MW and timeline UVERIFISERT.",
+    sources: [
+      "https://www.datacenterdynamics.com/en/news/nebius-signs-loi-with-volt-for-data-center-capacity-in-rotterdam-the-netherlands/"
+    ]
   },
   { id: 17, name: "Singapore", lat: 1.3521, lng: 103.8198,
     status: "planned", mw: 10, region: "APAC",
     chips: ["TBD"], partner: "TBD",
-    delivery: "2026", online: "2026 (regional launch)",
-    note: "First APAC site; new GM based here Mar 2026; MW TBD",
+    delivery: "2026", online: "2026 (UVERIFISERT as a data center)",
+    note: "UVERIFISERT as DC: only the APAC GM is documented here (Nebius newsroom 2026-03-10); MW 10 undocumented. Q3 letter 2026-11-12: first APAC sites are two colocations in India (2027). Korea: local entity in 1H 2027, no DC (Seoul Economic Daily 2026-12-06)",
     desc: "First APAC site — announced Mar 2026 as Nebius's regional hub for SE Asia. New GM based here, overseeing Singapore, Japan, South Korea, India.",
     risk: "LOW",
-    riskReason: "Strategic regional expansion; no committed CapEx disclosed yet; small expected initial footprint.",
+    riskReason: "Strategic regional expansion; no committed CapEx disclosed yet; small expected initial footprint. MW and DC existence UVERIFISERT.",
     sources: [
       "https://nebius.com/newsroom/nebius-expands-into-asia-pacific-region-to-support-rapid-global-growth",
-      "https://www.crnasia.com/news/2025/artificial-intelligence/nebius-eyes-singapore-as-hub-for-expansion"
+      "https://www.crnasia.com/news/2025/artificial-intelligence/nebius-eyes-singapore-as-hub-for-expansion",
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+      "https://en.sedaily.com/business/2026/12/06/nebius-to-set-up-korean-unit-next-year-taking-on-nhn-sk"
     ]
   },
   { id: 14, name: "Modi'in, Israel", lat: 31.8928, lng: 35.0107,
@@ -299,6 +437,20 @@ const SITES = [
     sources: [
       "https://www.jpost.com/business-and-innovation/article-871239",
       "https://www.datacenterdynamics.com/en/news/nebius-to-build-and-operate-140m-israeli-national-supercomputer/"
+    ]
+  },
+  { id: 27, name: "India (two colocations)", lat: 17.385, lng: 78.4867,
+    status: "planned", mw: 0, region: "APAC",
+    chips: ["TBD"], partner: "TBD (not disclosed)",
+    delivery: "2027", online: "2027 (Q3 letter 2026-11-12); MW and partner not disclosed",
+    note: "UVERIFISERT: MW, partner and cities not disclosed. Nebius Q3 letter 2026-11-12: first APAC sites, two colocations in India expected online in 2027. Hiring points to Hyderabad and Chennai (The Gulf Brief 2026-11-22) - marker at Hyderabad is a placeholder (approximate); mw 0 = not disclosed",
+    desc: "Nebius' first sites in Asia-Pacific: two colocations in India expected to come online in 2027 (Q3 2026 shareholder letter, SEC 6-K 2026-11-12; ETDatacenters 2026-11-13). No MW, partner or city has been disclosed; job postings are in Hyderabad and Chennai.",
+    risk: "LOW",
+    riskReason: "Capacity, partner and locations undisclosed (UVERIFISERT); no earlier date to measure delay against.",
+    sources: [
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+      "https://datacenters.economictimes.indiatimes.com/news/investments-deals/nebius-increases-capex-for-ai-infrastructure-plans-india-data-centers/135803480",
+      "https://channelnexus.me/news/story/2026-11-23-nebius-plans-first-indian-data-centres-in-2027-hiring-in-hyderabad-and"
     ]
   }
 ];
@@ -359,13 +511,16 @@ const EVENTS = [
     title: "Vineland NJ: Amended Phase 2 Site Plan Approved", desc: "Vineland Planning Board voted 8-1 to approve DataOne's amended Phase 2 site plan: Bloom fuel-cell power areas, LNG tank + filling station, water treatment plant. Strong public opposition at the hearing.", tags: ["NJ", "Power"] },
   { date: "Sep 22, 2026", label: "NJDEP $1.07M fine (Vineland)", color: "#ef4444", pos: "top",
     title: "NJDEP Fines DataOne $1.07M", desc: "Largest NJ data center penalty: 62 Caterpillar natural-gas generators (~123 MW) installed and operated without air permits (Jul 29 inspection). 45 days from receipt to apply for permits or stop the generators (~early Nov 2026). DataOne disputes but will apply.", tags: ["Risk", "NJ"] },
-  { date: "Oct 22, 2026", label: "Independence TRO hearing", color: "#ef4444", pos: "bot",
-    title: "Independence MO: TRO Hearing", desc: "9 a.m., Eastern Jackson County Courthouse: hearing on Independence GUARD Alliance motion for a temporary restraining order to halt Nebius construction, plus defendants' motion to dismiss. No halt ordered as of Oct 19 2026.", tags: ["Risk", "Missouri"] },
+    // [2026-12-08] Vineland lawsuit (JR-approved proposal 2, site review 8.12). Sources: complaint (CourtListener), Lieff Cabraser 2026-12, Inquirer 2026-12-02, NJ.com 2026-12-06
+  { date: "Dec 2, 2026", label: "Vineland federal class action", color: "#ef4444", pos: "top",
+    title: "Vineland NJ: Federal Class Action 1:26-cv-15404", desc: "Hernandez, Ayrer and Freeman filed a federal class action in D.N.J. against DataOne USA LLC, DataOne Vineland LLC, Nebius Group N.V., Nebius, Inc. and Microsoft: private/public nuisance and negligence over constant industrial noise. Plaintiffs seek a bar on operation unless harms cease, damages and punitive damages. No TRO/PI motion, ruling or halt reported as of 2026-12-08.", tags: ["Risk", "NJ", "Lawsuit"] },
+{ date: "Oct 22, 2026", label: "Independence TRO hearing", color: "#ef4444", pos: "bot",
+    title: "Independence MO: TRO Hearing (request reportedly withdrawn)", desc: "9 a.m., Eastern Jackson County Courthouse: hearing on Independence GUARD Alliance motion for a temporary restraining order to halt Nebius construction, plus defendants' motion to dismiss. Update 2026-12-08: residents reportedly withdrew the TRO request while the underlying suit continues (The Examiner 2026-10-31 via Fjord Journal 2026-11-16 - UVERIFISERT; court filing not retrieved). No halt ordered as of 2026-12-08.", tags: ["Risk", "Missouri"] },
   // [2026-12-08] Béthune delay vs original plan (JR-approved 2026-12-08). Sources: DCD 2026-02-12, L'Informé 2026-10-26, La Voix du Nord + ICI 2026-12-07, GridReadiness (secondary) 2026-11-12
   { date: "Dec 7, 2026", label: "Béthune delayed vs plan", color: "#ef4444", pos: "top",
     title: "Béthune: Phase 1 Late vs Original Plan", desc: "Original plan (DCD Feb 12 2026): Phase 1 late summer 2026, ~120 MW EOY 2026, 240 MW EOY 2027. La Voix du Nord (Dec 7 2026): equipment running for a few weeks, far from full capacity; L'Informé (Oct 26) reported Phase 1 = 60 MW opening Dec 2026. Nebius has confirmed 0 MW online. Grid ~45 MW at start, permanent connection ~3 yrs away (GridReadiness, secondary).", tags: ["Risk", "France"] },
   { date: "2027 Target", label: "Lappeenranta + IPP 250 MW", color: "#f59e0b", pos: "bot",
-    title: "2027: Lappeenranta P1 + IPP 250 MW", desc: "Lappeenranta Phase 1 live. IPP 250 MW phase by Oct 2027. Béthune ramps to full 240 MW EOY 2027.", tags: ["Target", "2027"] },
+    title: "2027: Lappeenranta P1 + IPP 250 MW", desc: "Lappeenranta Phase 1 live. IPP 250 MW phase by Oct 2027. Béthune: original plan 240 MW EOY 2027; grid supply 37-47 MW (ICPE 2026-08-25) + 17 MW electrical from gas until RTE HTB2 connection (no date set, Reporterre 2026-12-04/07); full 240 MW date unconfirmed.", tags: ["Target", "2027"] },
   // [2026-10-20] Was "2028 Target: Independence MO Phase 1"; Nebius Q1 2026 shareholder letter (2026-05-13) targets Missouri operational in 2027 (quarter not given)
   { date: "2027 Target", label: "Independence MO first ops", color: "#a78bfa", pos: "top",
     title: "2027: Independence MO First Operations", desc: "Independence MO first operations targeted 2027 (Nebius Q1 2026 shareholder letter; quarter not given). Blue Valley IPP plant expected Oct 2027. CapEx ramps to >$10.6B annually 2028-2030.", tags: ["Target", "2027"] },
