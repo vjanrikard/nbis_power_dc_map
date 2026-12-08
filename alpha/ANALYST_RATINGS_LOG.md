@@ -22,6 +22,12 @@ consistent so `analysts.json` updates stay easy.
 
 <!-- ═══ NEW ENTRIES BELOW THIS LINE — PREPEND ABOVE THE SEED BLOCK ═══ -->
 
+## 2026-12-07 — BNP Paribas — Lowers — $198 (▼201 vs prev $399) — Outperform
+
+**Analyst:** Daniel Wang, Stefan Slowinski. **Source:** [KuCoin (Benzinga reprint) – Nebius Group Shares Drop 17% Amid AI Infrastructure Concerns and Funding Delays](https://www.kucoin.com/news/flash/nebius-group-shares-drop-17-amid-ai-infrastructure-concerns-and-funding-delays) · scan 2026-12-08 (release time 2026-12-07 16:17). Also: [ad-hoc-news.de – Nebius Stock: Bloomberg Cuts Sector Capex by 40% as Microsoft's New Jersey Handover Slips to Q2 2027](https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/nebius-stock-bloomberg-cuts-sector-capex-by-40-prozent-as-microsoft-s-new-jersey-handover-slips-to/70655702), [Benzinga – Nebius Group Stock Tumbles on Data Center Delays and Funding Concerns](https://www.benzinga.com/markets/tech/26/12/63919249/nebius-group-stock-tumbles-on-data-center-delays-and-funding-concerns-whats-next) (original, not opened, 403).
+
+BNP kept Outperform but roughly halved its target, citing construction delays (remaining Microsoft New Jersey capacity slips to Q2 2027), 2026/2027 revenue estimate cuts of 6%/8%, and a possible $6–11B funding gap against $40–45B planned 2027 capex; shares fell ~8–17% on Dec 7 alongside a Bloomberg Intelligence ~40% cut to its neocloud capex forecast. **Target changed vs `analysts.json` ratings[] (BNP Paribas $399 at 2026-09-24) — flagged for operator review.**
+
 ## 2026-12-03 — Rosenblatt Securities — Reiterates — $304 (no change vs prev $304) — Buy
 
 **Analyst:** John McPeake. **Source:** [TipRanks – Why Is Nebius Stock Climbing Today, December 3?](https://www.tipranks.com/news/why-is-nebius-stock-climbing-today-december-3) · scan 2026-12-04 (datePublished 2026-12-03T17:37Z). Also: [GuruFocus – NBIS Maintained Buy by Rosenblatt, Price Target Held at $304](https://www.gurufocus.com/news/9237479/nbis-maintained-buy-by-rosenblatt-price-target-held-at-304), [MarketBeat – Nebius Group's (NBIS) Buy Rating Reaffirmed at Rosenblatt Securities](https://www.marketbeat.com/instant-alerts/analyst-nebius-groups-nbis-buy-rating-reaffirmed-at-rosenblatt-securities-2026-12-03/) (page not opened, 403).
