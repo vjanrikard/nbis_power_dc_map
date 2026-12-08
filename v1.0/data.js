@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════
 // Nebius Power DC Map — Data v1.0
-// Updated: 2026-10-19
+// Updated: 2026-12-08
 // 20 sites, sorted by MW descending (largest first)
 // Regions: Americas / Europe / Middle East / APAC
 // Each site: id, name, lat, lng, status, mw, region, chips,
@@ -129,12 +129,12 @@ const SITES = [
   { id: 9, name: "Béthune, France", lat: 50.5306, lng: 2.6388,
     status: "construction", mw: 240, region: "Europe",
     chips: ["NVIDIA Blackwell", "Vera Rubin"], partner: "Azur Datacenter",
-    delivery: "2026-Q3", online: "Late summer 2026 (Phase 1: 60 MW)",
-    note: "Phase 1 = 60 MW late summer 2026; ~120 MW EOY 2026; 240 MW EOY 2027",
-    desc: "240 MW on former Bridgestone tyre plant. 26,000 sqm. Phase 1 (60 MW) targeted late summer 2026 — France's first AI-dedicated facility. ~120 MW energized EOY 2026, full 240 MW EOY 2027.",
-    risk: "LOW",
-    riskReason: "Phase 1 on schedule; established Azur partnership; brownfield lowers permitting risk.",
-    sources: ["https://www.datacenterdynamics.com/en/news/nebius-plans-240mw-data-center-in-b%C3%A9thune-france/"]
+    delivery: "2026-Q4 (partial; was 2026-Q3)", online: "Partial ops since ~Nov 2026 (MW not disclosed; 0 MW confirmed)",
+    note: "DELAYED vs plan. Original (DCD Feb 12 2026): Phase 1 late summer 2026, ~120 MW EOY 2026, 240 MW EOY 2027. Latest: L'Informé Oct 26 2026 = Phase 1 60 MW opens Dec 2026; La Voix du Nord Dec 7 2026 = equipment running 'for a few weeks', far from full capacity. 0 MW confirmed online by Nebius.",
+    desc: "240 MW on former Bridgestone tyre plant (Azur Datacenter builds/operates, Nebius tenant). Original plan (CCO Tom Blackwell, DCD Feb 12 2026): Phase 1 online late summer 2026, ~120 MW by EOY 2026, full 240 MW EOY 2027. Status Dec 2026: first equipment running for a few weeks (La Voix du Nord, Dec 7 2026), second white room under construction (ICI, Dec 7 2026); Phase 1 = 60 MW reported for Dec 2026 (L'Informé, Oct 26 2026, unconfirmed). Grid (secondary, GridReadiness Nov 2026): ~45 MW available at start, permanent connection ~3 years away; gas filing 48.3 MWth as top-up/backup. Nebius has not disclosed active MW (Q3 2026 letter gives no site figure).",
+    risk: "MEDIUM",
+    riskReason: "Phase 1 slipped from late summer to ~Nov/Dec 2026; ~120 MW EOY 2026 unlikely with ~45 MW initial grid (secondary); full 240 MW depends on permanent grid connection reportedly ~3 years away (secondary source). Active MW undisclosed.",
+    sources: ["https://www.datacenterdynamics.com/en/news/nebius-plans-240mw-data-center-in-b%C3%A9thune-france/", "https://www.lavoixdunord.fr/1761746/article/2026-12-07/nebius-bethune-demarre-ce-qui-doit-devenir-le-plus-gros-data-center-d-europe", "https://www.ici.fr/hauts-de-france/pas-de-calais-62/bethune/l-ancien-site-de-bridgestone-accueille-un-data-center-a-bethune-7328220", "https://synapsepicardie.fr/article/data-center-lezennes-association-19-octobre-2026-complexe-moto-mel-bethune-nebius-pme-hauts-de-france", "https://gridreadiness.com/blog/bethune-nebius-grid-45-mw-gas-bridge-case-study.html"]
   },
   { id: 5, name: "Minneapolis, MN", lat: 44.9778, lng: -93.2650,
     status: "online", mw: 100, region: "Americas",
@@ -361,6 +361,9 @@ const EVENTS = [
     title: "NJDEP Fines DataOne $1.07M", desc: "Largest NJ data center penalty: 62 Caterpillar natural-gas generators (~123 MW) installed and operated without air permits (Jul 29 inspection). 45 days from receipt to apply for permits or stop the generators (~early Nov 2026). DataOne disputes but will apply.", tags: ["Risk", "NJ"] },
   { date: "Oct 22, 2026", label: "Independence TRO hearing", color: "#ef4444", pos: "bot",
     title: "Independence MO: TRO Hearing", desc: "9 a.m., Eastern Jackson County Courthouse: hearing on Independence GUARD Alliance motion for a temporary restraining order to halt Nebius construction, plus defendants' motion to dismiss. No halt ordered as of Oct 19 2026.", tags: ["Risk", "Missouri"] },
+  // [2026-12-08] Béthune delay vs original plan (JR-approved 2026-12-08). Sources: DCD 2026-02-12, L'Informé 2026-10-26, La Voix du Nord + ICI 2026-12-07, GridReadiness (secondary) 2026-11-12
+  { date: "Dec 7, 2026", label: "Béthune delayed vs plan", color: "#ef4444", pos: "top",
+    title: "Béthune: Phase 1 Late vs Original Plan", desc: "Original plan (DCD Feb 12 2026): Phase 1 late summer 2026, ~120 MW EOY 2026, 240 MW EOY 2027. La Voix du Nord (Dec 7 2026): equipment running for a few weeks, far from full capacity; L'Informé (Oct 26) reported Phase 1 = 60 MW opening Dec 2026. Nebius has confirmed 0 MW online. Grid ~45 MW at start, permanent connection ~3 yrs away (GridReadiness, secondary).", tags: ["Risk", "France"] },
   { date: "2027 Target", label: "Lappeenranta + IPP 250 MW", color: "#f59e0b", pos: "bot",
     title: "2027: Lappeenranta P1 + IPP 250 MW", desc: "Lappeenranta Phase 1 live. IPP 250 MW phase by Oct 2027. Béthune ramps to full 240 MW EOY 2027.", tags: ["Target", "2027"] },
   // [2026-10-20] Was "2028 Target: Independence MO Phase 1"; Nebius Q1 2026 shareholder letter (2026-05-13) targets Missouri operational in 2027 (quarter not given)
@@ -372,7 +375,7 @@ const EVENTS = [
     title: "2030: Independence Fully Operational", desc: "Independence MO 1.2 GW fully operational. End of $10.6B/yr CapEx ramp.", tags: ["Target", "2030"] }
 ];
 
-const LAST_UPDATE = "2026-10-19";
+const LAST_UPDATE = "2026-12-08";
 
 const NEBIUS_EARNINGS_Q1_2026 = {
   contractedPowerGW: 4.0,
