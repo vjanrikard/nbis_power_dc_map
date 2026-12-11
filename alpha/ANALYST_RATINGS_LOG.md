@@ -22,6 +22,12 @@ consistent so `analysts.json` updates stay easy.
 
 <!-- ═══ NEW ENTRIES BELOW THIS LINE — PREPEND ABOVE THE SEED BLOCK ═══ -->
 
+## 2026-12-09 — Canaccord Genuity — Initiates — $190 (new) — Buy
+
+**Analyst:** Kingsley Crane. **Source:** [GuruFocus – NBIS Initiated by Canaccord Genuity at Buy, $190 Target](https://www.gurufocus.com/news/9248115/nbis-initiated-by-canaccord-genuity-at-buy-190-target) · scan 2026-12-11 (published 12/09/2026 10:02). Also: [24/7 Wall St. – Canaccord's Kingsley Crane Just Set a $190 Target on Nebius](https://247wallst.com/investing/2026/12/09/canaccords-kingsley-crane-just-set-a-190-target-on-nebius-the-stock-is-up-4-heres-what-it-means-for-a-65-year-old-with-150000-in-nebius/), [MarketBeat – Nebius Group Stock Rated Buy in New Coverage at Canaccord Genuity Group](https://www.marketbeat.com/instant-alerts/analyst-nebius-group-nasdaq-nbis-stock-rated-buy-in-new-coverage-at-canaccord-genuity-group-2026-12-09/) (not opened). *(Event predates the 24h window; picked up late, not previously logged.)*
+
+Canaccord started coverage at Buy/$190 (~95–105% upside vs ~$92.5–97.5), arguing the AI-infra discount reflects fear rather than fundamentals, calling 2027 a "delivery year" for neoclouds and favouring power-secured, contracted capacity where customer prepayments fund the build (Q3 prepayments >100% of associated capex); risks named are NJ slippage into 2027 and $40–45B 2027 capex. Shares rose ~4% intraday. **New firm — not in `analysts.json` ratings[] — flagged for operator review.**
+
 ## 2026-12-07 — BNP Paribas — Lowers — $198 (▼201 vs prev $399) — Outperform
 
 **Analyst:** Daniel Wang, Stefan Slowinski. **Source:** [KuCoin (Benzinga reprint) – Nebius Group Shares Drop 17% Amid AI Infrastructure Concerns and Funding Delays](https://www.kucoin.com/news/flash/nebius-group-shares-drop-17-amid-ai-infrastructure-concerns-and-funding-delays) · scan 2026-12-08 (release time 2026-12-07 16:17). Also: [ad-hoc-news.de – Nebius Stock: Bloomberg Cuts Sector Capex by 40% as Microsoft's New Jersey Handover Slips to Q2 2027](https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/nebius-stock-bloomberg-cuts-sector-capex-by-40-prozent-as-microsoft-s-new-jersey-handover-slips-to/70655702), [Benzinga – Nebius Group Stock Tumbles on Data Center Delays and Funding Concerns](https://www.benzinga.com/markets/tech/26/12/63919249/nebius-group-stock-tumbles-on-data-center-delays-and-funding-concerns-whats-next) (original, not opened, 403).
