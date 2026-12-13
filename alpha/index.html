@@ -469,7 +469,7 @@ if (restoreBtn) restoreBtn.click();
 // ─── Language toggle ───
 async function loadI18N() {
   try {
-    const r = await fetch('data/i18n.json');
+    const r = await fetch('data/i18n.json', { cache: 'no-cache' });
     I18N = await r.json();
     applyLang(CURRENT_LANG);
   } catch (e) { console.warn('i18n load failed', e); }
@@ -501,7 +501,7 @@ let AN_SORT = { key: 'date', dir: 'desc' };
 
 async function loadAnalysts() {
   try {
-    const r = await fetch('data/analysts.json');
+    const r = await fetch('data/analysts.json', { cache: 'no-cache' });
     ANALYSTS = await r.json();
     renderAnalysts();
   } catch (e) { console.warn('analysts load failed', e); }
@@ -668,7 +668,7 @@ function wireSortHandlers() {
 let TECH = null;
 async function loadTechnicals() {
   try {
-    const r = await fetch('data/technicals.json');
+    const r = await fetch('data/technicals.json', { cache: 'no-cache' });
     TECH = await r.json();
     renderTechnicals();
   } catch (e) { console.warn('technicals load failed', e); }
@@ -844,7 +844,7 @@ function toggleCapacityRegion(region) {
 // ─── Section 6: News (company news from data/news.json) ───
 async function loadCompanyNews() {
   try {
-    const r = await fetch('data/news.json');
+    const r = await fetch('data/news.json', { cache: 'no-cache' });
     if (!r.ok) return;
     const data = await r.json();
     const list = document.getElementById('news-list');
@@ -942,7 +942,7 @@ function setToday() {
 // ─── Section 7 sub-block: Timeline ───
 async function loadTimeline() {
   try {
-    const r = await fetch('data/timeline.json');
+    const r = await fetch('data/timeline.json', { cache: 'no-cache' });
     if (!r.ok) return;
     const data = await r.json();
     const list = document.getElementById('timeline-list');
@@ -965,7 +965,7 @@ async function loadTimeline() {
 let INSIDERS = null;
 async function loadInsiders() {
   try {
-    const r = await fetch('data/insiders.json');
+    const r = await fetch('data/insiders.json', { cache: 'no-cache' });
     if (!r.ok) return;
     INSIDERS = await r.json();
     renderInsiders();
