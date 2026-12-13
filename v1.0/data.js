@@ -129,7 +129,7 @@ const SITES = [
     chips: ["NVIDIA Blackwell"], partner: "Hoar Construction",
     delivery: "2027-2028", online: "2027 (Nebius Q1/Q3 letters; was 'Spring 2027', no primary source); initial energization target Q4 2026 (Nebius project page, not confirmed - UVERIFISERT)",
     note: "Construction underway; new zoning ordinance active Jun 13 2026; neighbor lawsuit Jul 9 2026 adds to SELC/Humane Society litigation; Nebius project page: initial commissioning/energization Q4 2026 (unconfirmed), build-out through 2028; Phase 1 ~100 MW / Phase 2 ~200 MW fall 2028 (UVERIFISERT, AAIG secondary); court hearing 2027-03-08 (Northwise 2026-11-09)",
-    desc: "80 acres at 201 Milan Parkway. GC: Hoar Construction. Phase 1 ~100 MW spring 2027, Phase 2 ~200 MW fall 2028. Substation variance approved after April 2026 delay. Jun 13 2026: city moratorium ended, replaced by new DC zoning ordinance — Nebius withdrew a design change (basement + added building height) to comply. Jul 9 2026: two neighbors filed a fresh lawsuit to stop the project, on top of SELC/Humane Society suits — same EJ playbook as Vineland.",
+    desc: "80 acres at 201 Milan Parkway. GC: Hoar Construction. Online 2027 (Nebius Q1/Q3 letters; Phase 1 ~100 MW / Phase 2 ~200 MW fall 2028 UVERIFISERT). Substation variance approved after April 2026 delay. Jun 13 2026: city moratorium ended, replaced by new DC zoning ordinance — Nebius withdrew a design change (basement + added building height) to comply. Jul 9 2026: two neighbors filed a fresh lawsuit to stop the project, on top of SELC/Humane Society suits — same EJ playbook as Vineland.",
     risk: "HIGH",
     riskReason: "Multiple active lawsuits (SELC + Humane Society + Jul 2026 neighbor suit). Rising local opposition (protests, water/noise/power concerns). Environmental Justice exposure mirrors Vineland NJ. New Birmingham zoning ordinance constrains future design changes; Phase 1 timing at risk. Court proceedings continue 2027-03-08 with a permanent construction injunction among the remedies sought (Northwise 2026-11-09, secondary).",
     sources: [
@@ -193,7 +193,7 @@ const SITES = [
     ]
   },
   { id: 5, name: "Minnesota (Woodbury, us-north1)", lat: 44.9239, lng: -92.9594,
-    status: "online", mw: 100, region: "Americas",
+    status: "planned", mw: 100, region: "Americas",
     chips: ["NVIDIA Blackwell"], partner: "TBD (landlord not disclosed)",
     delivery: "2026 (colo contract Feb 2026; go-live UVERIFISERT)", online: "Private region us-north1 (Woodbury) documented; MW and go-live date UVERIFISERT",
     note: "UVERIFISERT: MW 100 has no source. Nebius docs list us-north1 = Woodbury, MN (private region), no MW or landlord (Northwise 2026-09-17, secondary). Earlier Minneapolis link (1001 3rd Ave S, Cloud Capital/Arcapita, 21 MW + 10 MW; DCD 2026-01-14) is not confirmed as Nebius' site - anchor tenant there is G42/Core42 (Bloomberg 2026-05-06). Nebius 20-F 2026-04-30: Minnesota colo contract Feb 2026. Coordinates approximate (Woodbury city)",
@@ -283,9 +283,9 @@ const SITES = [
     chips: ["NVIDIA Blackwell", "H200"], partner: "Patmos AI Campus",
     delivery: "2025-04", online: "Apr 2025",
     note: "Launched Apr 2025 (Nebius 6-K 2025-08-07), compute added Jul 2025; 5 MW initial, up to 40 MW 'at full potential' (Nebius blog) - 40 MW reached is UVERIFISERT; Patmos describes a 25 MW retrofit (Northwise 2026-09-17, secondary)",
-    desc: "US gateway facility at Patmos AI Campus (former KC Star). 5 MW live Q1 2025; contracted expansion to 40 MW late 2026.",
+    desc: "US gateway facility at Patmos AI Campus (former KC Star). 5 MW live Apr 2025; contracted expansion to 40 MW late 2026.",
     risk: "LOW",
-    riskReason: "Operational since Q1 2025; small footprint; established Patmos partnership. Whether 40 MW is reached: UVERIFISERT.",
+    riskReason: "Operational since Apr 2025; small footprint; established Patmos partnership. Whether 40 MW is reached: UVERIFISERT.",
     sources: [
       "https://www.businesswire.com/news/home/20241119926895/en/Patmos-Announces-Nebius-as-First-Tenant-in-New-Kansas-City-Data-Center",
       "https://finance.yahoo.com/news/nebius-announces-300-mw-data-120018907.html",
@@ -530,7 +530,7 @@ const EVENTS = [
     title: "2030: Independence Fully Operational", desc: "Independence MO 1.2 GW fully operational. End of $10.6B/yr CapEx ramp.", tags: ["Target", "2030"] }
 ];
 
-const LAST_UPDATE = "2026-12-08";
+const LAST_UPDATE = "2026-12-13";
 
 const NEBIUS_EARNINGS_Q1_2026 = {
   contractedPowerGW: 4.0,
