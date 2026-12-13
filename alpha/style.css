@@ -257,6 +257,74 @@ td {
 tr:nth-child(even) td { background: var(--surface2); }
 tr:hover td { background: rgba(0,212,255,0.06); }
 
+/* Capacity tracker — clickable region rows */
+.cap-region-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin: -4px 0 10px;
+}
+.cap-region-table tr.cap-region-row {
+  cursor: pointer;
+  user-select: none;
+}
+.cap-region-table tr.cap-region-row td {
+  color: var(--text);
+  font-weight: 600;
+  background: var(--surface);
+}
+.cap-region-table tr.cap-region-row:hover td {
+  background: rgba(0, 212, 255, 0.12);
+}
+.cap-region-table tr.cap-region-row:focus {
+  outline: none;
+}
+.cap-region-table tr.cap-region-row:focus-visible td {
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+.cap-region-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cap-chevron {
+  color: var(--teal);
+  font-size: 11px;
+  width: 1em;
+  text-align: center;
+  line-height: 1;
+}
+.cap-region-table tr.cap-loc-row td {
+  background: #0d1424;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.82);
+  border-bottom-color: rgba(30, 58, 95, 0.65);
+}
+.cap-region-table tr.cap-loc-row:hover td {
+  background: rgba(0, 212, 255, 0.05);
+}
+.cap-loc-name {
+  padding-left: 28px !important;
+}
+.cap-loc-label {
+  color: var(--text);
+  margin-right: 8px;
+}
+.cap-mw-online {
+  color: var(--green) !important;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.badge-construction {
+  background: rgba(245, 158, 11, 0.20);
+  color: var(--amber);
+  border: 1px solid rgba(245, 158, 11, 0.40);
+}
+.badge-planned {
+  background: rgba(96, 165, 250, 0.20);
+  color: var(--blue);
+  border: 1px solid rgba(96, 165, 250, 0.40);
+}
+
 /* Sortable table headers */
 th.th-sort {
   cursor: pointer;
