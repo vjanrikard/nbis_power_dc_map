@@ -596,15 +596,17 @@ function renderAnalysts() {
     const ratingLower = (r.rating || '').toLowerCase();
     const cls = ratingLower.includes('buy') || ratingLower.includes('outperform') ? 'badge-buy' :
                 ratingLower.includes('sell') || ratingLower.includes('underperform') ? 'badge-sell' : 'badge-hold';
-    const up = upside(r.target);
+    const up = r.target != null ? upside(r.target) : null;
     const upHtml = up == null ? '—' :
                    `<span style="color:${up >= 0 ? 'var(--green)' : 'var(--red)'}; font-weight:600;">${up >= 0 ? '+' : ''}${up.toFixed(1)}%</span>`;
     let arrow = '';
-    if (r.target > r.prevTarget)      arrow = `<span style="color:var(--green); margin-left:4px;">▲${r.target - r.prevTarget}</span>`;
+    const hasT = r.target != null, hasP = r.prevTarget != null;
+    if (!hasT || !hasP) { /* no arrow when either target is missing */ }
+    else if (r.target > r.prevTarget)      arrow = `<span style="color:var(--green); margin-left:4px;">▲${r.target - r.prevTarget}</span>`;
     else if (r.target < r.prevTarget) arrow = `<span style="color:var(--red); margin-left:4px;">▼${r.prevTarget - r.target}</span>`;
     // visual bar
-    const barWidth = maxTarget ? Math.min((r.target / maxTarget) * 100, 100) : 0;
-    const barColor = up != null && up >= 0 ? 'var(--green)' : 'var(--red)';
+    const barWidth = (maxTarget && hasT) ? Math.min((r.target / maxTarget) * 100, 100) : 0;
+    const barColor = !hasT ? 'transparent' : (up != null && up >= 0 ? 'var(--green)' : 'var(--red)');
     const barHtml = `<div style="background:var(--surface2); border-radius:3px; height:10px; width:120px; overflow:hidden;">
                        <div style="background:${barColor}; height:100%; width:${barWidth}%;"></div>
                      </div>`;
@@ -612,10 +614,10 @@ function renderAnalysts() {
     return `<tr>
       <td style="color:var(--muted); white-space:nowrap;">${r.date}</td>
       <td>${r.firm}</td>
-      <td style="color:var(--muted);">${r.analyst}</td>
+      <td style="color:var(--muted);">${r.analyst || '—'}</td>
       <td><span class="badge ${cls}">${r.rating}</span></td>
-      <td style="text-align:right; white-space:nowrap; color:var(--teal); font-weight:600;">$${r.target.toFixed(2)}${arrow}</td>
-      <td style="text-align:right; color:var(--muted);">$${r.prevTarget.toFixed(2)}</td>
+      <td style="text-align:right; white-space:nowrap; color:var(--teal); font-weight:600;">${hasT ? '$' + r.target.toFixed(2) : '—'}${arrow}</td>
+      <td style="text-align:right; color:var(--muted);">${hasP ? '$' + r.prevTarget.toFixed(2) : '—'}</td>
       <td style="text-align:right;">${upHtml}</td>
       <td>${barHtml}</td>
     </tr>`;
