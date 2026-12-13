@@ -175,7 +175,7 @@ function createMarker(site) {
   m.bindPopup(`
     <div class="popup-title">${site.name}</div>
     <div class="popup-row">Status: <span><span class="status-badge ${badgeClass}">${statusLabel[site.status]}</span></span></div>
-    <div class="popup-row">Capacity: <span>${site.mw} MW</span></div>
+    <div class="popup-row">Capacity: <span>${site.mw ? site.mw + ' MW' : 'Not disclosed'}</span></div>
     <div class="popup-row">Region: <span>${site.region}</span></div>
     <div class="popup-row">Partner: <span>${site.partner}</span></div>
     <div class="popup-row">Expected Online: <span>${site.online}</span></div>
@@ -221,7 +221,7 @@ function renderSidebar() {
         <div class="site-name">${s.name}</div>
         <div class="site-meta">
           <span class="status-badge badge-${s.status}">${statusLabel[s.status]}</span>
-          <span>${s.mw} MW</span>
+          <span>${s.mw ? s.mw + ' MW' : 'MW n/a'}</span>
         </div></div>`;
     });
   });

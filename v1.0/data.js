@@ -193,11 +193,11 @@ const SITES = [
     ]
   },
   { id: 5, name: "Minnesota (Woodbury, us-north1)", lat: 44.9239, lng: -92.9594,
-    status: "planned", mw: 100, region: "Americas",
+    status: "planned", mw: 0, region: "Americas",
     chips: ["NVIDIA Blackwell"], partner: "TBD (landlord not disclosed)",
     delivery: "2026 (colo contract Feb 2026; go-live UVERIFISERT)", online: "Private region us-north1 (Woodbury) documented; MW and go-live date UVERIFISERT",
-    note: "UVERIFISERT: MW 100 has no source. Nebius docs list us-north1 = Woodbury, MN (private region), no MW or landlord (Northwise 2026-09-17, secondary). Earlier Minneapolis link (1001 3rd Ave S, Cloud Capital/Arcapita, 21 MW + 10 MW; DCD 2026-01-14) is not confirmed as Nebius' site - anchor tenant there is G42/Core42 (Bloomberg 2026-05-06). Nebius 20-F 2026-04-30: Minnesota colo contract Feb 2026. Coordinates approximate (Woodbury city)",
-    desc: "Nebius' documented Minnesota region (us-north1) is in Woodbury, MN, listed as a private region for existing deployments. MW, landlord and go-live date are not disclosed by Nebius (UVERIFISERT); the 100 MW on this map has no source. Corrected 2026-12-08: the earlier Minneapolis attribution to Cloud Capital/Arcapita (21 MW stabilized, 2026-01-14) could not be tied to Nebius; Bloomberg (2026-05-06) reports G42/Core42 as anchor tenant of that building.",
+    note: "MW not disclosed by Nebius - no figure shown (JR-godkjent 2026-12-13; the previous 100 MW had no source and was removed). Nebius docs list us-north1 = Woodbury, MN (private region), no MW or landlord (Northwise 2026-09-17, secondary). The 21 MW + 10 MW at 1001 3rd Ave S (Cloud Capital/Arcapita; DCD 2026-01-14) belongs to the G42/Core42-anchored building (Bloomberg 2026-05-06) and is NOT attributed to Nebius. Nebius 20-F 2026-04-30: Minnesota colo contract Feb 2026. Coordinates approximate (Woodbury city)",
+    desc: "Nebius' documented Minnesota region (us-north1) is in Woodbury, MN, listed as a private region for existing deployments. MW, landlord and go-live date are not disclosed by Nebius, so this map shows no capacity figure for the site (updated 2026-12-13; the earlier 100 MW had no source). Corrected 2026-12-08: the earlier Minneapolis attribution to Cloud Capital/Arcapita (21 MW stabilized, 2026-01-14) could not be tied to Nebius; Bloomberg (2026-05-06) reports G42/Core42 as anchor tenant of that building, so that capacity is not counted here.",
     risk: "LOW",
     riskReason: "MW, landlord and go-live unverified (UVERIFISERT); earlier Cloud Capital/Arcapita attribution removed 2026-12-08 (JR-approved).",
     sources: [
