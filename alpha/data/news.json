@@ -1,6 +1,24 @@
 {
-  "asOf": "2026-09-08",
+  "asOf": "2026-12-14",
   "entries": [
+    {
+      "date": "2026-12-11",
+      "headline": "Neocloud-salget treffer NBIS: -27 % på seks handelsdager etter at Bloomberg Intelligence kuttet sektorens capex-anslag ~40 %",
+      "category": "Risk",
+      "impact": "bear",
+      "source": "https://slicast.com/commentary/nebius-2026-12-10",
+      "sourceLabel": "Slicast / 24-7 Wall St / Bloomberg Intelligence",
+      "body": "NBIS stengte på $84,29 fredag 11. desember 2026, ned fra $114,85 den 3. desember - et fall på 27 % over seks handelsdager, og 72 % under 52-ukers toppen på $299,86. Sluttkurser (verifisert mot kursdata, ikke overskrifter): 3/12 $114,85 - 7/12 $93,71 - 8/12 $92,54 - 9/12 $100,11 - 10/12 $90,23 - 11/12 $84,29. Driverne er sektorbrede, ikke Nebius-spesifikke: Bloomberg Intelligence kuttet anslagene for neocloud-investeringer med omtrent 40 %; Elon Musk gjentok advarselen om finansiering av AI-infrastruktur på X, hvorpaa CRWV, NBIS og IREN falt samtidig; og konkurrenten Nscale satte datasenterprosjektet i West Virginia på pause, noe markedet leser som et signal om finansieringsproblemer i hele bransjen. MERK kildeavvik: Perplo oppga -9,40 % i overskriften og -5,8 % i brødteksten for 11/12; faktisk endring regnet fra sluttkurs er -6,6 %. Slicast daterte et 9,8 %-fall til 9. desember, mens kursdataene viser at det skjedde 10. desember. Fundamentalt staar Q3 2026 med omsetning $980,8 mill. (+571 % år over år) og RPO $38,7 mrd., men selskapet kuttet samtidig omsetningsguidingen for 2026 - Reuters og Tech.eu oppgir forsinkelser i overlevering av datasenterkapasitet som årsak - og løftet capex-planen for 2027 til $40-45 mrd., mot $4,07 mrd. for hele 2025. Finansieringen skal etter planen dekkes 75-85 % eksternt; hittil er $3,5 mrd. sikret gjennom en senior secured-fasilitet med Citi i november."
+    },
+    {
+      "date": "2026-12-07",
+      "headline": "Nebius henter to datasenter-VP-er fra Vantage-miljøet: Alfonso Romano (global site acquisition) og Robbie Mcghie (bygging EMEA/APAC)",
+      "category": "Expansion",
+      "impact": "bull",
+      "source": "https://wisevoter.com/world/2026/12/07/nebius-appoints-data-center-infrastructure-vps",
+      "sourceLabel": "LinkedIn (Andrey Blokhin) via DatacenterDynamics / Wisevoter / Baxtel",
+      "body": "Medgründer og SVP for infrastruktur Andrey Blokhin kunngjorde 7. desember 2026 på LinkedIn at Nebius har ansatt to ledere til datasenterorganisasjonen. Alfonso Romano blir VP for global site acquisition og colocation; han kommer fra fire år i Vantage Data Centers, sist som VP for EMEA site acquisitions and development, og har tidligere jobbet i Microsoft og AWS. Robbie Mcghie blir VP for construction and development i EMEA og APAC; han har bakgrunn fra Virtus, Vantage og AtlasEdge, der han var chief delivery officer fram til mars 2026. Begge skal lede design-, utviklings- og byggeteam i EMEA og APAC. Blokhin: «One of my priorities is making sure we have the right people leading our data center expansion.» Relevans: ansettelsene retter seg mot nettopp den flaskehalsen som utløste kuttet i 2026-guidingen - forsinket overlevering av kapasitet. To uavhengige kilder (Wisevoter og Baxtel) sporer begge tilbake til DCD og Blokhins LinkedIn-post."
+    },
     {
       "date": "2026-09-08",
       "headline": "Palantir names Nebius its preferred sovereign AI infrastructure partner — compute/inference moves inside Palantir's enterprise perimeter",
@@ -92,15 +110,6 @@
       "impact": "bear"
     },
     {
-      "date": "2026-06-13",
-      "headline": "Birmingham AL: data center moratorium ends — Nebius withdraws design change under new zoning ordinance",
-      "category": "Regulatory",
-      "body": "Birmingham's moratorium on new data centers ended June 13, replaced by a new zoning ordinance for the industry. Nebius had asked the city to adjust the design of its second BHM01 building (add basement for mechanical equipment + increase building height) — the company subsequently backtracked on the change to comply with the new rules. Any future changes to the BHM01 campus, or any new Nebius data center projects, will be subject to Birmingham's updated ordinance.",
-      "source": "https://www.al.com/business/2026/06/ai-company-backtracks-on-change-to-data-center-campus-after-birminghams-new-rules.html",
-      "sourceLabel": "AL.com",
-      "impact": "bear"
-    },
-    {
       "date": "2026-07-07",
       "headline": "Independence MO: 6-month moratorium on new data center approvals — Nebius build continues",
       "category": "Risk",
@@ -137,6 +146,15 @@
       "impact": "bull"
     },
     {
+      "date": "2026-06-13",
+      "headline": "Birmingham AL: data center moratorium ends — Nebius withdraws design change under new zoning ordinance",
+      "category": "Regulatory",
+      "body": "Birmingham's moratorium on new data centers ended June 13, replaced by a new zoning ordinance for the industry. Nebius had asked the city to adjust the design of its second BHM01 building (add basement for mechanical equipment + increase building height) — the company subsequently backtracked on the change to comply with the new rules. Any future changes to the BHM01 campus, or any new Nebius data center projects, will be subject to Birmingham's updated ordinance.",
+      "source": "https://www.al.com/business/2026/06/ai-company-backtracks-on-change-to-data-center-campus-after-birminghams-new-rules.html",
+      "sourceLabel": "AL.com",
+      "impact": "bear"
+    },
+    {
       "date": "2026-05-21",
       "headline": "Bloom Energy deal: up to 328 MW fuel cells for US data centers",
       "category": "Power",
@@ -155,21 +173,21 @@
       "impact": "bull"
     },
     {
-      "date": "2026-05-07",
-      "headline": "NBIS hits new all-time high $195.09 — +33% in 4 days from May 4 close",
-      "category": "Price",
-      "body": "NBIS closed at all-time high $195.09 on May 6 (+10.9% on day). Intraday high $197.89 on May 7 before pulling back to ~$183. From the May 4 close of $176.42 the move to ATH was +10.6% in 2 sessions. IV Percentile 90%, options market pricing ±11.7% move on Q1 earnings May 13.",
-      "source": "https://www.barchart.com/stocks/quotes/NBIS/overview",
-      "sourceLabel": "Barchart",
-      "impact": "bull"
-    },
-    {
       "date": "2026-05-08",
       "headline": "Q1 2026 earnings: May 13 before market open — contracted backlog ~$46B",
       "category": "Earnings",
       "body": "Nebius Group releases Q1 2026 results May 13 2026 before market open. Contracted backlog ~$46B: Microsoft $19.4B + Meta $27B + NVIDIA $2B. ARR target $7–9B by Q4 2026 unchanged.",
       "source": "https://nebius.com/newsroom/nebius-group-announces-date-of-first-quarter-2026-results-and-conference-call",
       "sourceLabel": "Nebius newsroom",
+      "impact": "bull"
+    },
+    {
+      "date": "2026-05-07",
+      "headline": "NBIS hits new all-time high $195.09 — +33% in 4 days from May 4 close",
+      "category": "Price",
+      "body": "NBIS closed at all-time high $195.09 on May 6 (+10.9% on day). Intraday high $197.89 on May 7 before pulling back to ~$183. From the May 4 close of $176.42 the move to ATH was +10.6% in 2 sessions. IV Percentile 90%, options market pricing ±11.7% move on Q1 earnings May 13.",
+      "source": "https://www.barchart.com/stocks/quotes/NBIS/overview",
+      "sourceLabel": "Barchart",
       "impact": "bull"
     },
     {
