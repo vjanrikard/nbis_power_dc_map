@@ -22,6 +22,12 @@ consistent so `analysts.json` updates stay easy.
 
 <!-- ═══ NEW ENTRIES BELOW THIS LINE — PREPEND ABOVE THE SEED BLOCK ═══ -->
 
+## 2026-12-14 — New Street — Initiates — $115 (new) — Buy
+
+**Analyst:** n/a (not named in sources). **Source:** [TheFly via TipRanks – Nebius initiated with a Buy at New Street](https://www.tipranks.com/news/the-fly/nebius-initiated-with-a-buy-at-new-street-thefly-news-2) · scan 2026-12-15 (datePublished 2026-12-14T22:50Z). Also: [ad-hoc-news.de – Nebius Stock: A Securities Probe, a Fresh Buy Call, and the Capex Question in Between](https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/nebius-stock-a-securities-probe-a-fresh-buy-call-and-the-capex-question-in-between/70672835), [Stocktwits via Yahoo Finance – NBIS, CRWV, SNDK, INTC Tumble Over 50% In Q4](https://finance.yahoo.com/markets/stocks/articles/nbis-crwv-sndk-intc-tumble-062523663.html) (confirms Monday Buy initiation, no target stated).
+
+New Street started coverage of three neoclouds (NBIS, CRWV, IREN), all at Buy with CoreWeave its preferred stock, expecting AI compute capacity to grow seven-fold by 2030, multiyear contracts to secure revenue and support financing, and scarcity pricing to lift initial contract returns. $115 is the lowest target among the Buy-equivalent ratings logged since November. **New firm — not in `analysts.json` ratings[] — flagged for operator review.**
+
 ## 2026-12-09 — Canaccord Genuity — Initiates — $190 (new) — Buy
 
 **Analyst:** Kingsley Crane. **Source:** [GuruFocus – NBIS Initiated by Canaccord Genuity at Buy, $190 Target](https://www.gurufocus.com/news/9248115/nbis-initiated-by-canaccord-genuity-at-buy-190-target) · scan 2026-12-11 (published 12/09/2026 10:02). Also: [24/7 Wall St. – Canaccord's Kingsley Crane Just Set a $190 Target on Nebius](https://247wallst.com/investing/2026/12/09/canaccords-kingsley-crane-just-set-a-190-target-on-nebius-the-stock-is-up-4-heres-what-it-means-for-a-65-year-old-with-150000-in-nebius/), [MarketBeat – Nebius Group Stock Rated Buy in New Coverage at Canaccord Genuity Group](https://www.marketbeat.com/instant-alerts/analyst-nebius-group-nasdaq-nbis-stock-rated-buy-in-new-coverage-at-canaccord-genuity-group-2026-12-09/) (not opened). *(Event predates the 24h window; picked up late, not previously logged.)*
