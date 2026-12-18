@@ -22,6 +22,12 @@ consistent so `analysts.json` updates stay easy.
 
 <!-- ═══ NEW ENTRIES BELOW THIS LINE — PREPEND ABOVE THE SEED BLOCK ═══ -->
 
+## 2026-12-16 — Baird — Downgrades — $110 (▼90 vs prev $200) — Neutral (from Outperform)
+
+**Analyst:** Rob Oliver (per GuruFocus). **Source:** [GuruFocus – NBIS Downgraded by Baird to Neutral, Price Target Cut to $110](https://www.gurufocus.com/news/9259090/nbis-downgraded-by-baird-to-neutral-price-target-cut-to-110) · scan 2026-12-18 (published 12/16/2026 05:33). Also: [24/7 Wall St. – Nebius Jumps 9% Despite Baird Downgrading the AI Cloud Stock and Cutting Its Price Target to $110 From $200 Over 2027 Funding Worries](https://247wallst.com/investing/2026/12/16/nebius-jumps-9-despite-baird-downgrading-the-ai-cloud-stock-and-cutting-its-price-target-to-110-from-200-over-2027-funding-worries-2/), [Invezz – Nebius stock: Baird cuts price target to $110 on funding risks](https://invezz.com/en-ae/news/2026/12/16/nebius-stock-baird-cuts-price-target-to-dollar110-on-funding-risks/) (not opened). *(Event predates the 24h window; picked up late, not previously logged.)*
+
+Baird cut to Neutral and its target ~45% to $110, centring the call on execution and funding: the Vineland, NJ delay and Nebius' limited experience securing multibillion-dollar financing for $40–45B 2027 capex. NBIS still rose ~9% to ~$93 that afternoon alongside a CRWV (+13%) rebound. First rating downgrade among the brokers logged since Q3 results. **Rating and target changed vs `analysts.json` ratings[] (Baird Outperform/$200 at 2026-11-13) — flagged for operator review.**
+
 ## 2026-12-14 — New Street — Initiates — $115 (new) — Buy
 
 **Analyst:** n/a (not named in sources). **Source:** [TheFly via TipRanks – Nebius initiated with a Buy at New Street](https://www.tipranks.com/news/the-fly/nebius-initiated-with-a-buy-at-new-street-thefly-news-2) · scan 2026-12-15 (datePublished 2026-12-14T22:50Z). Also: [ad-hoc-news.de – Nebius Stock: A Securities Probe, a Fresh Buy Call, and the Capex Question in Between](https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/nebius-stock-a-securities-probe-a-fresh-buy-call-and-the-capex-question-in-between/70672835), [Stocktwits via Yahoo Finance – NBIS, CRWV, SNDK, INTC Tumble Over 50% In Q4](https://finance.yahoo.com/markets/stocks/articles/nbis-crwv-sndk-intc-tumble-062523663.html) (confirms Monday Buy initiation, no target stated).
