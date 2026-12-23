@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-22",
+  "lastUpdate": "2026-12-23",
   "lastUpdateSource": "Market data auto-updated by update_technicals.js (Yahoo, close 2026-12-21). Per-firm ratings unchanged — update those manually after analyst actions.",
   "marketData": {
     "asOf": "2026-12-21",
@@ -10,8 +10,8 @@
     "dayLow": 98.33,
     "dayHigh": 106.65,
     "marketCap": 25637460709,
-    "volume": 18741500,
-    "avgDailyVolume": 25955295,
+    "volume": 18856000,
+    "avgDailyVolume": 25961020,
     "yearLow": 73.52,
     "yearHigh": 299.86,
     "currency": "USD",

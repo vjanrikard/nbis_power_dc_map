@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-22",
+  "lastUpdate": "2026-12-23",
   "lastUpdateSource": "alpha/scan/update_technicals.js — Yahoo Finance daily OHLCV (500 bars, close 2026-12-21) + 5-min intraday VWAP. Pine-equivalent formulas (Wilder smoothing).",
   "ticker": "NBIS",
   "exchange": "NASDAQ",
@@ -65,9 +65,9 @@
       "note": "Price -37.25% BELOW — REGIME BREAK"
     },
     "vwap": {
-      "value": 100.65,
-      "status": "bear",
-      "note": "Session VWAP 2026-12-21 from Yahoo 5-min bars (78 bars). Close BELOW — sellers held control into the close. Resets daily."
+      "value": 93.57,
+      "status": "bull",
+      "note": "Session VWAP 2026-12-22 from Yahoo 5-min bars (78 bars). Close ABOVE — buyers in control into the close. Resets daily."
     },
     "atrPct": {
       "value": 11.35,
@@ -75,9 +75,9 @@
       "note": "ATR 11.35% — EXTREME volatility (>4% = reduce size)"
     },
     "volSpike": {
-      "value": 0.72,
+      "value": 0.73,
       "status": "neutral",
-      "note": "Volume 0.72x 20-day average — no spike"
+      "note": "Volume 0.73x 20-day average — no spike"
     }
   },
   "score": {
