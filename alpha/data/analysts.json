@@ -1,21 +1,21 @@
 {
-  "lastUpdate": "2026-12-23",
-  "lastUpdateSource": "Market data auto-updated by update_technicals.js (Yahoo, close 2026-12-21). Per-firm ratings unchanged — update those manually after analyst actions.",
+  "lastUpdate": "2026-12-24",
+  "lastUpdateSource": "Market data auto-updated by update_technicals.js (Yahoo, close 2026-12-23). Per-firm ratings unchanged — update those manually after analyst actions.",
   "marketData": {
-    "asOf": "2026-12-21",
-    "currentPrice": 99.37,
-    "previousClose": 106.17,
-    "priceChange": -6.8,
-    "changePct": -6.4,
-    "dayLow": 98.33,
-    "dayHigh": 106.65,
-    "marketCap": 25637460709,
-    "volume": 18856000,
-    "avgDailyVolume": 25961020,
+    "asOf": "2026-12-23",
+    "currentPrice": 95.31,
+    "previousClose": 93.03,
+    "priceChange": 2.28,
+    "changePct": 2.45,
+    "dayLow": 90.71,
+    "dayHigh": 95.58,
+    "marketCap": 24589979370,
+    "volume": 11516600,
+    "avgDailyVolume": 23238065,
     "yearLow": 73.52,
     "yearHigh": 299.86,
     "currency": "USD",
-    "note": "Auto-generated from Yahoo Finance (close 2026-12-21). Market cap = price x 258M shares (SHARES_OUTSTANDING in update_technicals.js — update after dilution)."
+    "note": "Auto-generated from Yahoo Finance (close 2026-12-23). Market cap = price x 258M shares (SHARES_OUTSTANDING in update_technicals.js — update after dilution)."
   },
   "consensusAggregate": {
     "asOf": "2026-07-08",
@@ -29,6 +29,17 @@
     "lowTarget": 129
   },
   "ratings": [
+    {
+      "date": "2026-12-21",
+      "firm": "Cantor Fitzgerald",
+      "analyst": "Brett Knoblauch",
+      "action": "Lowers",
+      "rating": "Overweight",
+      "target": 125,
+      "prevTarget": 182,
+      "sentiment": "bullish",
+      "source": "https://www.tikr.com/blog/nebius-sinks-6-on-cantor-downgrade-over-capacity-delays-analyst-calls-2027-a-stock-picking-year"
+    },
     {
       "date": "2026-12-16",
       "firm": "Baird",
@@ -549,5 +560,5 @@
       "sentiment": "bullish"
     }
   ],
-  "note": "51 ratings from 19 firms. Piper Sandler Lowers to $185 (2026-10-21) was added by the ratings importer and corrected 2026-10-23 (rating, analyst, prevTarget), approved by CoS on behalf of RikardV. Previously: 44 ratings from 18 firms. 15 entries (2026-07-20 → 2026-09-30) synced from ANALYST_RATINGS_LOG.md, approved by RikardV 2026-10-02: new firms William Blair, Rothschild & Co Redburn, Truist, Piper Sandler (Baird already present). Date caveats from the log: Goldman 08-25, Cantor 08-19, Compass Point 08-05 and Northland 07-20 dates are approximate; Cantor prevTarget 129 is the initiation target (intermediate steps unsourced); BNP prevTarget 260 per source (json previously had 255 — interim step unsourced). Compass Point's interim $150→$260 step remains unsourced and is not itemized. Previously: 26 ratings from 12 firms. Northland raise to $248 (2026-05-14, Bitget-verified) approved by RikardV 2026-07-14; the interim $211->$215 step is unsourced, and Chokshi's post-selloff reiteration (ca. 2026-07-13, date unverified) is logged in ANALYST_RATINGS_LOG.md but kept out of ratings[] until dated. Previously: 25 ratings from 12 firms (DA Davidson, BWS Financial, Northland, Goldman Sachs, B of A Securities, Citigroup, Citizens, Morgan Stanley, BNP Paribas, Cantor Fitzgerald, Compass Point, Wolfe Research). 15 entries for 2026 added 2026-07-14 from Benzinga's itemized ratings table. Consensus computed at runtime using 'latest per firm' rule — only the most recent rating per firm counts toward avg/high/low. Analyst '—' = name not disclosed in source. Note: DA Davidson's latest action is 'Assumes Neutral $250' (2026-05-18) — new analyst assumed coverage, replacing Platt's Buy in the consensus."
+  "note": "52 ratings from 19 firms. Piper Sandler Lowers to $185 (2026-10-21) was added by the ratings importer and corrected 2026-10-23 (rating, analyst, prevTarget), approved by CoS on behalf of RikardV. Previously: 44 ratings from 18 firms. 15 entries (2026-07-20 → 2026-09-30) synced from ANALYST_RATINGS_LOG.md, approved by RikardV 2026-10-02: new firms William Blair, Rothschild & Co Redburn, Truist, Piper Sandler (Baird already present). Date caveats from the log: Goldman 08-25, Cantor 08-19, Compass Point 08-05 and Northland 07-20 dates are approximate; Cantor prevTarget 129 is the initiation target (intermediate steps unsourced); BNP prevTarget 260 per source (json previously had 255 — interim step unsourced). Compass Point's interim $150→$260 step remains unsourced and is not itemized. Previously: 26 ratings from 12 firms. Northland raise to $248 (2026-05-14, Bitget-verified) approved by RikardV 2026-07-14; the interim $211->$215 step is unsourced, and Chokshi's post-selloff reiteration (ca. 2026-07-13, date unverified) is logged in ANALYST_RATINGS_LOG.md but kept out of ratings[] until dated. Previously: 25 ratings from 12 firms (DA Davidson, BWS Financial, Northland, Goldman Sachs, B of A Securities, Citigroup, Citizens, Morgan Stanley, BNP Paribas, Cantor Fitzgerald, Compass Point, Wolfe Research). 15 entries for 2026 added 2026-07-14 from Benzinga's itemized ratings table. Consensus computed at runtime using 'latest per firm' rule — only the most recent rating per firm counts toward avg/high/low. Analyst '—' = name not disclosed in source. Note: DA Davidson's latest action is 'Assumes Neutral $250' (2026-05-18) — new analyst assumed coverage, replacing Platt's Buy in the consensus."
 }
