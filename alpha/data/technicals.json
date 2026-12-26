@@ -1,5 +1,5 @@
 {
-  "lastUpdate": "2026-12-25",
+  "lastUpdate": "2026-12-26",
   "lastUpdateSource": "alpha/scan/update_technicals.js — Yahoo Finance daily OHLCV (501 bars, close 2026-12-24) + 5-min intraday VWAP. Pine-equivalent formulas (Wilder smoothing).",
   "ticker": "NBIS",
   "exchange": "NASDAQ",
