@@ -40,32 +40,23 @@
 </header>
 
 <nav class="tabs">
-  <button class="tab-btn active" data-tab="powermap">      <span class="tab-num">1</span><span data-i18n="tab_powermap">Power Map</span></button>
-  <button class="tab-btn"        data-tab="analysts">     <span class="tab-num">2</span><span data-i18n="tab_analysts">Analysts</span></button>
-  <button class="tab-btn"        data-tab="technicals">   <span class="tab-num">3</span><span data-i18n="tab_technicals">Technical</span></button>
-  <button class="tab-btn"        data-tab="macro">        <span class="tab-num">4</span><span data-i18n="tab_macro">Macro</span></button>
-  <button class="tab-btn"        data-tab="capacity">     <span class="tab-num">5</span><span data-i18n="tab_capacity">Capacity</span></button>
-  <button class="tab-btn"        data-tab="news">         <span class="tab-num">6</span><span data-i18n="tab_news">News</span></button>
-  <button class="tab-btn"        data-tab="dcnews">       <span class="tab-num">7</span><span data-i18n="tab_dcnews">DC News</span></button>
-  <button class="tab-btn"        data-tab="thesis">       <span class="tab-num">8</span><span data-i18n="tab_thesis">Thesis</span></button>
-  <button class="tab-btn"        data-tab="insiders">     <span class="tab-num">9</span><span data-i18n="tab_insiders">Insiders</span></button>
-  <button class="tab-btn"        data-tab="charts">       <span class="tab-num">10</span><span data-i18n="tab_charts">Tech Charts</span></button>
-  <button class="tab-btn"        data-tab="atlas">        <span class="tab-num">11</span><span data-i18n="tab_atlas">Customers</span></button>
+  <button class="tab-btn active" data-tab="analysts"><span class="tab-num">1</span><span data-i18n="tab_analysts">Analysts</span></button>
+  <button class="tab-btn"         data-tab="capacity"><span class="tab-num">2</span><span data-i18n="tab_capacity">Capacity</span></button>
+  <button class="tab-btn"         data-tab="atlas"><span class="tab-num">3</span><span data-i18n="tab_atlas">Customers</span></button>
+  <button class="tab-btn"         data-tab="dcnews"><span class="tab-num">4</span><span data-i18n="tab_dcnews">DC News</span></button>
+  <button class="tab-btn"         data-tab="insiders"><span class="tab-num">5</span><span data-i18n="tab_insiders">Insiders</span></button>
+  <button class="tab-btn"         data-tab="macro"><span class="tab-num">6</span><span data-i18n="tab_macro">Macro</span></button>
+  <button class="tab-btn"         data-tab="news"><span class="tab-num">7</span><span data-i18n="tab_news">News</span></button>
+  <button class="tab-btn"         data-tab="charts"><span class="tab-num">8</span><span data-i18n="tab_charts">Tech Charts</span></button>
+  <button class="tab-btn"         data-tab="technicals"><span class="tab-num">9</span><span data-i18n="tab_technicals">Technical</span></button>
+  <button class="tab-btn"         data-tab="thesis"><span class="tab-num">10</span><span data-i18n="tab_thesis">Thesis</span></button>
 </nav>
 
 <main>
 
-  <!-- ═══ 1. POWER MAP ═══ -->
-  <section id="sec-powermap" class="section active">
-    <h1 class="section-h1" data-i18n="h1_powermap">Power Map — Data Center Rollout</h1>
-    <p class="section-sub" data-i18n="sub_powermap">20 locations. Embedded view of the v1.0 map.</p>
-    <div class="iframe-wrap">
-      <iframe src="../v1.0/index.html" title="Nebius Power DC Map v1.0"></iframe>
-    </div>
-  </section>
-
+  
   <!-- ═══ 2. ANALYSTS ═══ -->
-  <section id="sec-analysts" class="section">
+  <section id="sec-analysts" class="section active">
     <h1 class="section-h1" data-i18n="h1_analysts">ANALYSTS RATINGS</h1>
     <p class="section-sub" data-i18n="sub_analysts">Buy/Sell/Hold ratings, price targets and changes.</p>
 
@@ -527,7 +518,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 });
 
 // Restore tab from hash
-const hash = (location.hash || '#powermap').slice(1);
+const hash = (location.hash || '#analysts').slice(1);
 const restoreBtn = document.querySelector(`.tab-btn[data-tab="${hash}"]`);
 if (restoreBtn) restoreBtn.click();
 
