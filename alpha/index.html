@@ -436,28 +436,6 @@
     <h1 class="section-h1" data-i18n="h1_atlas">Customer Atlas</h1>
     <p class="section-sub" data-i18n="sub_atlas">Who actually builds on Nebius — by industry, service and contract type. Every profile links to public sources.</p>
 
-    <div class="stat-grid" id="atlas-stats"></div>
-
-    <div class="card">
-      <h3>Growth <span id="atlas-growth-note" style="color:var(--muted); font-weight:400; font-size:11px; margin-left:8px;"></span></h3>
-      <table>
-        <thead><tr><th>Date</th><th style="text-align:right;">Companies</th><th style="text-align:right;">Change</th><th>Source</th></tr></thead>
-        <tbody id="atlas-growth"></tbody>
-      </table>
-    </div>
-
-    <h2 class="section-h2">Churn &amp; corrections <span id="atlas-rem-count" style="color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0; font-size:11px;"></span></h2>
-    <div class="card">
-      <p style="color:var(--muted); font-size:11px; margin:0 0 10px;">
-        The atlas removes entries publicly with a reason. <strong style="color:var(--orange);">Departures</strong> are real downside — a customer stopped using Nebius.
-        <strong style="color:var(--muted);">Never qualified</strong> is housekeeping: hackathons, demos and hobby projects that never counted.
-      </p>
-      <table>
-        <thead><tr><th>Date</th><th>Company</th><th>Type</th><th>Went to</th><th>Reason</th></tr></thead>
-        <tbody id="atlas-removed"></tbody>
-      </table>
-    </div>
-
     <h2 class="section-h2">All customers <span id="atlas-count" style="color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0; font-size:11px;"></span></h2>
     <div class="card">
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
@@ -484,6 +462,28 @@
           <tbody id="atlas-rows"></tbody>
         </table>
       </div>
+    </div>
+
+    <div class="stat-grid" id="atlas-stats"></div>
+
+    <div class="card">
+      <h3>Growth <span id="atlas-growth-note" style="color:var(--muted); font-weight:400; font-size:11px; margin-left:8px;"></span></h3>
+      <table>
+        <thead><tr><th>Date</th><th style="text-align:right;">Companies</th><th style="text-align:right;">Change</th><th>Source</th></tr></thead>
+        <tbody id="atlas-growth"></tbody>
+      </table>
+    </div>
+
+    <h2 class="section-h2">Churn &amp; corrections <span id="atlas-rem-count" style="color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0; font-size:11px;"></span></h2>
+    <div class="card">
+      <p style="color:var(--muted); font-size:11px; margin:0 0 10px;">
+        The atlas removes entries publicly with a reason. <strong style="color:var(--orange);">Departures</strong> are real downside — a customer stopped using Nebius.
+        <strong style="color:var(--muted);">Never qualified</strong> is housekeeping: hackathons, demos and hobby projects that never counted.
+      </p>
+      <table>
+        <thead><tr><th>Date</th><th>Company</th><th>Type</th><th>Went to</th><th>Reason</th></tr></thead>
+        <tbody id="atlas-removed"></tbody>
+      </table>
     </div>
 
     <p class="source-note">
