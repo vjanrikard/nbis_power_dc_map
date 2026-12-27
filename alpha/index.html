@@ -372,6 +372,11 @@
         <div class="stat-detail">USD across all sells</div>
       </div>
       <div class="stat-card">
+        <div class="stat-label">Discretionary sells</div>
+        <div class="stat-value" id="ins-free" style="color:var(--orange);">—</div>
+        <div class="stat-detail" id="ins-free-detail">excl. 10b5-1 plans and tax withholding</div>
+      </div>
+      <div class="stat-card">
         <div class="stat-label">Top seller</div>
         <div class="stat-value" id="ins-top" style="font-size:13px;">—</div>
         <div class="stat-detail" id="ins-top-role">—</div>
@@ -1030,38 +1035,56 @@ async function loadInsiders() {
 function renderInsiders() {
   if (!INSIDERS) return;
   const s = INSIDERS.summary;
+  const FN = INSIDERS.footnotesByAccession || {};
+  const fmtUSD = n => !n ? '—' :
+                      n >= 1e6 ? '$' + (n/1e6).toFixed(2) + 'M' :
+                      n >= 1e3 ? '$' + (n/1e3).toFixed(1) + 'K' : '$' + n;
+
   document.getElementById('ins-asof').textContent = INSIDERS.asOf ? '· as of ' + INSIDERS.asOf : '';
   document.getElementById('ins-total').textContent = s.totalTransactions;
-  document.getElementById('ins-buys-sells').textContent = `${s.buys} buy · ${s.sells} sell`;
-  document.getElementById('ins-value').textContent = '$' + (s.totalSellValueUSD / 1e6).toFixed(2) + 'M';
-  document.getElementById('ins-top').textContent = s.topSellerName;
-  document.getElementById('ins-top-role').textContent = (s.topSellerRole || 'role n/a') + ` · ${s.topSellerTransactions} sells`;
-  // Direction signal: all sells = bearish; mostly buys = bullish; mixed = neutral
-  const dir = s.buys === 0 && s.sells > 0 ? { label: 'BEARISH', color: 'var(--red)' } :
-              s.sells === 0 && s.buys > 0 ? { label: 'BULLISH', color: 'var(--green)' } :
-              { label: 'MIXED', color: 'var(--amber)' };
+  document.getElementById('ins-buys-sells').textContent = `${s.buys} buy · ${s.sells} sell · ${s.totalTransactions - s.sentimentTransactions} other`;
+  document.getElementById('ins-value').textContent = fmtUSD(s.totalSellValueUSD);
+  document.getElementById('ins-free').textContent = fmtUSD(s.sellValueDiscretionaryUSD);
+  document.getElementById('ins-free-detail').textContent =
+    `${s.sellsDiscretionary} sells · excl. ${fmtUSD(s.sellValue10b51USD)} 10b5-1 and ${fmtUSD(s.sellValueTaxWithholdingUSD)} tax`;
+  document.getElementById('ins-top').textContent = s.topSellerName || '—';
+  document.getElementById('ins-top-role').textContent = fmtUSD(s.topSellerValueUSD) + ' sold';
+
+  // Retningssignalet skal bygge paa FRITT salg. Teller man 10b5-1-planer og
+  // skattetrekk med, ser enhver vesting-syklus ut som panikk.
+  const fri = s.sellValueDiscretionaryUSD || 0, kjop = s.totalBuyValueUSD || 0;
+  const dir = fri > kjop * 10 ? { label: 'NET SELLING', color: 'var(--red)' } :
+              kjop > fri      ? { label: 'NET BUYING',  color: 'var(--green)' } :
+                                { label: 'MIXED',       color: 'var(--amber)' };
   const dirEl = document.getElementById('ins-direction');
   dirEl.textContent = dir.label;
   dirEl.style.color = dir.color;
 
-  document.getElementById('ins-count').textContent = `(${INSIDERS.transactions.length} rows · ${INSIDERS.transactions[0].date} → ${INSIDERS.transactions[INSIDERS.transactions.length-1].date})`;
+  const tx = INSIDERS.transactions;
+  document.getElementById('ins-count').textContent =
+    `(${tx.length} rows · ${s.periodFrom} → ${s.periodTo})`;
 
-  const fmtUSD = n => n >= 1e6 ? '$' + (n/1e6).toFixed(2) + 'M' :
-                      n >= 1e3 ? '$' + (n/1e3).toFixed(1) + 'K' : '$' + n;
-
-  const tbody = document.getElementById('ins-rows');
-  tbody.innerHTML = INSIDERS.transactions.map(t => {
-    const isSell = t.action.toLowerCase() === 'sell';
-    const actionColor = isSell ? 'var(--red)' : 'var(--green)';
-    const valueColor  = isSell ? 'var(--red)' : 'var(--green)';
+  document.getElementById('ins-rows').innerHTML = tx.map(t => {
+    const isSell = t.amount < 0;
+    const c = isSell ? '239,68,68' : '34,197,94';
+    const farge = isSell ? 'var(--red)' : 'var(--green)';
+    // Merkelapper som forklarer hvorfor et salg skjedde.
+    let merker = '';
+    if (t.plan10b51) merker += ' <span class="badge" style="background:rgba(148,163,184,0.15); color:var(--muted); border:1px solid rgba(148,163,184,0.3); font-size:9px;" title="Rule 10b5-1 plan — scheduled months in advance, no decision on the sale date">10b5-1</span>';
+    if (t.taxWithholding) merker += ' <span class="badge" style="background:rgba(148,163,184,0.15); color:var(--muted); border:1px solid rgba(148,163,184,0.3); font-size:9px;" title="Shares sold to cover withholding tax on vesting — not a choice">TAX</span>';
+    const fn = (FN[t.accession] || []);
+    const fnTekst = fn.join(' \n\n').replace(/"/g, '&quot;');
+    const fnIkon = fn.length
+      ? ` <span style="color:var(--amber); cursor:help; font-size:10px;" title="${fnTekst}">※${fn.length}</span>` : '';
     return `<tr>
       <td style="color:var(--muted); white-space:nowrap;">${t.date}</td>
-      <td><span class="badge" style="background:rgba(${isSell ? '239,68,68' : '34,197,94'},0.20); color:${actionColor}; border:1px solid rgba(${isSell ? '239,68,68' : '34,197,94'},0.40);">${t.action.toUpperCase()}</span></td>
-      <td style="color:var(--teal); font-weight:600;">${t.insider}</td>
+      <td><span class="badge" style="background:rgba(${c},0.20); color:${farge}; border:1px solid rgba(${c},0.40);">${(t.action || '').toUpperCase()}</span>
+          <span style="color:var(--muted); font-size:9px;" title="${t.codeText || ''}">${t.code}</span>${merker}</td>
+      <td><a href="${t.url}" target="_blank" rel="noopener" style="color:var(--teal); font-weight:600; text-decoration:none;">${t.insider}</a>${fnIkon}</td>
       <td style="color:var(--muted); font-size:10px;">${t.role || '—'}</td>
       <td style="text-align:right;">${t.amount.toLocaleString()}</td>
-      <td style="text-align:right; color:var(--teal);">$${t.avgPrice.toFixed(2)}</td>
-      <td style="text-align:right; color:${valueColor}; font-weight:600;">${fmtUSD(t.valueUSD)}</td>
+      <td style="text-align:right; color:var(--teal);">${t.avgPrice ? '$' + t.avgPrice.toFixed(2) : '—'}</td>
+      <td style="text-align:right; color:${farge}; font-weight:600;">${fmtUSD(t.valueUSD)}</td>
     </tr>`;
   }).join('');
 }
