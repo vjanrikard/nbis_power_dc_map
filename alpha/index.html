@@ -1091,23 +1091,7 @@ async function loadAtlas() {
   }
   const a = ATLAS.antall;
   document.getElementById('atlas-asof').textContent = ATLAS.generert;
-
-  document.getElementById('atlas-stats').innerHTML = `
-    <div class="stat-card"><div class="stat-label">Customers total</div>
-      <div class="stat-value">${a.totalt}</div>
-      <div class="stat-detail">Nebius group, both product lines</div></div>
-    <div class="stat-card"><div class="stat-label">GPU cloud &amp; Token Factory</div>
-      <div class="stat-value" style="color:var(--teal);">${a.nebius}</div>
-      <div class="stat-detail">AI Cloud · Token Factory · TractoAI · Academy</div></div>
-    <div class="stat-card"><div class="stat-label">Tavily (agentic search)</div>
-      <div class="stat-value" style="color:var(--blue);">${a.tavily}</div>
-      <div class="stat-detail">Wholly owned subsidiary since Feb 2026</div></div>
-    <div class="stat-card"><div class="stat-label">Found by Atlas</div>
-      <div class="stat-value" style="color:var(--amber);">${a.funnet_av_atlas}</div>
-      <div class="stat-detail">Not in any Nebius announcement</div></div>
-    <div class="stat-card"><div class="stat-label">Departures</div>
-      <div class="stat-value" style="color:var(--orange);">${a.avganger}</div>
-      <div class="stat-detail">of ${a.fjernede} removals — rest never qualified</div></div>`;
+  // Stat-kortene tegnes i renderAtlas() slik at de foelger filteret.
 
   const h = ATLAS.historikk || [];
   document.getElementById('atlas-growth').innerHTML = h.map((p, i) => {
@@ -1191,6 +1175,33 @@ function renderAtlas() {
 
   document.getElementById('atlas-count').textContent =
     `— showing ${rows.length} of ${ATLAS.kunder.length}`;
+
+  // Stat-kortene foelger filteret. Totalen staar igjen i detaljlinja, ellers
+  // mister man referansepunktet: 44 sier ingenting uten "av 601".
+  const filtrert = rows.length !== ATLAS.kunder.length;
+  const a = ATLAS.antall;
+  const kort = [
+    ['Customers total', rows.length, a.totalt, '', 'Nebius group, both product lines'],
+    ['GPU cloud &amp; Token Factory', rows.filter(k => k.g === 'Nebius').length, a.nebius,
+      'var(--teal)', 'AI Cloud · Token Factory · TractoAI · Academy'],
+    ['Tavily (agentic search)', rows.filter(k => k.g === 'Tavily').length, a.tavily,
+      'var(--blue)', 'Wholly owned subsidiary since Feb 2026'],
+    ['Found by Atlas', rows.filter(k => k.atl).length, a.funnet_av_atlas,
+      'var(--amber)', 'Not in any Nebius announcement'],
+  ];
+  document.getElementById('atlas-stats').innerHTML = kort.map(([lab, n, tot, col, det]) => `
+    <div class="stat-card">
+      <div class="stat-label">${lab}</div>
+      <div class="stat-value"${col ? ` style="color:${col};"` : ''}>${n}</div>
+      <div class="stat-detail">${filtrert
+        ? `<span style="color:var(--amber);">filtered</span> — ${tot} total`
+        : det}</div>
+    </div>`).join('') + `
+    <div class="stat-card">
+      <div class="stat-label">Departures</div>
+      <div class="stat-value" style="color:var(--orange);">${a.avganger}</div>
+      <div class="stat-detail">of ${a.fjernede} removals — rest never qualified</div>
+    </div>`;
   document.getElementById('atlas-rows').innerHTML = rows.map(k => {
     const neb = k.g === 'Nebius';
     return `<tr title="${(k.i || '').replace(/"/g, '&quot;')}">
