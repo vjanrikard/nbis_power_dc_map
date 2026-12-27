@@ -50,6 +50,7 @@
   <button class="tab-btn"        data-tab="thesis">       <span class="tab-num">8</span><span data-i18n="tab_thesis">Thesis</span></button>
   <button class="tab-btn"        data-tab="insiders">     <span class="tab-num">9</span><span data-i18n="tab_insiders">Insiders</span></button>
   <button class="tab-btn"        data-tab="charts">       <span class="tab-num">10</span><span data-i18n="tab_charts">Tech Charts</span></button>
+  <button class="tab-btn"        data-tab="atlas">        <span class="tab-num">11</span><span data-i18n="tab_atlas">Customers</span></button>
 </nav>
 
 <main>
@@ -427,6 +428,70 @@
       <a href="charts/v1.0/index.html" target="_blank" rel="noopener">v1.0 standalone ↗</a> ·
       Source: <code>alpha/charts/</code> · Data config: <code>alpha/charts/v1.1/nbis_data.js</code> ·
       Local master: <code>C:\GitHub\vjanrikard\Finance\Nebius\NBIS Technical Charts Suite v1.0 / v1.1</code>
+    </p>
+  </section>
+
+  <!-- ═══ 11. CUSTOMER ATLAS ═══ -->
+  <section id="sec-atlas" class="section">
+    <h1 class="section-h1" data-i18n="h1_atlas">Customer Atlas</h1>
+    <p class="section-sub" data-i18n="sub_atlas">Who actually builds on Nebius — by industry, service and contract type. Every profile links to public sources.</p>
+
+    <div class="stat-grid" id="atlas-stats"></div>
+
+    <div class="card">
+      <h3>Growth <span id="atlas-growth-note" style="color:var(--muted); font-weight:400; font-size:11px; margin-left:8px;"></span></h3>
+      <table>
+        <thead><tr><th>Date</th><th style="text-align:right;">Companies</th><th style="text-align:right;">Change</th><th>Source</th></tr></thead>
+        <tbody id="atlas-growth"></tbody>
+      </table>
+    </div>
+
+    <h2 class="section-h2">Churn &amp; corrections <span id="atlas-rem-count" style="color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0; font-size:11px;"></span></h2>
+    <div class="card">
+      <p style="color:var(--muted); font-size:11px; margin:0 0 10px;">
+        The atlas removes entries publicly with a reason. <strong style="color:var(--orange);">Departures</strong> are real downside — a customer stopped using Nebius.
+        <strong style="color:var(--muted);">Never qualified</strong> is housekeeping: hackathons, demos and hobby projects that never counted.
+      </p>
+      <table>
+        <thead><tr><th>Date</th><th>Company</th><th>Type</th><th>Went to</th><th>Reason</th></tr></thead>
+        <tbody id="atlas-removed"></tbody>
+      </table>
+    </div>
+
+    <h2 class="section-h2">All customers <span id="atlas-count" style="color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0; font-size:11px;"></span></h2>
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <input id="atlas-q" type="search" placeholder="Search name or description…"
+               style="flex:1 1 220px; min-width:180px; background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:4px; padding:6px 9px; font-family:var(--font); font-size:12px;">
+        <select id="atlas-f-gruppe" class="atlas-filter"></select>
+        <select id="atlas-f-bransje" class="atlas-filter"></select>
+        <select id="atlas-f-tjeneste" class="atlas-filter"></select>
+        <select id="atlas-f-kontrakt" class="atlas-filter"></select>
+        <label style="display:flex; align-items:center; gap:5px; font-size:11px; color:var(--muted); white-space:nowrap;">
+          <input type="checkbox" id="atlas-f-atlas"> Found by Atlas only
+        </label>
+      </div>
+      <div style="max-height:620px; overflow:auto;">
+        <table class="ratings-table" id="atlas-table">
+          <thead><tr>
+            <th data-sort="n">Company</th>
+            <th data-sort="g">Line</th>
+            <th data-sort="b">Industry</th>
+            <th data-sort="t">Service</th>
+            <th data-sort="k">Contract type</th>
+            <th data-sort="kil" style="text-align:right;">Src</th>
+          </tr></thead>
+          <tbody id="atlas-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="source-note">
+      Source: <a href="https://nebiusatlas.com/" target="_blank" rel="noopener">nebiusatlas.com ↗</a> —
+      independent research by @anthonybs, <strong>not affiliated with Nebius</strong>.
+      Data: <code>data/atlas.json</code>, generated <span id="atlas-asof">—</span>.
+      Tavily is a wholly owned Nebius subsidiary (acquired Feb 2026, $275M + earnout) — the split is by
+      <em>product line</em>, not by company. Contract type is <em>derived</em> from the profile text, not a field on the site.
     </p>
   </section>
 
@@ -1010,6 +1075,135 @@ function renderInsiders() {
   }).join('');
 }
 
+// ─── Section 11: Customer Atlas (data/atlas.json) ───
+let ATLAS = null;
+let ATLAS_SORT = { key: 'n', dir: 1 };
+
+async function loadAtlas() {
+  try {
+    const r = await fetch('data/atlas.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    ATLAS = await r.json();
+  } catch (e) {
+    document.getElementById('atlas-rows').innerHTML =
+      `<tr><td colspan="6" style="color:var(--muted);">Could not load data/atlas.json — ${e.message}</td></tr>`;
+    return;
+  }
+  const a = ATLAS.antall;
+  document.getElementById('atlas-asof').textContent = ATLAS.generert;
+
+  document.getElementById('atlas-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-label">Customers total</div>
+      <div class="stat-value">${a.totalt}</div>
+      <div class="stat-detail">Nebius group, both product lines</div></div>
+    <div class="stat-card"><div class="stat-label">GPU cloud &amp; Token Factory</div>
+      <div class="stat-value" style="color:var(--teal);">${a.nebius}</div>
+      <div class="stat-detail">AI Cloud · Token Factory · TractoAI · Academy</div></div>
+    <div class="stat-card"><div class="stat-label">Tavily (agentic search)</div>
+      <div class="stat-value" style="color:var(--blue);">${a.tavily}</div>
+      <div class="stat-detail">Wholly owned subsidiary since Feb 2026</div></div>
+    <div class="stat-card"><div class="stat-label">Found by Atlas</div>
+      <div class="stat-value" style="color:var(--amber);">${a.funnet_av_atlas}</div>
+      <div class="stat-detail">Not in any Nebius announcement</div></div>
+    <div class="stat-card"><div class="stat-label">Departures</div>
+      <div class="stat-value" style="color:var(--orange);">${a.avganger}</div>
+      <div class="stat-detail">of ${a.fjernede} removals — rest never qualified</div></div>`;
+
+  const h = ATLAS.historikk || [];
+  document.getElementById('atlas-growth').innerHTML = h.map((p, i) => {
+    const d = i ? p.n - h[i - 1].n : null;
+    const pc = i ? ((p.n / h[i - 1].n - 1) * 100).toFixed(0) : null;
+    return `<tr>
+      <td style="color:var(--muted); white-space:nowrap;">${p.d}</td>
+      <td style="text-align:right; color:var(--teal); font-weight:600;">${p.n}</td>
+      <td style="text-align:right; color:${d > 0 ? 'var(--green)' : 'var(--muted)'};">${d === null ? '—' : '+' + d + ' (+' + pc + '%)'}</td>
+      <td style="color:var(--muted); font-size:10px;">${p.kilde}</td>
+    </tr>`;
+  }).join('');
+  if (h.length > 1) {
+    const f = h[0], l = h[h.length - 1];
+    document.getElementById('atlas-growth-note').textContent =
+      `${f.n} → ${l.n} since ${f.d}`;
+  }
+
+  const rem = ATLAS.fjernede || [];
+  document.getElementById('atlas-rem-count').textContent =
+    `— ${rem.filter(x => x.kl === 'AVGANG').length} departures, ${rem.filter(x => x.kl !== 'AVGANG').length} never qualified`;
+  document.getElementById('atlas-removed').innerHTML = rem.map(f => {
+    const dep = f.kl === 'AVGANG';
+    return `<tr>
+      <td style="color:var(--muted); white-space:nowrap;">${f.d || '—'}</td>
+      <td style="color:${dep ? 'var(--orange)' : 'var(--muted)'}; font-weight:${dep ? '600' : '400'};">${f.n}</td>
+      <td><span class="badge" style="background:rgba(${dep ? '249,115,22' : '148,163,184'},0.18); color:${dep ? 'var(--orange)' : 'var(--muted)'}; border:1px solid rgba(${dep ? '249,115,22' : '148,163,184'},0.35);">${dep ? 'DEPARTED' : 'NEVER QUALIFIED'}</span></td>
+      <td style="color:${f.konk ? 'var(--red)' : 'var(--muted)'}; font-weight:${f.konk ? '600' : '400'};">${f.konk || '—'}</td>
+      <td style="color:var(--muted); font-size:10px;">${f.grunn || ''}</td>
+    </tr>`;
+  }).join('');
+
+  const sel = (id, label, vals) => {
+    const el = document.getElementById(id);
+    el.innerHTML = `<option value="">${label}</option>` +
+      vals.map(v => `<option value="${v}">${v}</option>`).join('');
+    el.style.cssText = 'background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:4px; padding:6px 8px; font-family:var(--font); font-size:11px;';
+    el.addEventListener('change', renderAtlas);
+  };
+  const uniq = f => [...new Set(ATLAS.kunder.flatMap(f))].filter(Boolean).sort();
+  sel('atlas-f-gruppe', 'All lines', uniq(k => [k.g]));
+  sel('atlas-f-bransje', 'All industries', uniq(k => k.b));
+  sel('atlas-f-tjeneste', 'All services', uniq(k => k.t));
+  sel('atlas-f-kontrakt', 'All contract types', uniq(k => [k.k]));
+  document.getElementById('atlas-q').addEventListener('input', renderAtlas);
+  document.getElementById('atlas-f-atlas').addEventListener('change', renderAtlas);
+  document.querySelectorAll('#atlas-table th[data-sort]').forEach(th => {
+    th.style.cursor = 'pointer';
+    th.addEventListener('click', () => {
+      const k = th.dataset.sort;
+      ATLAS_SORT.dir = (ATLAS_SORT.key === k) ? -ATLAS_SORT.dir : 1;
+      ATLAS_SORT.key = k;
+      renderAtlas();
+    });
+  });
+  renderAtlas();
+}
+
+function renderAtlas() {
+  if (!ATLAS) return;
+  const q = document.getElementById('atlas-q').value.trim().toLowerCase();
+  const fg = document.getElementById('atlas-f-gruppe').value;
+  const fb = document.getElementById('atlas-f-bransje').value;
+  const ft = document.getElementById('atlas-f-tjeneste').value;
+  const fk = document.getElementById('atlas-f-kontrakt').value;
+  const fa = document.getElementById('atlas-f-atlas').checked;
+
+  let rows = ATLAS.kunder.filter(k =>
+    (!q || (k.n || '').toLowerCase().includes(q) || (k.i || '').toLowerCase().includes(q)) &&
+    (!fg || k.g === fg) && (!fb || k.b.includes(fb)) &&
+    (!ft || k.t.includes(ft)) && (!fk || k.k === fk) && (!fa || k.atl));
+
+  const key = ATLAS_SORT.key;
+  rows.sort((x, y) => {
+    let a = x[key], b = y[key];
+    if (Array.isArray(a)) a = a.join(',');
+    if (Array.isArray(b)) b = b.join(',');
+    if (typeof a === 'number' || typeof b === 'number') return ((a || 0) - (b || 0)) * ATLAS_SORT.dir;
+    return String(a || '').localeCompare(String(b || '')) * ATLAS_SORT.dir;
+  });
+
+  document.getElementById('atlas-count').textContent =
+    `— showing ${rows.length} of ${ATLAS.kunder.length}`;
+  document.getElementById('atlas-rows').innerHTML = rows.map(k => {
+    const neb = k.g === 'Nebius';
+    return `<tr title="${(k.i || '').replace(/"/g, '&quot;')}">
+      <td><a href="${k.u}" target="_blank" rel="noopener" style="color:var(--teal); font-weight:600; text-decoration:none;">${k.n}</a>${k.atl ? ' <span style="color:var(--amber); font-size:9px;" title="Found by Atlas, not announced by Nebius">◆</span>' : ''}${k.bel ? ` <span style="color:var(--green); font-size:10px;">${k.bel}</span>` : ''}</td>
+      <td><span class="badge" style="background:rgba(${neb ? '20,184,166' : '59,130,246'},0.15); color:${neb ? 'var(--teal)' : 'var(--blue)'}; border:1px solid rgba(${neb ? '20,184,166' : '59,130,246'},0.3); font-size:9px;">${neb ? 'CLOUD' : 'TAVILY'}</span></td>
+      <td style="color:var(--muted); font-size:10px;">${k.b.join(', ') || '—'}</td>
+      <td style="color:var(--muted); font-size:10px;">${k.t.join(', ') || '—'}</td>
+      <td style="font-size:10px;">${k.k}</td>
+      <td style="text-align:right; color:var(--muted);">${k.kil ?? '—'}</td>
+    </tr>`;
+  }).join('');
+}
+
 // ─── Boot ───
 setToday();
 loadI18N();
@@ -1020,6 +1214,7 @@ loadCompanyNews();
 loadDCNews();
 loadTimeline();
 loadInsiders();
+loadAtlas();
 wireSortHandlers();
 </script>
 
