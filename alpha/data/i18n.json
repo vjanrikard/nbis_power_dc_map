@@ -2,7 +2,6 @@
   "en": {
     "portal_title": "Alpha Portal",
     "portal_sub": "NBIS analyst hub",
-    "tab_powermap": "Power Map",
     "tab_analysts": "Analysts",
     "tab_technicals": "Technical",
     "tab_macro": "Macro",
@@ -16,8 +15,6 @@
     "sub_charts": "Candlestick + MA, RSI, MACD and volume — live data from Yahoo Finance (v1.1).",
     "h1_insiders": "INSIDER TRANSACTIONS",
     "sub_insiders": "Recent insider buys and sells. All transactions sourced from regulatory filings.",
-    "h1_powermap": "Power Map — Data Center Rollout",
-    "sub_powermap": "20 locations. Embedded view of the v1.0 map.",
     "h1_analysts": "ANALYSTS RATINGS",
     "sub_analysts": "Buy/Sell/Hold ratings, price targets and changes.",
     "h1_technicals": "Technical Dashboard",
@@ -63,7 +60,6 @@
   "no": {
     "portal_title": "Alpha Portal",
     "portal_sub": "NBIS analytisk hub",
-    "tab_powermap": "Power Map",
     "tab_analysts": "Analytikere",
     "tab_technicals": "Teknisk",
     "tab_macro": "Makro",
@@ -77,8 +73,6 @@
     "sub_charts": "Candlestick + MA, RSI, MACD og volum — live data fra Yahoo Finance (v1.1).",
     "h1_insiders": "INNSIDETRANSAKSJONER",
     "sub_insiders": "Nylige innsidekjøp og -salg. Alle transaksjoner hentet fra rapporteringsplikt-meldinger.",
-    "h1_powermap": "Power Map — Datasenter-rollout",
-    "sub_powermap": "20 lokasjoner. Innebygd visning av v1.0-kartet.",
     "h1_analysts": "ANALYTIKER-VURDERINGER",
     "sub_analysts": "Buy/Sell/Hold-rangering, kursmål og endringer.",
     "h1_technicals": "Teknisk dashboard",

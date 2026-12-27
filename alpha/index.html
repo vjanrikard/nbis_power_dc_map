@@ -298,6 +298,15 @@
     <h1 class="section-h1" data-i18n="h1_dcnews">DC News Feed</h1>
     <p class="section-sub" data-i18n="sub_dcnews">Datacenter construction log. Daily scan from NEBIUS_POWER_DC_MAP_LOG.md.</p>
 
+
+    <div id="dcnews-list">
+      <div class="stub">
+        <strong data-i18n="stub_label">AWAITING DATA</strong>
+        Parses <code>../v1.0/NEBIUS_POWER_DC_MAP_LOG.md</code> on page load.
+        Auto-activates as soon as the daily scan starts writing entries.
+      </div>
+    </div>
+
     <div class="card">
       <h3>Daily scan status <span id="dcnews-today" style="color:var(--teal); font-weight:600; font-size:12px; margin-left:8px;">—</span></h3>
       <table>
@@ -309,15 +318,6 @@
           <tr><td><code>nbis-analyst-ratings-daily-check</code></td><td>07:35 local time</td><td>—</td><td>Verifies analyst log + Pages are healthy</td></tr>
         </tbody>
       </table>
-    </div>
-
-    <h2 class="section-h2">Recent entries</h2>
-    <div id="dcnews-list">
-      <div class="stub">
-        <strong data-i18n="stub_label">AWAITING DATA</strong>
-        Parses <code>../v1.0/NEBIUS_POWER_DC_MAP_LOG.md</code> on page load.
-        Auto-activates as soon as the daily scan starts writing entries.
-      </div>
     </div>
   </section>
 
