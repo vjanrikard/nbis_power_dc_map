@@ -265,6 +265,26 @@
   <section id="sec-news" class="section">
     <h1 class="section-h1" data-i18n="h1_news">NBIS News</h1>
     <p class="section-sub" data-i18n="sub_news">Company news — acquisitions, partnerships, earnings and guidance.</p>
+
+    <h2 class="section-h2">SEC filings <span id="fil-count" style="color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0; font-size:11px;"></span></h2>
+    <div class="card">
+      <p style="color:var(--muted); font-size:11px; margin:0 0 10px;">
+        What Nebius is <em>required</em> to report, straight from SEC EDGAR — primary source, every row links to the document.
+        This is not press coverage: a <strong style="color:var(--teal);">6-K</strong> appears when something must be disclosed, roughly 10–20 times a year.
+        Insider trades (Form 3/4/5) have their own tab.
+      </p>
+      <label style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted); margin-bottom:10px;">
+        <input type="checkbox" id="fil-material" checked> Material filings only (6-K, 20-F, prospectus, 13D)
+      </label>
+      <div style="max-height:420px; overflow:auto;">
+        <table class="ratings-table">
+          <thead><tr><th>Date</th><th>Form</th><th>What it is</th><th></th></tr></thead>
+          <tbody id="fil-rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="section-h2">Press coverage</h2>
     <div id="news-list">
       <div class="stub">
         <strong data-i18n="stub_label">AWAITING DATA</strong>
@@ -1022,6 +1042,36 @@ async function loadTimeline() {
   } catch (e) { console.warn('timeline load failed', e); }
 }
 
+// ─── Section 6b: SEC filings (data/filings.json) ───
+let FILINGS = null;
+async function loadFilings() {
+  try {
+    const r = await fetch('data/filings.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    FILINGS = await r.json();
+  } catch (e) { console.warn('filings load failed', e); return; }
+  document.getElementById('fil-material').addEventListener('change', renderFilings);
+  renderFilings();
+}
+function renderFilings() {
+  if (!FILINGS) return;
+  const kunViktig = document.getElementById('fil-material').checked;
+  // weight 1 = 13G-meldinger fra kapitalforvaltere og 144-varsler. De er
+  // hundretall og drukner de faa innleveringene som faktisk flytter noe.
+  const rows = FILINGS.filings.filter(f => !kunViktig || f.weight >= 2);
+  document.getElementById('fil-count').textContent =
+    `— ${rows.length} of ${FILINGS.filings.length} · latest ${FILINGS.latest}`;
+  document.getElementById('fil-rows').innerHTML = rows.map(f => {
+    const c = f.weight >= 3 ? 'var(--teal)' : f.weight === 2 ? 'var(--amber)' : 'var(--muted)';
+    return `<tr>
+      <td style="color:var(--muted); white-space:nowrap;">${f.date}</td>
+      <td><span class="badge" style="background:rgba(20,184,166,${f.weight>=3?0.18:0.08}); color:${c}; border:1px solid rgba(20,184,166,0.3); font-size:9px;">${f.form}</span></td>
+      <td style="font-size:11px;">${f.what}</td>
+      <td style="text-align:right;"><a href="${f.url}" target="_blank" rel="noopener" style="color:var(--teal); font-size:10px; text-decoration:none;">open ↗</a></td>
+    </tr>`;
+  }).join('');
+}
+
 // ─── Section 8: Insiders ───
 let INSIDERS = null;
 async function loadInsiders() {
@@ -1236,6 +1286,7 @@ loadAnalysts();
 loadTechnicals();
 renderCapacity();
 loadCompanyNews();
+loadFilings();
 loadDCNews();
 loadTimeline();
 loadInsiders();
