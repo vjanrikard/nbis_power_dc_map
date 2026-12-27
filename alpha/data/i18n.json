@@ -7,7 +7,7 @@
     "tab_technicals": "Technical",
     "tab_macro": "Macro",
     "tab_capacity": "Capacity",
-    "tab_news": "News",
+    "tab_news": "SEC Filings",
     "tab_dcnews": "DC News",
     "tab_thesis": "Thesis",
     "tab_insiders": "Insiders",
@@ -44,8 +44,8 @@
     "region_europe": "Europe",
     "region_middle_east": "Middle East",
     "region_apac": "APAC",
-    "h1_news": "NBIS News",
-    "sub_news": "Company news — acquisitions, partnerships, earnings and guidance.",
+    "h1_news": "SEC Filings",
+    "sub_news": "What Nebius is required to report, straight from SEC EDGAR. Press coverage below.",
     "h1_dcnews": "DC News Feed",
     "sub_dcnews": "Datacenter construction log. Daily scan from NEBIUS_POWER_DC_MAP_LOG.md.",
     "h1_thesis": "Investment Thesis",
@@ -55,7 +55,10 @@
     "stub_label": "AWAITING DATA",
     "footer": "Alpha Portal v2.0 · Built by RikardV · ",
     "view_v10": "v1.0 map",
-    "view_repo": "GitHub"
+    "view_repo": "GitHub",
+    "tab_atlas": "Customers",
+    "h1_atlas": "Customer Atlas",
+    "sub_atlas": "Who actually builds on Nebius — by industry, service and contract type. Every profile links to public sources."
   },
   "no": {
     "portal_title": "Alpha Portal",
@@ -65,7 +68,7 @@
     "tab_technicals": "Teknisk",
     "tab_macro": "Makro",
     "tab_capacity": "Kapasitet",
-    "tab_news": "Nyheter",
+    "tab_news": "SEC-rapporter",
     "tab_dcnews": "DC-nyheter",
     "tab_thesis": "Tese",
     "tab_insiders": "Innsidere",
@@ -102,8 +105,8 @@
     "region_europe": "Europa",
     "region_middle_east": "Midtøsten",
     "region_apac": "APAC",
-    "h1_news": "NBIS-nyheter",
-    "sub_news": "Selskapsnyheter — oppkjøp, partnerskap, inntjening og veiledning.",
+    "h1_news": "SEC-rapporter",
+    "sub_news": "Det Nebius er pålagt å melde, direkte fra SEC EDGAR. Pressedekning lenger ned.",
     "h1_dcnews": "DC-nyhetsfeed",
     "sub_dcnews": "Datasenter-byggelogg. Daglig scan fra NEBIUS_POWER_DC_MAP_LOG.md.",
     "h1_thesis": "Investeringstese",
@@ -113,6 +116,9 @@
     "stub_label": "VENTER PÅ DATA",
     "footer": "Alpha Portal v2.0 · Bygget av RikardV · ",
     "view_v10": "v1.0-kart",
-    "view_repo": "GitHub"
+    "view_repo": "GitHub",
+    "tab_atlas": "Kunder",
+    "h1_atlas": "Kundeatlas",
+    "sub_atlas": "Hvem som faktisk bygger på Nebius — etter bransje, tjeneste og kontraktstype. Hver profil lenker til offentlige kilder."
   }
 }
