@@ -55,7 +55,17 @@
     "view_repo": "GitHub",
     "tab_atlas": "Customers",
     "h1_atlas": "Customer Atlas",
-    "sub_atlas": "Who actually builds on Nebius — by industry, service and contract type. Every profile links to public sources."
+    "sub_atlas": "Who actually builds on Nebius — by industry, service and contract type. Every profile links to public sources.",
+    "tab_nasdaq": "Nasdaq-100",
+    "h1_nasdaq": "Nasdaq-100 Today",
+    "sub_nasdaq": "What is moving the index: the largest stocks, rates, the dollar, volatility, macro releases and news.",
+    "nq_delay": "Stock prices on this page are delayed. Do not use them to time orders.",
+    "nq_h_market": "Index and market drivers",
+    "nq_h_heatmap": "Stocks in the index",
+    "nq_heatmap_hint": "Box size is market value, color is today's change. Large, strongly colored boxes matter most for the index.",
+    "nq_h_macro": "Macro backdrop",
+    "nq_h_calendar": "US macro calendar",
+    "nq_h_news": "News on QQQ"
   },
   "no": {
     "portal_title": "Alpha Portal",
@@ -113,6 +123,16 @@
     "view_repo": "GitHub",
     "tab_atlas": "Kunder",
     "h1_atlas": "Kundeatlas",
-    "sub_atlas": "Hvem som faktisk bygger på Nebius — etter bransje, tjeneste og kontraktstype. Hver profil lenker til offentlige kilder."
+    "sub_atlas": "Hvem som faktisk bygger på Nebius — etter bransje, tjeneste og kontraktstype. Hver profil lenker til offentlige kilder.",
+    "tab_nasdaq": "Nasdaq-100",
+    "h1_nasdaq": "Nasdaq-100 i dag",
+    "sub_nasdaq": "Hva som flytter indeksen: de største aksjene, renter, dollar, volatilitet, makrotall og nyheter.",
+    "nq_delay": "Aksjekursene på denne siden er forsinket. Ikke bruk dem til å time ordrer.",
+    "nq_h_market": "Indeks og markedsdrivere",
+    "nq_h_heatmap": "Aksjene i indeksen",
+    "nq_heatmap_hint": "Størrelsen på boksen er markedsverdi, fargen er dagens endring. Store bokser med sterk farge betyr mest for indeksen.",
+    "nq_h_macro": "Makrobildet",
+    "nq_h_calendar": "Makrokalender for USA",
+    "nq_h_news": "Nyheter om QQQ"
   }
 }

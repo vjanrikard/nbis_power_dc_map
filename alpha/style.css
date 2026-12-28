@@ -374,6 +374,19 @@ th.th-sort:hover {
   border: 0;
 }
 
+/* ═══ NASDAQ-100 ═══ */
+.nq-widget {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.nq-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.nq-notice { color: var(--amber); font-size: 12px; margin-bottom: 4px; }
+.nq-error { color: var(--amber); font-size: 12px; padding: 14px; }
+#sec-nasdaq .source-note a { color: var(--teal); }
+.nq-asof { font-weight: 400; text-transform: none; letter-spacing: 0; }
+
 /* ═══ STUB / PLACEHOLDER ═══ */
 .stub {
   background: var(--surface);
