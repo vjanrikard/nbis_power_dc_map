@@ -1,0 +1,56 @@
+{
+ "generatedAt": "2026-12-28T09:56:51.267Z",
+ "windowHours": 24,
+ "model": "claude-opus-5-6",
+ "source": "GDELT Project",
+ "score": 25,
+ "count": 2,
+ "drivers": {
+  "policy": {
+   "score": 25,
+   "count": 2
+  }
+ },
+ "articles": [
+  {
+   "url": "https://finance.yahoo.com/technology/ai/articles/singapore-charges-megaspeed-financial-crimes-042801553.html",
+   "title": "Singapore charges Megaspeed with financial crimes",
+   "site": "finance.yahoo.com",
+   "seen": "2026-12-28T08:00:00.000Z",
+   "relevant": true,
+   "score": 0,
+   "driver": "policy",
+   "reason_en": "Singapore charges Megaspeed with financial crimes; the headline shows no clear index effect.",
+   "reason_no": "Singapore sikter Megaspeed for økonomisk kriminalitet; overskriften viser ingen klar indekseffekt."
+  },
+  {
+   "url": "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html",
+   "title": "Trump wont sign chip export control bill, saying it does serious damage to US - China relations",
+   "site": "finance.yahoo.com",
+   "seen": "2026-12-27T23:15:00.000Z",
+   "relevant": true,
+   "score": 1,
+   "driver": "policy",
+   "reason_en": "Trump refusing to sign the chip export control bill eases restriction fears for chipmakers.",
+   "reason_no": "Trump vil ikke signere loven om eksportkontroll av brikker, noe som demper frykten for restriksjoner."
+  },
+  {
+   "url": "https://www.cnbc.com/investingclub/2026/12/27/santa-claus-rally-hopes-collide-with-chip-export-concerns-how-were-positioning-our-portfolio.html",
+   "title": "Santa Claus rally hopes collide with chip export concerns. How were positioning our portfolio",
+   "site": "cnbc.com",
+   "seen": "2026-12-27T16:00:00.000Z",
+   "relevant": false,
+   "score": 0,
+   "driver": "policy",
+   "reason_en": "Portfolio positioning commentary weighing rally hopes against chip export concerns; no new event.",
+   "reason_no": "Porteføljekommentar som veier håp om julerally mot bekymring for brikkeeksport; ingen ny hendelse."
+  }
+ ],
+ "history": [
+  {
+   "t": "2026-12-28T09:56:51.267Z",
+   "score": 25,
+   "count": 2
+  }
+ ]
+}
