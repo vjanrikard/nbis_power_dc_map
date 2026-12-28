@@ -1,6 +1,6 @@
 name: Nasdaq sentiment
 
-# Scores news headlines for tab 11 and saves the result on the `nasdaq-data` branch.
+# Scores news headlines for tab 7 and saves the result on the `nasdaq-data` branch.
 # A separate branch keeps main untouched, so local scripts that push to main are not affected.
 on:
   schedule:

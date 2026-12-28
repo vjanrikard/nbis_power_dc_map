@@ -46,11 +46,11 @@
   <button class="tab-btn"         data-tab="dcnews"><span class="tab-num">4</span><span data-i18n="tab_dcnews">DC News</span></button>
   <button class="tab-btn"         data-tab="insiders"><span class="tab-num">5</span><span data-i18n="tab_insiders">Insiders</span></button>
   <button class="tab-btn"         data-tab="macro"><span class="tab-num">6</span><span data-i18n="tab_macro">Macro</span></button>
-  <button class="tab-btn"         data-tab="news"><span class="tab-num">7</span><span data-i18n="tab_news">SEC Filings</span></button>
-  <button class="tab-btn"         data-tab="charts"><span class="tab-num">8</span><span data-i18n="tab_charts">Tech Charts</span></button>
-  <button class="tab-btn"         data-tab="technicals"><span class="tab-num">9</span><span data-i18n="tab_technicals">Technical</span></button>
-  <button class="tab-btn"         data-tab="thesis"><span class="tab-num">10</span><span data-i18n="tab_thesis">Thesis</span></button>
-  <button class="tab-btn"         data-tab="nasdaq"><span class="tab-num">11</span><span data-i18n="tab_nasdaq">Nasdaq-100</span></button>
+  <button class="tab-btn"         data-tab="nasdaq"><span class="tab-num">7</span><span data-i18n="tab_nasdaq">Nasdaq-100</span></button>
+  <button class="tab-btn"         data-tab="news"><span class="tab-num">8</span><span data-i18n="tab_news">SEC Filings</span></button>
+  <button class="tab-btn"         data-tab="charts"><span class="tab-num">9</span><span data-i18n="tab_charts">Tech Charts</span></button>
+  <button class="tab-btn"         data-tab="technicals"><span class="tab-num">10</span><span data-i18n="tab_technicals">Technical</span></button>
+  <button class="tab-btn"         data-tab="thesis"><span class="tab-num">11</span><span data-i18n="tab_thesis">Thesis</span></button>
 </nav>
 
 <main>
@@ -1449,8 +1449,7 @@ function renderNasdaqSentiment() {
   const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const color = n => n == null ? 'var(--muted)' : n >= 15 ? 'var(--green)' : n <= -15 ? 'var(--red)' : 'var(--amber)';
   const signed = n => n == null ? '—' : (n > 0 ? '+' : '') + n;
-  const mood = n => n == null ? (no ? 'Ingen relevante saker' : 'No relevant headlines')
-    : n >= 15 ? (no ? 'Positivt' : 'Positive') : n <= -15 ? (no ? 'Negativt' : 'Negative') : (no ? 'Blandet' : 'Mixed');
+  const mood = n => n >= 15 ? (no ? 'Positivt' : 'Positive') : n <= -15 ? (no ? 'Negativt' : 'Negative') : (no ? 'Blandet' : 'Mixed');
   const names = no
     ? { stocks: 'Selskaper', rates: 'Renter og Fed', economy: 'Økonomi', policy: 'Politikk', other: 'Annet' }
     : { stocks: 'Companies', rates: 'Rates and Fed', economy: 'Economy', policy: 'Policy', other: 'Other' };
@@ -1461,7 +1460,10 @@ function renderNasdaqSentiment() {
       <div class="stat-value" style="color:${color(score)};">${signed(score)}</div>
       <div class="stat-detail">${detail}</div>
     </div>`;
-  const cards = [card(no ? 'Samlet' : 'Overall', NQ_SENT.score, `${mood(NQ_SENT.score)} · ${headlines(Number(NQ_SENT.count))}`)]
+  // Too few headlines is noise, so show no scores at all
+  const minCount = NQ_SENT.minCount || 10;
+  const thin = NQ_SENT.score == null || NQ_SENT.count < minCount;
+  const cards = thin ? [] : [card(no ? 'Samlet' : 'Overall', NQ_SENT.score, `${mood(NQ_SENT.score)} · ${headlines(Number(NQ_SENT.count))}`)]
     .concat(Object.keys(names).filter(d => NQ_SENT.drivers[d]).map(d =>
       card(names[d], NQ_SENT.drivers[d].score, headlines(Number(NQ_SENT.drivers[d].count)))));
   // Strongest first, then newest
@@ -1469,9 +1471,11 @@ function renderNasdaqSentiment() {
     .sort((a, b) => Math.abs(b.score) - Math.abs(a.score) || b.seen.localeCompare(a.seen)).slice(0, 12);
   const old = Date.now() - new Date(NQ_SENT.generatedAt) > 12 * 3600e3;
   box.innerHTML = `
-    ${old ? `<p class="nq-notice">${no ? 'Scoren er mer enn 12 timer gammel.' : 'This score is more than 12 hours old.'}</p>` : ''}
-    ${NQ_SENT.count < 5 ? `<p class="nq-notice">${no ? 'Få relevante saker, så scoren er usikker.' : 'Few relevant headlines, so the score is uncertain.'}</p>` : ''}
-    <div class="stat-grid">${cards.join('')}</div>
+    ${old ? `<p class="nq-notice">${no ? 'Nyhetene er hentet for mer enn 12 timer siden.' : 'The news was fetched more than 12 hours ago.'}</p>` : ''}
+    ${thin ? `<p class="nq-notice">${no
+      ? `Ingen score nå. Fant ${Number(NQ_SENT.count)} relevante saker, og det trengs minst ${Number(minCount)}.`
+      : `No score right now. Found ${Number(NQ_SENT.count)} relevant headlines, and at least ${Number(minCount)} are needed.`}</p>` : ''}
+    ${thin ? '' : `<div class="stat-grid">${cards.join('')}</div>`}
     ${rows.length ? `<div class="card" style="overflow-x:auto;"><table>
       <thead><tr><th>Score</th><th>${no ? 'Sak' : 'Headline'}</th><th>${no ? 'Hvorfor' : 'Why'}</th><th>${no ? 'Sett' : 'Seen'}</th></tr></thead>
       <tbody>${rows.map(a => `<tr>
