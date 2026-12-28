@@ -50,6 +50,7 @@
   <button class="tab-btn"         data-tab="charts"><span class="tab-num">8</span><span data-i18n="tab_charts">Tech Charts</span></button>
   <button class="tab-btn"         data-tab="technicals"><span class="tab-num">9</span><span data-i18n="tab_technicals">Technical</span></button>
   <button class="tab-btn"         data-tab="thesis"><span class="tab-num">10</span><span data-i18n="tab_thesis">Thesis</span></button>
+  <button class="tab-btn"         data-tab="nasdaq"><span class="tab-num">11</span><span data-i18n="tab_nasdaq">Nasdaq-100</span></button>
 </nav>
 
 <main>
@@ -511,6 +512,41 @@
     </p>
   </section>
 
+  <!-- ═══ 12. NASDAQ-100 ═══ -->
+  <section id="sec-nasdaq" class="section">
+    <h1 class="section-h1" data-i18n="h1_nasdaq">Nasdaq-100 Today</h1>
+    <p class="section-sub" data-i18n="sub_nasdaq">What is moving the index: the largest stocks, rates, the dollar, volatility, macro releases and news.</p>
+    <p class="nq-notice" data-i18n="nq_delay">Stock prices on this page are delayed. Do not use them to time orders.</p>
+
+    <h2 class="section-h2" data-i18n="nq_h_market">Index and market drivers</h2>
+    <div class="nq-widget" id="nq-market" style="height:680px;"></div>
+
+    <h2 class="section-h2" data-i18n="nq_h_heatmap">Stocks in the index</h2>
+    <p class="section-sub" data-i18n="nq_heatmap_hint">Box size is market value, color is today's change. Large, strongly colored boxes matter most for the index.</p>
+    <div class="nq-widget" id="nq-heatmap" style="height:560px;"></div>
+
+    <h2 class="section-h2"><span data-i18n="nq_h_macro">Macro backdrop</span> <span id="nq-macro-asof" class="nq-asof"></span></h2>
+    <div class="stat-grid" id="nq-macro"><p class="section-sub" data-i18n="loading">Loading...</p></div>
+
+    <div class="nq-cols">
+      <div>
+        <h2 class="section-h2" data-i18n="nq_h_calendar">US macro calendar</h2>
+        <div class="nq-widget" id="nq-calendar" style="height:520px;"></div>
+      </div>
+      <div>
+        <h2 class="section-h2" data-i18n="nq_h_news">Stock market news</h2>
+        <div class="nq-widget" id="nq-news" style="height:520px;"></div>
+      </div>
+    </div>
+
+    <p class="source-note">
+      Prices, heatmap, calendar and news: <a href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">TradingView</a> widgets ·
+      Macro: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a> via <a href="https://vjanrikard.github.io/fed_macro_terminal/" target="_blank" rel="noopener">fed_macro_terminal</a> ·
+      Largest stocks picked from <a href="https://stockanalysis.com/etf/qqq/holdings/" target="_blank" rel="noopener">QQQ holdings as of 2026-12-24</a>.
+      <em>ETFs stand in for indexes: QQQ for the Nasdaq-100, TLT for long Treasury bonds (falls when yields rise), UUP for the dollar, VIXY for volatility.</em>
+    </p>
+  </section>
+
 </main>
 
 <footer>
@@ -571,6 +607,7 @@ function applyLang(lang) {
   renderCapacity();
   renderAnalysts();
   renderTechnicals();
+  renderNasdaqMacro();
 }
 document.querySelectorAll('.lang-toggle button').forEach(b => {
   b.addEventListener('click', () => applyLang(b.dataset.langSet));
@@ -1279,6 +1316,110 @@ function renderAtlas() {
   }).join('');
 }
 
+// ─── Section 12: Nasdaq-100 ───
+// Public page: prices come from TradingView widgets, so no API key or licensed
+// data is stored here. Widgets load the first time the tab is opened.
+const NQ_LARGEST = ['AAPL', 'MSFT', 'NVDA', 'GOOGL', 'AMZN', 'AVGO', 'META', 'SPCX', 'MU', 'AMD', 'TSLA'];
+const NQ_FRED_URL = 'https://vjanrikard.github.io/fed_macro_terminal/data/fred_snapshot.json';
+let NQ_FRED = null;
+let NQ_FRED_FAILED = false;
+let nqLoaded = false;
+
+function nqWidget(id, script, config) {
+  const box = document.getElementById(id);
+  const inner = document.createElement('div');
+  inner.className = 'tradingview-widget-container';
+  inner.style.height = '100%';
+  inner.innerHTML = '<div class="tradingview-widget-container__widget" style="height:100%;"></div>';
+  const el = document.createElement('script');
+  el.async = true;
+  el.src = `https://s3.tradingview.com/external-embedding/embed-widget-${script}.js`;
+  el.textContent = JSON.stringify({ colorTheme: 'dark', isTransparent: true, locale: 'en', width: '100%', height: '100%', ...config });
+  el.onerror = () => {
+    box.innerHTML = '<p class="nq-error">Could not load TradingView. An ad blocker or network filter may be blocking it.</p>';
+  };
+  inner.appendChild(el);
+  box.replaceChildren(inner);
+}
+
+function loadNasdaq() {
+  if (nqLoaded) return;
+  nqLoaded = true;
+  nqWidget('nq-market', 'market-quotes', {
+    showSymbolLogo: true,
+    symbolsGroups: [
+      { name: 'Index and drivers', symbols: [
+        { name: 'NASDAQ:QQQ', displayName: 'Nasdaq-100 (QQQ)' },
+        { name: 'NASDAQ:TLT', displayName: 'Long Treasuries (TLT)' },
+        { name: 'AMEX:UUP', displayName: 'US dollar (UUP)' },
+        { name: 'AMEX:VIXY', displayName: 'Volatility (VIXY)' },
+      ] },
+      { name: 'Largest stocks', symbols: NQ_LARGEST.map(t => ({ name: 'NASDAQ:' + t, displayName: t })) },
+    ],
+  });
+  nqWidget('nq-heatmap', 'stock-heatmap', {
+    dataSource: 'NASDAQ100', exchanges: [], grouping: 'sector', blockSize: 'market_cap_basic', blockColor: 'change',
+    symbolUrl: '', hasTopBar: false, isDataSetEnabled: false, isZoomEnabled: true, hasSymbolTooltip: true,
+  });
+  nqWidget('nq-calendar', 'events', { importanceFilter: '0,1', countryFilter: 'us' });
+  nqWidget('nq-news', 'timeline', { feedMode: 'market', market: 'stock', displayMode: 'regular' });
+  loadNasdaqMacro();
+}
+
+async function loadNasdaqMacro() {
+  try {
+    const r = await fetch(NQ_FRED_URL, { cache: 'no-cache' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    NQ_FRED = await r.json();
+  } catch (e) { NQ_FRED_FAILED = true; console.warn('FRED snapshot load failed', e); }
+  renderNasdaqMacro();
+}
+
+function renderNasdaqMacro() {
+  const box = document.getElementById('nq-macro');
+  const no = CURRENT_LANG === 'no';
+  if (NQ_FRED_FAILED) {
+    box.innerHTML = `<p class="nq-error">${no ? 'Fikk ikke hentet makrotall.' : 'Could not load macro data.'}</p>`;
+    return;
+  }
+  if (!NQ_FRED) return;
+  const series = NQ_FRED.series || {};
+  // YoY matched by date: FRED never published CPI for October 2025
+  const yoy = obs => obs.map(o => {
+    const base = obs.find(p => p.date === (Number(o.date.slice(0, 4)) - 1) + o.date.slice(4));
+    return base ? { date: o.date, value: (o.value / base.value - 1) * 100 } : null;
+  }).filter(Boolean);
+  const cards = [
+    ['DGS2',         no ? '2-årsrente' : '2Y Treasury',            'bp'],
+    ['DGS10',        no ? '10-årsrente' : '10Y Treasury',          'bp'],
+    ['T10Y2Y',       no ? 'Rentekurve 10 år–2 år' : 'Curve 10Y–2Y', 'bp'],
+    ['BAMLH0A0HYM2', no ? 'Kredittspread high yield' : 'High yield spread', 'bp'],
+    ['FEDFUNDS',     no ? 'Styringsrente (effektiv)' : 'Fed funds (effective)', 'bp'],
+    ['CPILFESL',     no ? 'Kjerne-KPI, årsvekst' : 'Core CPI YoY', 'pp', yoy],
+  ];
+  box.innerHTML = cards.map(([id, label, unit, transform]) => {
+    const raw = (series[id] || []).map(o => ({ date: o.date, value: Number(o.value) }));
+    const obs = transform ? transform(raw) : raw;
+    const last = obs[obs.length - 1];
+    const before = obs[obs.length - 2];
+    let detail = no ? 'Ingen data' : 'No data';
+    if (last && before) {
+      const d = last.value - before.value;
+      const change = unit === 'bp' ? `${Math.round(d * 100)} bp` : `${d.toFixed(2)} ${no ? 'pp.' : 'pp'}`;
+      detail = `${d > 0 ? '+' : ''}${change} ${no ? 'siden' : 'since'} ${before.date}<br>${no ? 'Per' : 'As of'} ${last.date}`;
+    }
+    return `<div class="stat-card">
+      <div class="stat-label">${label}</div>
+      <div class="stat-value">${last ? last.value.toFixed(2) + '%' : '—'}</div>
+      <div class="stat-detail">${detail}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('nq-macro-asof').textContent = NQ_FRED.generatedAt
+    ? `· ${no ? 'hentet' : 'fetched'} ${new Date(NQ_FRED.generatedAt).toLocaleString(no ? 'nb-NO' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })}` : '';
+}
+
+document.querySelector('.tab-btn[data-tab="nasdaq"]').addEventListener('click', loadNasdaq);
+
 // ─── Boot ───
 setToday();
 loadI18N();
@@ -1292,6 +1433,7 @@ loadTimeline();
 loadInsiders();
 loadAtlas();
 wireSortHandlers();
+if (hash === 'nasdaq') loadNasdaq();
 </script>
 
 </body>

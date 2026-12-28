@@ -20,6 +20,7 @@ pattern as the map.
 | 5. Capacity         | live computed from `../v1.0/data.js` | Whenever the map updates  |
 | 6. News             | parses `../v1.0/NEBIUS_POWER_DC_MAP_LOG.md` | Daily DC scan at 07:05 |
 | 7. Thesis           | static markup + checklist           | Manual review per quarter |
+| Nasdaq-100 (tab 11) | TradingView widgets + FRED snapshot from `fed_macro_terminal` | Delayed stock prices; FRED snapshot refreshed hourly |
 
 The portal is bilingual — English by default, Norwegian via the 🇳🇴/🇬🇧 toggle
 in the header. UI strings are in `data/i18n.json`. All file content (HTML, JS,
