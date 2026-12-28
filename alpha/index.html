@@ -1453,6 +1453,10 @@ function renderNasdaqSentiment() {
   const names = no
     ? { stocks: 'Selskaper', rates: 'Renter og Fed', economy: 'Økonomi', policy: 'Politikk', other: 'Annet' }
     : { stocks: 'Companies', rates: 'Rates and Fed', economy: 'Economy', policy: 'Policy', other: 'Other' };
+  // Files from before events were grouped have only headlines
+  const grouped = !!NQ_SENT.events;
+  const events = NQ_SENT.events || NQ_SENT.articles.filter(a => a.relevant).map(a => ({ score: a.score, headlines: 1, lead: a.url }));
+  const unit = n => grouped ? (no ? `${n} ${n === 1 ? 'hendelse' : 'hendelser'}` : `${n} ${n === 1 ? 'event' : 'events'}`) : headlines(n);
   const headlines = n => no ? `${n} ${n === 1 ? 'sak' : 'saker'}` : `${n} ${n === 1 ? 'headline' : 'headlines'}`;
   const locale = no ? 'nb-NO' : 'en-GB';
   const card = (label, score, detail) => `<div class="stat-card">
@@ -1463,30 +1467,32 @@ function renderNasdaqSentiment() {
   // Too few headlines is noise, so show no scores at all
   const minCount = NQ_SENT.minCount || 10;
   const thin = NQ_SENT.score == null || NQ_SENT.count < minCount;
-  const cards = thin ? [] : [card(no ? 'Samlet' : 'Overall', NQ_SENT.score, `${mood(NQ_SENT.score)} · ${headlines(Number(NQ_SENT.count))}`)]
+  const cards = thin ? [] : [card(no ? 'Samlet' : 'Overall', NQ_SENT.score, `${mood(NQ_SENT.score)} · ${unit(Number(NQ_SENT.count))}`)]
     .concat(Object.keys(names).filter(d => NQ_SENT.drivers[d]).map(d =>
-      card(names[d], NQ_SENT.drivers[d].score, headlines(Number(NQ_SENT.drivers[d].count)))));
+      card(names[d], NQ_SENT.drivers[d].score, unit(Number(NQ_SENT.drivers[d].count)))));
   // Strongest first, then newest
-  const rows = NQ_SENT.articles.filter(a => a.relevant && /^https:\/\//.test(a.url))
+  const byUrl = new Map(NQ_SENT.articles.map(a => [a.url, a]));
+  const rows = events.filter(e => byUrl.has(e.lead) && /^https:\/\//.test(e.lead))
+    .map(e => ({ ...byUrl.get(e.lead), score: e.score, more: Number(e.headlines) - 1 }))
     .sort((a, b) => Math.abs(b.score) - Math.abs(a.score) || b.seen.localeCompare(a.seen)).slice(0, 12);
   const old = Date.now() - new Date(NQ_SENT.generatedAt) > 12 * 3600e3;
   box.innerHTML = `
     ${old ? `<p class="nq-notice">${no ? 'Nyhetene er hentet for mer enn 12 timer siden.' : 'The news was fetched more than 12 hours ago.'}</p>` : ''}
     ${thin ? `<p class="nq-notice">${no
-      ? `Ingen score nå. Fant ${Number(NQ_SENT.count)} relevante saker, og det trengs minst ${Number(minCount)}.`
-      : `No score right now. Found ${Number(NQ_SENT.count)} relevant headlines, and at least ${Number(minCount)} are needed.`}</p>` : ''}
+      ? `Ingen score nå. Fant ${unit(Number(NQ_SENT.count))}, og det trengs minst ${Number(minCount)}.`
+      : `No score right now. Found ${unit(Number(NQ_SENT.count))}, and at least ${Number(minCount)} are needed.`}</p>` : ''}
     ${thin ? '' : `<div class="stat-grid">${cards.join('')}</div>`}
     ${rows.length ? `<div class="card" style="overflow-x:auto;"><table>
       <thead><tr><th>Score</th><th>${no ? 'Sak' : 'Headline'}</th><th>${no ? 'Hvorfor' : 'Why'}</th><th>${no ? 'Sett' : 'Seen'}</th></tr></thead>
       <tbody>${rows.map(a => `<tr>
         <td style="color:${color(a.score * 50)}; font-weight:700;">${signed(Number(a.score))}</td>
-        <td><a href="${esc(a.url)}" target="_blank" rel="noopener nofollow" style="color:var(--teal);">${esc(a.title)}</a> <span style="color:var(--muted);">${esc(a.site)}</span></td>
+        <td><a href="${esc(a.url)}" target="_blank" rel="noopener nofollow" style="color:var(--teal);">${esc(a.title)}</a> <span style="color:var(--muted);">${esc(a.site)}${a.more > 0 ? ` + ${headlines(a.more)}` : ''}</span></td>
         <td style="color:var(--text);">${esc(no ? a.reason_no : a.reason_en)}</td>
         <td style="color:var(--muted); white-space:nowrap;">${new Date(a.seen).toLocaleString(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td>
       </tr>`).join('')}</tbody></table></div>` : ''}
     <p class="section-sub">${no
-      ? 'Skala fra −100 til +100. En språkmodell vurderer bare overskriftene, ikke hele saken. Scoren er ikke testet mot kursen, så ikke bruk den som handelssignal.'
-      : 'Scale from −100 to +100. A language model reads only the headlines, not the full stories. The score has not been tested against prices, so do not use it as a trading signal.'}</p>`;
+      ? 'Skala fra −100 til +100. Hver hendelse teller én gang, også når flere nettsteder omtaler den. En språkmodell vurderer bare overskriftene, ikke hele saken. Scoren er ikke testet mot kursen, så ikke bruk den som handelssignal.'
+      : 'Scale from −100 to +100. Each event counts once, even when several sites cover it. A language model reads only the headlines, not the full stories. The score has not been tested against prices, so do not use it as a trading signal.'}</p>`;
   document.getElementById('nq-sent-asof').textContent =
     `· ${no ? 'oppdatert' : 'updated'} ${new Date(NQ_SENT.generatedAt).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' })}`;
 }
