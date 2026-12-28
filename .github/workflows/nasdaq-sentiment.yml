@@ -1,0 +1,63 @@
+name: Nasdaq sentiment
+
+# Scores news headlines for tab 11 and saves the result on the `nasdaq-data` branch.
+# A separate branch keeps main untouched, so local scripts that push to main are not affected.
+on:
+  schedule:
+    - cron: "17 12,15,18,21 * * 1-5" # before the open, and three times until just after the close (New York)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nasdaq-sentiment
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - name: Stop if the key is missing
+        if: env.HAS_KEY != 'true'
+        run: echo "::warning::ANTHROPIC_API_KEY is not set in the repository secrets, so nothing was scored."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+
+      - uses: actions/setup-node@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          node-version: "22"
+
+      - name: Open the data branch
+        if: env.HAS_KEY == 'true'
+        run: |
+          if git ls-remote --exit-code --heads origin nasdaq-data; then
+            git fetch --depth 1 origin nasdaq-data
+            git worktree add -B nasdaq-data ../data origin/nasdaq-data
+          else
+            git worktree add --orphan -b nasdaq-data ../data
+          fi
+
+      - name: Score headlines
+        if: env.HAS_KEY == 'true'
+        working-directory: alpha/scan/nasdaq_sentiment
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SENTIMENT_MODEL: ${{ vars.SENTIMENT_MODEL }}
+        run: |
+          npm ci --ignore-scripts
+          node run.mjs "$GITHUB_WORKSPACE/../data/nasdaq_sentiment.json"
+
+      - name: Save the result
+        if: env.HAS_KEY == 'true'
+        working-directory: ../data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nasdaq_sentiment.json
+          git commit -m "data: Nasdaq sentiment"
+          git push origin nasdaq-data

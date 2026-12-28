@@ -521,6 +521,9 @@
     <h2 class="section-h2" data-i18n="nq_h_market">Index and market drivers</h2>
     <div class="nq-widget" id="nq-market" style="height:680px;"></div>
 
+    <h2 class="section-h2"><span data-i18n="nq_h_sentiment">News sentiment, last 24 hours</span> <span id="nq-sent-asof" class="nq-asof"></span></h2>
+    <div id="nq-sentiment"><p class="section-sub" data-i18n="loading">Loading...</p></div>
+
     <h2 class="section-h2" data-i18n="nq_h_heatmap">Stocks in the index</h2>
     <p class="section-sub" data-i18n="nq_heatmap_hint">Box size is market value, color is today's change. Large, strongly colored boxes matter most for the index.</p>
     <div class="nq-widget" id="nq-heatmap" style="height:560px;"></div>
@@ -541,6 +544,7 @@
 
     <p class="source-note">
       Prices, heatmap, calendar and news: <a href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">TradingView</a> widgets ·
+      Headlines: <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">GDELT Project</a>, scored by Claude ·
       Macro: <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED</a> via <a href="https://vjanrikard.github.io/fed_macro_terminal/" target="_blank" rel="noopener">fed_macro_terminal</a> ·
       Largest stocks picked from <a href="https://stockanalysis.com/etf/qqq/holdings/" target="_blank" rel="noopener">QQQ holdings as of 2026-12-24</a>.
       <em>ETFs stand in for indexes: QQQ for the Nasdaq-100, TLT for long Treasury bonds (falls when yields rise), UUP for the dollar, VIXY for volatility.</em>
@@ -608,6 +612,7 @@ function applyLang(lang) {
   renderAnalysts();
   renderTechnicals();
   renderNasdaqMacro();
+  renderNasdaqSentiment();
 }
 document.querySelectorAll('.lang-toggle button').forEach(b => {
   b.addEventListener('click', () => applyLang(b.dataset.langSet));
@@ -1324,6 +1329,10 @@ const NQ_FRED_URL = 'https://vjanrikard.github.io/fed_macro_terminal/data/fred_s
 let NQ_FRED = null;
 let NQ_FRED_FAILED = false;
 let nqLoaded = false;
+// Written by .github/workflows/nasdaq-sentiment.yml to the nasdaq-data branch
+const NQ_SENT_URL = 'https://raw.githubusercontent.com/vjanrikard/nbis_power_dc_map/nasdaq-data/nasdaq_sentiment.json';
+let NQ_SENT = null;
+let NQ_SENT_FAILED = false;
 
 function nqWidget(id, script, config) {
   const box = document.getElementById(id);
@@ -1364,6 +1373,7 @@ function loadNasdaq() {
   nqWidget('nq-calendar', 'events', { importanceFilter: '0,1', countryFilter: 'us' });
   nqWidget('nq-news', 'timeline', { feedMode: 'market', market: 'stock', displayMode: 'regular' });
   loadNasdaqMacro();
+  loadNasdaqSentiment();
 }
 
 async function loadNasdaqMacro() {
@@ -1416,6 +1426,65 @@ function renderNasdaqMacro() {
   }).join('');
   document.getElementById('nq-macro-asof').textContent = NQ_FRED.generatedAt
     ? `· ${no ? 'hentet' : 'fetched'} ${new Date(NQ_FRED.generatedAt).toLocaleString(no ? 'nb-NO' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })}` : '';
+}
+
+async function loadNasdaqSentiment() {
+  try {
+    const r = await fetch(NQ_SENT_URL, { cache: 'no-cache' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    NQ_SENT = await r.json();
+  } catch (e) { NQ_SENT_FAILED = true; console.warn('Sentiment load failed', e); }
+  renderNasdaqSentiment();
+}
+
+function renderNasdaqSentiment() {
+  const box = document.getElementById('nq-sentiment');
+  const no = CURRENT_LANG === 'no';
+  if (NQ_SENT_FAILED) {
+    box.innerHTML = `<p class="nq-error">${no ? 'Ingen sentimentscore tilgjengelig ennå.' : 'No sentiment score available yet.'}</p>`;
+    return;
+  }
+  if (!NQ_SENT) return;
+  // Headlines and reasons come from outside, so escape everything
+  const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const color = n => n == null ? 'var(--muted)' : n >= 15 ? 'var(--green)' : n <= -15 ? 'var(--red)' : 'var(--amber)';
+  const signed = n => n == null ? '—' : (n > 0 ? '+' : '') + n;
+  const mood = n => n == null ? (no ? 'Ingen relevante saker' : 'No relevant headlines')
+    : n >= 15 ? (no ? 'Positivt' : 'Positive') : n <= -15 ? (no ? 'Negativt' : 'Negative') : (no ? 'Blandet' : 'Mixed');
+  const names = no
+    ? { stocks: 'Selskaper', rates: 'Renter og Fed', economy: 'Økonomi', policy: 'Politikk', other: 'Annet' }
+    : { stocks: 'Companies', rates: 'Rates and Fed', economy: 'Economy', policy: 'Policy', other: 'Other' };
+  const headlines = n => no ? `${n} ${n === 1 ? 'sak' : 'saker'}` : `${n} ${n === 1 ? 'headline' : 'headlines'}`;
+  const locale = no ? 'nb-NO' : 'en-GB';
+  const card = (label, score, detail) => `<div class="stat-card">
+      <div class="stat-label">${label}</div>
+      <div class="stat-value" style="color:${color(score)};">${signed(score)}</div>
+      <div class="stat-detail">${detail}</div>
+    </div>`;
+  const cards = [card(no ? 'Samlet' : 'Overall', NQ_SENT.score, `${mood(NQ_SENT.score)} · ${headlines(Number(NQ_SENT.count))}`)]
+    .concat(Object.keys(names).filter(d => NQ_SENT.drivers[d]).map(d =>
+      card(names[d], NQ_SENT.drivers[d].score, headlines(Number(NQ_SENT.drivers[d].count)))));
+  // Strongest first, then newest
+  const rows = NQ_SENT.articles.filter(a => a.relevant && /^https:\/\//.test(a.url))
+    .sort((a, b) => Math.abs(b.score) - Math.abs(a.score) || b.seen.localeCompare(a.seen)).slice(0, 12);
+  const old = Date.now() - new Date(NQ_SENT.generatedAt) > 12 * 3600e3;
+  box.innerHTML = `
+    ${old ? `<p class="nq-notice">${no ? 'Scoren er mer enn 12 timer gammel.' : 'This score is more than 12 hours old.'}</p>` : ''}
+    ${NQ_SENT.count < 5 ? `<p class="nq-notice">${no ? 'Få relevante saker, så scoren er usikker.' : 'Few relevant headlines, so the score is uncertain.'}</p>` : ''}
+    <div class="stat-grid">${cards.join('')}</div>
+    ${rows.length ? `<div class="card" style="overflow-x:auto;"><table>
+      <thead><tr><th>Score</th><th>${no ? 'Sak' : 'Headline'}</th><th>${no ? 'Hvorfor' : 'Why'}</th><th>${no ? 'Sett' : 'Seen'}</th></tr></thead>
+      <tbody>${rows.map(a => `<tr>
+        <td style="color:${color(a.score * 50)}; font-weight:700;">${signed(Number(a.score))}</td>
+        <td><a href="${esc(a.url)}" target="_blank" rel="noopener nofollow" style="color:var(--teal);">${esc(a.title)}</a> <span style="color:var(--muted);">${esc(a.site)}</span></td>
+        <td style="color:var(--text);">${esc(no ? a.reason_no : a.reason_en)}</td>
+        <td style="color:var(--muted); white-space:nowrap;">${new Date(a.seen).toLocaleString(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td>
+      </tr>`).join('')}</tbody></table></div>` : ''}
+    <p class="section-sub">${no
+      ? 'Skala fra −100 til +100. En språkmodell vurderer bare overskriftene, ikke hele saken. Scoren er ikke testet mot kursen, så ikke bruk den som handelssignal.'
+      : 'Scale from −100 to +100. A language model reads only the headlines, not the full stories. The score has not been tested against prices, so do not use it as a trading signal.'}</p>`;
+  document.getElementById('nq-sent-asof').textContent =
+    `· ${no ? 'oppdatert' : 'updated'} ${new Date(NQ_SENT.generatedAt).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' })}`;
 }
 
 document.querySelector('.tab-btn[data-tab="nasdaq"]').addEventListener('click', loadNasdaq);
