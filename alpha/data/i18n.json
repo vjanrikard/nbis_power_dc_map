@@ -65,7 +65,7 @@
     "nq_heatmap_hint": "Box size is market value, color is today's change. Large, strongly colored boxes matter most for the index.",
     "nq_h_macro": "Macro backdrop",
     "nq_h_calendar": "US macro calendar",
-    "nq_h_news": "News on QQQ"
+    "nq_h_news": "Stock market news"
   },
   "no": {
     "portal_title": "Alpha Portal",
@@ -133,6 +133,6 @@
     "nq_heatmap_hint": "Størrelsen på boksen er markedsverdi, fargen er dagens endring. Store bokser med sterk farge betyr mest for indeksen.",
     "nq_h_macro": "Makrobildet",
     "nq_h_calendar": "Makrokalender for USA",
-    "nq_h_news": "Nyheter om QQQ"
+    "nq_h_news": "Nyheter fra aksjemarkedet"
   }
 }
