@@ -1,34 +1,172 @@
 {
- "generatedAt": "2026-12-28T11:12:32.964Z",
+ "generatedAt": "2026-12-28T11:42:24.188Z",
  "windowHours": 24,
  "model": "claude-haiku-5-5",
  "source": "GDELT Project",
  "minCount": 10,
- "score": -24,
- "count": 36,
+ "score": -11,
+ "count": 19,
  "drivers": {
   "stocks": {
-   "score": -4,
-   "count": 12
+   "score": -6,
+   "count": 9
   },
   "rates": {
-   "score": -25,
-   "count": 4
+   "score": -17,
+   "count": 3
   },
   "economy": {
    "score": null,
    "count": 1
   },
   "policy": {
-   "score": -36,
-   "count": 18
+   "score": -12,
+   "count": 5
   },
   "other": {
    "score": null,
    "count": 1
   }
  },
+ "events": [
+  {
+   "score": -1.2,
+   "driver": "policy",
+   "headlines": 11,
+   "lead": "https://www.rttnews.com/3725619/trump-refuses-to-sign-ai-chip-export-control-bill.aspx"
+  },
+  {
+   "score": -1,
+   "driver": "policy",
+   "headlines": 2,
+   "lead": "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html"
+  },
+  {
+   "score": 0,
+   "driver": "policy",
+   "headlines": 5,
+   "lead": "https://www.foxbusiness.com/fox-news-tech/singapore-charges-megaspeed-conspiring-illegally-transfer-161m-servers-nvidia-chips"
+  },
+  {
+   "score": 0,
+   "driver": "stocks",
+   "headlines": 4,
+   "lead": "https://www.rttnews.com/3725556/google-unveils-cryptanalysis-safeguards-for-gemini-to-prevent-cryptography-risks.aspx"
+  },
+  {
+   "score": -1,
+   "driver": "rates",
+   "headlines": 2,
+   "lead": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html"
+  },
+  {
+   "score": 0,
+   "driver": "stocks",
+   "headlines": 1,
+   "lead": "https://www.businessinsider.com/nvidia-reshuffles-chip-testing-team-gpu-designs-more-complex-2026-12"
+  },
+  {
+   "score": 1,
+   "driver": "rates",
+   "headlines": 1,
+   "lead": "https://www.cnbc.com/2026/12/28/treasury-yields-holiday-week.html"
+  },
+  {
+   "score": 0,
+   "driver": "policy",
+   "headlines": 1,
+   "lead": "https://abcnews.com/Technology/wireStory/openais-leaders-pushing-new-federal-agency-regulate-ai-138941939"
+  },
+  {
+   "score": -1,
+   "driver": "stocks",
+   "headlines": 1,
+   "lead": "https://abcnews.com/Technology/wireStory/investors-brace-wild-2027-us-curbs-tumbling-stocks-139203524"
+  },
+  {
+   "score": -1,
+   "driver": "economy",
+   "headlines": 1,
+   "lead": "https://seekingalpha.com/news/4686765-asian-equities-slide-ahead-of-final-trading-week-as-softer-china-industrial-data-us-chip-curbs-weigh-on-sentiment"
+  },
+  {
+   "score": 1,
+   "driver": "stocks",
+   "headlines": 1,
+   "lead": "https://abcnews.com/Business/wireStory/asian-benchmarks-rise-after-ai-stock-rally-wall-139027659"
+  },
+  {
+   "score": 0,
+   "driver": "stocks",
+   "headlines": 1,
+   "lead": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+  },
+  {
+   "score": 0,
+   "driver": "other",
+   "headlines": 1,
+   "lead": "https://www.cnbc.com/investingclub/2026/12/27/2-big-things-were-watching-in-the-stock-market-in-the-week-ahead.html"
+  },
+  {
+   "score": -1,
+   "driver": "stocks",
+   "headlines": 1,
+   "lead": "https://www.businessinsider.com/michael-moritz-ai-startups-funding-freeze-2027-2026-12"
+  },
+  {
+   "score": -1,
+   "driver": "rates",
+   "headlines": 1,
+   "lead": "https://seekingalpha.com/article/4980486-2027-market-outlook-fed-spacex-anthropic-could-take-s-and-p-500-down-18-percent"
+  },
+  {
+   "score": 1,
+   "driver": "policy",
+   "headlines": 1,
+   "lead": "https://fortune.com/2026/12/27/tariff-refunds-fed-survey-companies-customers-prices-2027/"
+  },
+  {
+   "score": 0,
+   "driver": "stocks",
+   "headlines": 1,
+   "lead": "https://www.cnbc.com/investingclub/2026/12/27/santa-claus-rally-hopes-collide-with-chip-export-concerns-how-were-positioning-our-portfolio.html"
+  },
+  {
+   "score": 1,
+   "driver": "stocks",
+   "headlines": 1,
+   "lead": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+  },
+  {
+   "score": -1,
+   "driver": "stocks",
+   "headlines": 1,
+   "lead": "https://www.tomshardware.com/tech-industry/semiconductors/chinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas"
+  }
+ ],
  "articles": [
+  {
+   "url": "https://www.rttnews.com/3725619/trump-refuses-to-sign-ai-chip-export-control-bill.aspx",
+   "title": "Trump Refuses To Sign AI Chip Export Control Bill",
+   "site": "rttnews.com",
+   "seen": "2026-12-28T11:32:00.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "policy",
+   "reason_en": "Refusal to sign AI chip export bill could add uncertainty for chipmakers and tech stocks.",
+   "reason_no": "Manglende signering av eksportkontrollovgivning for AI-brikker kan skape usikkerhet for brikkeprodusenter og teknologiaksjer."
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html",
+   "title": "Oil futures stabilize after spike following U.S. strike on Cuba",
+   "site": "cnbc.com",
+   "seen": "2026-12-28T11:17:50.000Z",
+   "relevant": true,
+   "score": 0,
+   "driver": "policy",
+   "reason_en": "Oil stabilizing after a Cuba strike has unclear direct effect on Nasdaq-100 members.",
+   "reason_no": "Oljeprisen stabiliserer seg etter et amerikansk angrep på Cuba, med uklar effekt på Nasdaq-100."
+  },
   {
    "url": "https://www.businessinsider.com/oracles-of-wall-street-top-stock-market-predictions-sp500-2026-12",
    "title": "8 top Wall Street predictions in 2026, and what to watch for in 2027",
@@ -690,77 +828,15 @@
    "site": "theguardian.com",
    "seen": "2026-12-27T12:00:51.000Z",
    "relevant": false
-  },
-  {
-   "url": "https://fortune.com/2026/12/27/meet-the-fossil-museum-director-sued-the-government-4266-dollar-tariff-bill-robot-dinosaurs/",
-   "title": "Meet the fossil museum director who sued the government over a $4,266 tariff bill on his robot dinosaurs: ‘You have a duty to fight’",
-   "site": "fortune.com",
-   "seen": "2026-12-27T11:31:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.businessinsider.com/anthropic-ceo-dario-amodei-uses-claude-to-make-company-decisions-2026-12",
-   "title": "How Anthropic CEO Dario Amodei uses Claude to make company decisions",
-   "site": "businessinsider.com",
-   "seen": "2026-12-27T11:31:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://finance.yahoo.com/economy/policy/articles/1-million-trump-accounts-were-142845064.html",
-   "title": "1 million Trump Accounts were claimed in one day after Elon Musk and SpaceX’s $2.8 billion gift, Treasury says",
-   "site": "finance.yahoo.com",
-   "seen": "2026-12-27T11:31:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://fortune.com/2026/12/27/harrys-steakhouse-wall-street-55-years-poulakakos-west-palm-beach/",
-   "title": "‘We almost went out of business’: Iconic Wall Street steakhouse Harry’s has a new lease on life in Florida after barely surviving the pandemic",
-   "site": "fortune.com",
-   "seen": "2026-12-27T11:31:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://fortune.com/2026/12/27/gen-z-founder-casey-rickey-ai-companies-handmade-art-linkedin/",
-   "title": "This 27-year-old Gen Z founder says AI companies are paying him up to $10,000 for handmade art—and they find him on LinkedIn",
-   "site": "fortune.com",
-   "seen": "2026-12-27T11:31:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.businessinsider.com/bose-ceo-first-impression-ai-2026-12",
-   "title": "Bose's CEO says AI has changed what she looks for in a first impression. Now, passion is what stands out.",
-   "site": "businessinsider.com",
-   "seen": "2026-12-27T11:17:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.businessinsider.com/tech-ceo-parenting-advice-screen-time-chores-for-kids-2024-8",
-   "title": "Tech leaders and CEOs' parenting advice on screen time, chores, and AI",
-   "site": "businessinsider.com",
-   "seen": "2026-12-27T11:16:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.businessinsider.com/ai-tech-stocks-to-buy-in-2027-rbrk-amzn-2026-12",
-   "title": "An investment bank flags 9 tech stocks to buy in a ‘make-or-break year’ for the AI trade",
-   "site": "businessinsider.com",
-   "seen": "2026-12-27T11:16:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.businessinsider.com/startup-needs-phone-booths-workers-talk-to-ai-2026-12",
-   "title": "All my employees talk to AI out loud. Our phone booths are always full — and we're trying to get more.",
-   "site": "businessinsider.com",
-   "seen": "2026-12-27T11:16:00.000Z",
-   "relevant": false
   }
  ],
  "history": [
   {
-   "t": "2026-12-28T11:12:32.964Z",
-   "score": -24,
-   "count": 36,
-   "model": "claude-haiku-5-5"
+   "t": "2026-12-28T11:42:24.188Z",
+   "score": -11,
+   "count": 19,
+   "model": "claude-haiku-5-5",
+   "method": 2
   }
  ]
 }
