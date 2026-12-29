@@ -2,7 +2,7 @@
 
 Feeds the news sentiment section in tab 7 of the Alpha Portal.
 
-1. `.github/workflows/nasdaq-sentiment.yml` runs four times each weekday.
+1. `.github/workflows/nasdaq-sentiment.yml` is scheduled four times each weekday, but GitHub often starts it hours late or not at all. A scheduled Claude task also starts it before the US open, with a `repository_dispatch` event of type `nasdaq-sentiment`.
 2. `run.mjs` reads the last 24 hours of article lists from the [GDELT Project](https://www.gdeltproject.org/), whose terms allow republishing with a citation and a link. It uses the raw files because GDELT's search API blocks most requests from GitHub's servers.
 3. Claude scores only headlines it has not scored before.
 4. Claude groups relevant headlines about the same event, so each event counts once however many sites cover it.
