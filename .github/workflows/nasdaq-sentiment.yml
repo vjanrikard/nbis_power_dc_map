@@ -5,6 +5,9 @@ name: Nasdaq sentiment
 on:
   schedule:
     - cron: "17 12,15,18,21 * * 1-5" # before the open, and three times until just after the close (New York)
+  # GitHub often starts scheduled jobs hours late or skips them, so a scheduled Claude task sends this before the US open
+  repository_dispatch:
+    types: [nasdaq-sentiment]
   workflow_dispatch:
 
 permissions:
