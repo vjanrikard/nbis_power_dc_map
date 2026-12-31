@@ -1,51 +1,51 @@
 {
- "generatedAt": "2026-12-31T13:42:55.121Z",
+ "generatedAt": "2026-12-31T19:48:52.013Z",
  "windowHours": 24,
  "model": "claude-haiku-5-5",
  "source": "GDELT Project",
  "minCount": 10,
- "score": -16,
- "count": 32,
+ "score": -26,
+ "count": 42,
  "drivers": {
   "stocks": {
-   "score": -6,
-   "count": 14
+   "score": -9,
+   "count": 15
   },
   "rates": {
-   "score": -40,
-   "count": 7
+   "score": -47,
+   "count": 9
   },
   "economy": {
-   "score": 17,
-   "count": 3
+   "score": -40,
+   "count": 5
   },
   "policy": {
    "score": -35,
-   "count": 6
+   "count": 10
   },
   "other": {
-   "score": null,
-   "count": 2
+   "score": 0,
+   "count": 3
   }
  },
  "events": [
   {
-   "score": -0.7,
+   "score": -0.5,
    "driver": "policy",
    "headlines": 6,
-   "lead": "https://www.rttnews.com/3726252/us-imposes-15-tariff-on-imports-of-refined-copper.aspx"
+   "lead": "https://abcnews.com/Business/wireStory/trump-hits-copper-15-tariff-potentially-adding-inflationary-139284211"
   },
   {
-   "score": -1.6,
+   "score": -1.4,
    "driver": "rates",
-   "headlines": 8,
-   "lead": "https://www.rttnews.com/3726162/fed-minutes-reveal-almost-all-participants-favor-further-rate-hikes.aspx"
+   "headlines": 5,
+   "lead": "https://seekingalpha.com/news/4687711-sa-analyst-warns-that-fed-minutes-signal-a-difficult-2027-ahead"
   },
   {
-   "score": 0.3,
+   "score": -0.7,
    "driver": "stocks",
    "headlines": 3,
-   "lead": "https://www.rttnews.com/3726174/spacex-reportedly-tapped-anthropic-s-ai-models-to-train-grok.aspx"
+   "lead": "https://seekingalpha.com/news/4687849-anthropic-slides-as-spacex-controversy-lingers-amodeis-comments-weigh-on-sentiment"
   },
   {
    "score": -0.5,
@@ -54,22 +54,148 @@
    "lead": "https://www.foxbusiness.com/technology/u-s-intelligence-agencies-warn-ai-breakthroughs-pose-urgent-risk-public-key-cryptography"
   },
   {
+   "score": -1,
+   "driver": "stocks",
+   "headlines": 2,
+   "lead": "https://seekingalpha.com/article/4981324-we-end-year-with-death-cross-for-sp500"
+  },
+  {
+   "score": -1,
+   "driver": "economy",
+   "headlines": 2,
+   "lead": "https://seekingalpha.com/news/4687839-wall-street-slides-on-new-years-eve-as-oil-and-copper-climb"
+  },
+  {
+   "score": -2,
+   "driver": "rates",
+   "headlines": 1,
+   "lead": "https://abcnews.com/Business/trump-federal-reserve-biggest-dangerous-enemy-us/story?id=139219725"
+  },
+  {
    "score": 0,
    "driver": "stocks",
-   "headlines": 4,
-   "lead": "https://seekingalpha.com/news/4687702-qualys-adds-6-percent-amid-cybersecurity-stock-rally-after-reported-google-breach"
+   "headlines": 1,
+   "lead": "https://www.businessinsider.com/inside-oracle-feverish-ai-bet-ellison-data-centers-2026-12"
+  },
+  {
+   "score": 0,
+   "driver": "policy",
+   "headlines": 1,
+   "lead": "https://www.nbcnews.com/politics/trump-tariffs"
+  },
+  {
+   "score": 0,
+   "driver": "rates",
+   "headlines": 1,
+   "lead": "https://finance.yahoo.com/economy/policy/article/heres-what-could-steer-the-fed-away-from-more-rate-hikes-in-2027-110000196.html"
+  },
+  {
+   "score": -1,
+   "driver": "economy",
+   "headlines": 1,
+   "lead": "https://www.rttnews.com/story.aspx?Id=3726310"
+  },
+  {
+   "score": 0,
+   "driver": "rates",
+   "headlines": 1,
+   "lead": "https://www.businessinsider.com/hacking-data-centers-ai-jobs-inflation-fears-fed-meeting-minutes-2026-12"
+  },
+  {
+   "score": -1,
+   "driver": "economy",
+   "headlines": 1,
+   "lead": "https://www.rttnews.com/story.aspx?Id=3726338"
+  },
+  {
+   "score": 0,
+   "driver": "policy",
+   "headlines": 1,
+   "lead": "https://seekingalpha.com/news/4687856-chinas-response-to-export-controls-is-a-wild-card-but-ai-demand-unchanged-ives"
+  },
+  {
+   "score": 1,
+   "driver": "stocks",
+   "headlines": 1,
+   "lead": "https://seekingalpha.com/news/4687850-dan-ives-sees-tech-selloff-as-temporary-growth-scare-flags-ai-upside"
+  },
+  {
+   "score": -1,
+   "driver": "economy",
+   "headlines": 1,
+   "lead": "https://www.rttnews.com/3726309/soaring-crude-oil-prices-may-weigh-on-wall-street.aspx"
   },
   {
    "score": -1,
    "driver": "stocks",
-   "headlines": 2,
-   "lead": "https://fortune.com/article/sp-500-death-cross-liberation-day-buying-opportunity-lpl/"
+   "headlines": 1,
+   "lead": "https://seekingalpha.com/news/4687848-hackers-race-to-develop-iphone-exploit-that-could-affect-millions-of-devices-report"
+  },
+  {
+   "score": 0,
+   "driver": "policy",
+   "headlines": 1,
+   "lead": "https://www.cbsnews.com/news/trump-chip-law-export-controls-modernization-act/"
+  },
+  {
+   "score": 0,
+   "driver": "stocks",
+   "headlines": 1,
+   "lead": "https://finance.yahoo.com/technology/article/nearly-5-million-more-trump-accounts-received-free-spacex-stock-141621325.html"
+  },
+  {
+   "score": -1,
+   "driver": "stocks",
+   "headlines": 1,
+   "lead": "https://www.rttnews.com/story.aspx?Id=3726299"
+  },
+  {
+   "score": 0,
+   "driver": "economy",
+   "headlines": 1,
+   "lead": "https://abcnews.com/Business/wireStory/unemployment-benefit-applications-rise-slightly-remain-historic-lows-139281208"
+  },
+  {
+   "score": 0,
+   "driver": "other",
+   "headlines": 1,
+   "lead": "https://www.cnbc.com/investingclub/2026/12/31/our-top-10-things-to-watch-in-the-stock-market-thursday.html"
+  },
+  {
+   "score": 0,
+   "driver": "stocks",
+   "headlines": 1,
+   "lead": "https://seekingalpha.com/news/4687821-4-stocks-to-watch-on-thursday-goog-lly-mu-and-hood"
+  },
+  {
+   "score": -1,
+   "driver": "policy",
+   "headlines": 1,
+   "lead": "https://seekingalpha.com/news/4687823-airline-cruise-stocks-turn-defensive-on-geopolitically-fueled-oil-spike"
   },
   {
    "score": -1,
    "driver": "rates",
    "headlines": 1,
    "lead": "https://www.foxbusiness.com/economy/inflation-climbed-2026-iran-war-energy-shock-pushed-gas-prices-higher"
+  },
+  {
+   "score": -2,
+   "driver": "policy",
+   "headlines": 1,
+   "lead": "https://fortune.com/2026/12/31/stocks-santa-rally-killed-by-geopolitical-drama-copper-tariffs-the-fed/"
+  },
+  {
+   "score": -1,
+   "driver": "policy",
+   "headlines": 1,
+   "lead": "https://www.tomshardware.com/tech-industry/data-centers/smuggling-operation-sets-fire-to-data-center-as-part-of-ploy-to-move-nvidia-ai-chips-into-china-chips-allegedly-sold-at-a-50-percent-markup-fire-erases-paper-trail"
+  },
+  {
+   "score": 0,
+   "driver": "stocks",
+   "headlines": 1,
+   "lead": "https://www.cnbc.com/2026/12/31/stocks-moving-the-most-today-live-updates.html"
   },
   {
    "score": 0,
@@ -82,6 +208,12 @@
    "driver": "rates",
    "headlines": 1,
    "lead": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html"
+  },
+  {
+   "score": -1,
+   "driver": "policy",
+   "headlines": 1,
+   "lead": "https://seekingalpha.com/news/4687728-asian-markets-trade-mixed-on-final-day-of-2026-as-china-pmi-stabilizes-trump-sets-15-copper-tariff"
   },
   {
    "score": -1,
@@ -148,81 +280,487 @@
    "driver": "stocks",
    "headlines": 1,
    "lead": "https://seekingalpha.com/article/4981169-nvidia-setting-out-my-top-pick-for-2027-rating-upgrade"
-  },
-  {
-   "score": -1,
-   "driver": "policy",
-   "headlines": 1,
-   "lead": "https://www.cbsnews.com/news/smugglers-nvidia-scheme-china-chips-lawsuit/"
-  },
-  {
-   "score": -1,
-   "driver": "stocks",
-   "headlines": 1,
-   "lead": "https://www.cnbc.com/investingclub/2026/12/30/elon-musk-disputes-a-new-york-times-article-thats-pressuring-spacex-stock.html"
-  },
-  {
-   "score": -1,
-   "driver": "stocks",
-   "headlines": 1,
-   "lead": "https://seekingalpha.com/article/4981146-spacex-a-2-trillion-losing-bet-on-the-ai-bubble"
-  },
-  {
-   "score": -1,
-   "driver": "policy",
-   "headlines": 1,
-   "lead": "https://www.tomshardware.com/tech-industry/policy/chinese-chip-smuggler-builds-legitimate-data-center-business-while-selling-usd400-million-worth-of-banned-b200-chips-increasingly-common-scheme-gives-front-companies-financing-and-political-backing-to-buy-substantial-quantity-of-ai-chips"
-  },
-  {
-   "score": 1,
-   "driver": "stocks",
-   "headlines": 1,
-   "lead": "https://seekingalpha.com/news/4687663-midday-need-to-know-oracle-secures-financing-for-ai-chips-apple-agrees-to-price-hike-for-samsung-more"
-  },
-  {
-   "score": -1,
-   "driver": "stocks",
-   "headlines": 1,
-   "lead": "https://seekingalpha.com/news/4687661-micron-set-for-eighth-consecutive-session-of-losses-as-shares-extend-decline"
-  },
-  {
-   "score": 1,
-   "driver": "economy",
-   "headlines": 1,
-   "lead": "https://www.rttnews.com/story.aspx?Id=3726109"
-  },
-  {
-   "score": 0,
-   "driver": "policy",
-   "headlines": 1,
-   "lead": "https://finance.yahoo.com/economy/policy/article/power-shift-on-capitol-hill-next-year-provides-insulation-around-fed-independence-110000954.html"
-  },
-  {
-   "score": 0,
-   "driver": "economy",
-   "headlines": 1,
-   "lead": "https://www.rttnews.com/3726107/u-s-stocks-may-move-back-to-the-upside-in-early-trading.aspx"
-  },
-  {
-   "score": 1,
-   "driver": "stocks",
-   "headlines": 1,
-   "lead": "https://seekingalpha.com/news/4687599-cloudflare-climbs-7-percent-amid-cybersecurity-stock-gains-and-a-52-week-high"
-  },
-  {
-   "score": 1,
-   "driver": "rates",
-   "headlines": 1,
-   "lead": "https://www.cnbc.com/2026/12/30/tom-lee-fed-outlook-sp-500-2027.html"
-  },
-  {
-   "score": 0,
-   "driver": "economy",
-   "headlines": 1,
-   "lead": "https://www.cnbc.com/investingclub/2026/12/30/our-top-10-things-to-watch-in-the-stock-market-wednesday.html"
   }
  ],
  "articles": [
+  {
+   "url": "https://abcnews.com/Business/wireStory/trump-hits-copper-15-tariff-potentially-adding-inflationary-139284211",
+   "title": "Trump hits copper with 15% tariff, potentially adding to inflationary pressure",
+   "site": "abcnews.com",
+   "seen": "2026-12-31T19:46:00.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "policy",
+   "reason_en": "Copper tariff may add inflationary pressure, raising rate concerns for markets.",
+   "reason_no": "Kobbertoll kan øke inflasjonspresset og gi renturoligheter for markedet."
+  },
+  {
+   "url": "https://abcnews.com/Business/trump-federal-reserve-biggest-dangerous-enemy-us/story?id=139219725",
+   "title": "Trump says Federal Reserve is the 'biggest and most dangerous enemy' of the US",
+   "site": "abcnews.com",
+   "seen": "2026-12-31T19:46:00.000Z",
+   "relevant": true,
+   "score": -2,
+   "driver": "rates",
+   "reason_en": "Presidential attack on the Federal Reserve could unsettle rate expectations and markets.",
+   "reason_no": "Presidentens angrep på Federal Reserve kan skape uro rundt rentevurderingene."
+  },
+  {
+   "url": "https://www.businessinsider.com/inside-oracle-feverish-ai-bet-ellison-data-centers-2026-12",
+   "title": "100-hour workweeks and a $263 billion gamble. Inside Oracle's AI blitz",
+   "site": "businessinsider.com",
+   "seen": "2026-12-31T19:31:00.000Z",
+   "relevant": true,
+   "score": 0,
+   "driver": "stocks",
+   "reason_en": "Oracle AI spending bet; effect on index unclear from headline.",
+   "reason_no": "Oracles AI-satsing; effekt på indeksen er uklar ut fra overskriften."
+  },
+  {
+   "url": "https://abcnews.com/Technology/wireStory/major-us-retailers-pull-ai-chatbot-toys-after-139029045",
+   "title": "Major retailers pull AI chatbot toys after tests yield sex talk and dangerous advice",
+   "site": "abcnews.com",
+   "seen": "2026-12-31T19:17:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.businessinsider.com/openai-coding-chief-mocks-anthropic-apology-in-x-post-2026-12",
+   "title": "OpenAI's coding chief spoofs Anthropic apology to trumpet ChatGPT and Codex",
+   "site": "businessinsider.com",
+   "seen": "2026-12-31T19:16:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://abcnews.com/Technology/wireStory/2026-year-people-stood-big-tech-pushed-back-139028946",
+   "title": "2026 was the year more people stood up to Big Tech and pushed back against AI proliferation",
+   "site": "abcnews.com",
+   "seen": "2026-12-31T19:16:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.nbcnews.com/politics/trump-tariffs",
+   "title": "Trump Tariffs: Breaking News on Reciprocal Tariffs, Economic Impact, Policies & More",
+   "site": "nbcnews.com",
+   "seen": "2026-12-31T19:01:00.000Z",
+   "relevant": true,
+   "score": 0,
+   "driver": "policy",
+   "reason_en": "General tariff news hub; no specific new development stated.",
+   "reason_no": "Generell tariffoversikt uten konkret ny utvikling oppgitt."
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/31/investor-dan-niles-likes-these-stocks-in-2027-and-cash-heres-why.html",
+   "title": "Investor Dan Niles likes these four stocks in 2027 — and cash. Here's why",
+   "site": "cnbc.com",
+   "seen": "2026-12-31T18:47:50.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.rttnews.com/story.aspx?Id=3726341",
+   "title": "Canadian Market Down Despite Rising Commodity Stocks",
+   "site": "rttnews.com",
+   "seen": "2026-12-31T18:46:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://finance.yahoo.com/markets/article/walmart-has-a-secret-advantage-in-the-ai-race-and-its-sitting-in-your-shopping-cart-125613469.html",
+   "title": "Walmart has a secret advantage in the AI race, and it's sitting in your shopping cart",
+   "site": "finance.yahoo.com",
+   "seen": "2026-12-31T18:32:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.rttnews.com/3726339/cyngn-to-change-name-to-material-robotics-adopt-new-nasdaq-ticker-mtrb-shares-jump.aspx",
+   "title": "Cyngn To Change Name To Material Robotics, Adopt New Nasdaq Ticker MTRB; Shares Jump",
+   "site": "rttnews.com",
+   "seen": "2026-12-31T18:31:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.rttnews.com/3726343/clearone-vivani-secure-nasdaq-listing-approval-for-combined-company.aspx",
+   "title": "ClearOne, Vivani Secure Nasdaq Listing Approval For Combined Company",
+   "site": "rttnews.com",
+   "seen": "2026-12-31T18:31:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://finance.yahoo.com/economy/policy/article/heres-what-could-steer-the-fed-away-from-more-rate-hikes-in-2027-110000196.html",
+   "title": "Here's what could steer the Fed away from more rate hikes in 2027",
+   "site": "finance.yahoo.com",
+   "seen": "2026-12-31T18:31:00.000Z",
+   "relevant": true,
+   "score": 0,
+   "driver": "rates",
+   "reason_en": "Discusses factors that could stop further Fed hikes; direction unclear.",
+   "reason_no": "Diskuterer faktorer som kan stoppe nye renteøkninger; retningen er uklar."
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+   "title": "The AI graveyard: a running list of projects and startups that didn't make it",
+   "site": "techcrunch.com",
+   "seen": "2026-12-31T18:30:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/31/a-way-to-generate-extra-income-as-magnificent-seven-stocks-lose-momentum.html",
+   "title": "A way to generate extra income as Magnificent Seven stocks lose momentum",
+   "site": "cnbc.com",
+   "seen": "2026-12-31T17:56:19.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.rttnews.com/story.aspx?Id=3726310",
+   "title": "U.S. Stocks May See Further Downside Amid Soaring Crude Oil Prices",
+   "site": "rttnews.com",
+   "seen": "2026-12-31T17:47:00.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "economy",
+   "reason_en": "Soaring crude oil prices may push US stocks lower.",
+   "reason_no": "Stigende oljepriser kan trekke amerikanske aksjer lavere."
+  },
+  {
+   "url": "https://seekingalpha.com/symbol/MSFT",
+   "title": "Microsoft Corporation (MSFT) Stock Price, Quote, News & Analysis | Seeking Alpha",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T17:32:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://seekingalpha.com/symbol/BB",
+   "title": "BlackBerry Limited (BB) Stock Price, Quote, News & Analysis | Seeking Alpha",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T17:32:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.theguardian.com/fashion/2026/dec/30/soft-power-dressing-and-the-jacket-that-tanked-the-stock-market-2026-in-best-looks",
+   "title": "Soft-power dressing and the jacket that tanked the stock market: 2026 in best looks",
+   "site": "theguardian.com",
+   "seen": "2026-12-31T17:30:02.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.businessinsider.com/hacking-data-centers-ai-jobs-inflation-fears-fed-meeting-minutes-2026-12",
+   "title": "Worried about cyberattacks, data centers, and AI? So is the Fed.",
+   "site": "businessinsider.com",
+   "seen": "2026-12-31T17:02:00.000Z",
+   "relevant": true,
+   "score": 0,
+   "driver": "rates",
+   "reason_en": "Fed concern about AI and cyber risks; no clear market direction.",
+   "reason_no": "Fed er bekymret for AI og cyberrisiko; ingen tydelig markedsretning."
+  },
+  {
+   "url": "https://www.rttnews.com/story.aspx?Id=3726338",
+   "title": "U.S. Stocks Extending Recent Pullback As Crude Oil Prices Spike",
+   "site": "rttnews.com",
+   "seen": "2026-12-31T17:02:00.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "economy",
+   "reason_en": "US stocks extend pullback as crude oil prices spike.",
+   "reason_no": "Amerikanske aksjer fortsetter nedgangen mens oljeprisen stiger kraftig."
+  },
+  {
+   "url": "https://fortune.com/article/quickbooks-sales-tax-ai/",
+   "title": "What to know about QuickBooks Sales Tax AI",
+   "site": "fortune.com",
+   "seen": "2026-12-31T17:02:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/31/personal-ai-agents-privacy-financial-risks.html",
+   "title": "What to know before giving personal AI agents access to your data or money",
+   "site": "cnbc.com",
+   "seen": "2026-12-31T17:00:01.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://seekingalpha.com/news/4687856-chinas-response-to-export-controls-is-a-wild-card-but-ai-demand-unchanged-ives",
+   "title": "China's response to export controls is a 'wild card,' but AI demand is unchanged: Ives",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T16:55:57.000Z",
+   "relevant": true,
+   "score": 0,
+   "driver": "policy",
+   "reason_en": "Export controls response uncertain, though AI demand seen unchanged.",
+   "reason_no": "Kinas svar på eksportkontroller er usikkert, men AI-etterspørselen er uendret."
+  },
+  {
+   "url": "https://seekingalpha.com/news/4687839-wall-street-slides-on-new-years-eve-as-oil-and-copper-climb",
+   "title": "Wall Street slides on New Year's Eve as oil and copper climb",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T16:47:59.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "economy",
+   "reason_en": "Wall Street slides as oil and copper prices climb.",
+   "reason_no": "Wall Street faller mens olje- og kobberprisene stiger."
+  },
+  {
+   "url": "https://www.cnbc.com/investingclub/2026/12/31/stocks-drop-on-final-day-of-2026-plus-how-our-portfolio-may-change-in-2027.html",
+   "title": "Stocks drop on final day of 2026 — plus, how our portfolio may change in 2027",
+   "site": "cnbc.com",
+   "seen": "2026-12-31T16:15:11.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "stocks",
+   "reason_en": "Stocks drop on final trading day of 2026.",
+   "reason_no": "Aksjer faller på siste handelsdag i 2026."
+  },
+  {
+   "url": "https://seekingalpha.com/news/4687850-dan-ives-sees-tech-selloff-as-temporary-growth-scare-flags-ai-upside",
+   "title": "Dan Ives sees tech selloff as temporary growth scare, flags AI upside",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T16:07:07.000Z",
+   "relevant": true,
+   "score": 1,
+   "driver": "stocks",
+   "reason_en": "Analyst sees tech selloff as temporary, flags AI upside.",
+   "reason_no": "Analytiker ser teknologisalget som midlertidig og peker på AI-potensial."
+  },
+  {
+   "url": "https://seekingalpha.com/news/4687849-anthropic-slides-as-spacex-controversy-lingers-amodeis-comments-weigh-on-sentiment",
+   "title": "Anthropic slides as SpaceX controversy lingers, Amodei's comments weigh on sentiment",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T16:02:46.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "stocks",
+   "reason_en": "Anthropic shares slide on controversy; sentiment weighs on AI names.",
+   "reason_no": "Anthropic faller på kontrovers; stemningen trykker AI-selskaper."
+  },
+  {
+   "url": "https://www.rttnews.com/3726309/soaring-crude-oil-prices-may-weigh-on-wall-street.aspx",
+   "title": "Soaring Crude Oil Prices May Weigh On Wall Street",
+   "site": "rttnews.com",
+   "seen": "2026-12-31T16:02:00.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "economy",
+   "reason_en": "Soaring crude oil prices may weigh on Wall Street.",
+   "reason_no": "Stigende oljepriser kan trykke Wall Street."
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/31/josh-brown-verisign-stock-breakout.html",
+   "title": "Josh Brown says this 'toll booth' stock is breaking out right as 2026 wraps up",
+   "site": "cnbc.com",
+   "seen": "2026-12-31T16:00:01.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://seekingalpha.com/news/4687848-hackers-race-to-develop-iphone-exploit-that-could-affect-millions-of-devices-report",
+   "title": "Hackers race to develop Apple iPhone exploit that could affect millions of devices: report",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T15:48:03.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "stocks",
+   "reason_en": "Hacking exploit race could affect Apple devices, a large member.",
+   "reason_no": "Hackere jakter iPhone-sårbarhet som kan ramme Apple, et stort selskap."
+  },
+  {
+   "url": "https://www.cbsnews.com/news/trump-chip-law-export-controls-modernization-act/",
+   "title": "What's in the chip bill that Trump says he won't sign?",
+   "site": "cbsnews.com",
+   "seen": "2026-12-31T15:46:00.000Z",
+   "relevant": true,
+   "score": 0,
+   "driver": "policy",
+   "reason_en": "Trump says he won't sign chip bill; impact unclear.",
+   "reason_no": "Trump sier han ikke vil signere chipsloven; effekten er uklar."
+  },
+  {
+   "url": "https://www.theguardian.com/business/2026/dec/31/ftse-100-shares-up-despite-war-rising-interest-rates",
+   "title": "FTSE 100 ends the year 10% up despite war and rising interest rates",
+   "site": "theguardian.com",
+   "seen": "2026-12-31T15:45:21.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://seekingalpha.com/article/4981325-3-stocks-to-buy-in-2027-no-matter-what-happens-next",
+   "title": "3 Stocks To Buy In 2027 No Matter What Happens Next",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T15:36:39.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://seekingalpha.com/article/4981324-we-end-year-with-death-cross-for-sp500",
+   "title": "We End The Year With A Death Cross For The S&P 500",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T15:33:45.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "stocks",
+   "reason_en": "Death cross on S&P 500 is a bearish technical signal.",
+   "reason_no": "Dødskors på S&P 500 er et negativt teknisk signal."
+  },
+  {
+   "url": "https://seekingalpha.com/news/4687845-trekor-metals-leaps-26-percent-amid-refined-copper-tariff-attention",
+   "title": "Trekor Metals leaps 26% amid refined-copper tariff attention",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T15:28:50.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/31/2027-housing-market-forecast-mortgage-rates-home-prices-and-ai.html",
+   "title": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card",
+   "site": "cnbc.com",
+   "seen": "2026-12-31T15:21:05.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://finance.yahoo.com/technology/article/nearly-5-million-more-trump-accounts-received-free-spacex-stock-141621325.html",
+   "title": "Nearly 5 million more Trump Accounts received free SpaceX stock",
+   "site": "finance.yahoo.com",
+   "seen": "2026-12-31T15:17:00.000Z",
+   "relevant": true,
+   "score": 0,
+   "driver": "stocks",
+   "reason_en": "Trump Accounts receiving SpaceX stock; index impact unclear.",
+   "reason_no": "Trump-kontoer får SpaceX-aksjer; effekten på indeksen er uklar."
+  },
+  {
+   "url": "https://www.rttnews.com/story.aspx?Id=3726299",
+   "title": "U.S. Stock Futures Point To Negative Open On Final Trading Day",
+   "site": "rttnews.com",
+   "seen": "2026-12-31T15:01:00.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "stocks",
+   "reason_en": "Stock futures point to negative open on final trading day.",
+   "reason_no": "Aksjefutures peker mot negativ åpning siste handelsdag."
+  },
+  {
+   "url": "https://seekingalpha.com/article/4981315-fomc-minutes-reveal-much-about-where-one-should-invest-in-the-2027-ai-economy",
+   "title": "FOMC Minutes Reveal Much About Where One Should Invest In The 2027 AI Economy",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T14:50:41.000Z",
+   "relevant": true,
+   "score": 0,
+   "driver": "rates",
+   "reason_en": "FOMC minutes discussed, though investment implications are unclear.",
+   "reason_no": "FOMC-referatet omtales, men investeringsimplikasjonene er uklare."
+  },
+  {
+   "url": "https://www.businessinsider.com/silicon-valley-tech-elite-hiring-witches-astrologers-2026-12",
+   "title": "Silicon Valley is turning to witches for an edge in the AI arms race",
+   "site": "businessinsider.com",
+   "seen": "2026-12-31T14:47:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://abcnews.com/Business/wireStory/unemployment-benefit-applications-rise-slightly-remain-historic-lows-139281208",
+   "title": "Unemployment benefit applications rise slightly, yet remain near historic lows",
+   "site": "abcnews.com",
+   "seen": "2026-12-31T14:46:00.000Z",
+   "relevant": true,
+   "score": 0,
+   "driver": "economy",
+   "reason_en": "Jobless claims rose slightly but remain near historic lows.",
+   "reason_no": "Antall nye arbeidsledighetskrav steg litt, men er nær historisk lave nivåer."
+  },
+  {
+   "url": "https://www.businessinsider.com/how-ai-data-centers-are-making-everything-more-expensive-2026-8",
+   "title": "How AI data centers are making everything more expensive",
+   "site": "businessinsider.com",
+   "seen": "2026-12-31T14:46:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.theguardian.com/technology/artificialintelligenceai",
+   "title": "AI (artificial intelligence) | The Guardian",
+   "site": "theguardian.com",
+   "seen": "2026-12-31T14:46:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.businessinsider.com/mark-cuban-advice-how-use-ai-work-2026-12",
+   "title": "The AI mistake Mark Cuban says to avoid at work",
+   "site": "businessinsider.com",
+   "seen": "2026-12-31T14:46:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://seekingalpha.com/article/4981311-my-top-three-tech-stocks-for-2027",
+   "title": "My Top Three Tech Stocks For 2027",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T14:37:11.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://seekingalpha.com/article/4981310-spacex-anthropic-fallout-could-get-ugly",
+   "title": "SpaceX: The Anthropic Fallout Could Get Ugly",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T14:30:00.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "stocks",
+   "reason_en": "Anthropic fallout could get ugly for SpaceX, a related sentiment risk.",
+   "reason_no": "Anthropic-fallout kan bli stygg for SpaceX, en risiko for stemningen."
+  },
+  {
+   "url": "https://www.businessinsider.com/ex-facebook-exec-ai-performance-reviews-warning-2026-12",
+   "title": "A former Facebook exec warns bosses against using AI to write performance reviews",
+   "site": "businessinsider.com",
+   "seen": "2026-12-31T14:16:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.cnbc.com/investingclub/2026/12/31/our-top-10-things-to-watch-in-the-stock-market-thursday.html",
+   "title": "Our top 10 things to watch in the stock market Thursday",
+   "site": "cnbc.com",
+   "seen": "2026-12-31T14:07:36.000Z",
+   "relevant": true,
+   "score": 0,
+   "driver": "other",
+   "reason_en": "Generic preview of market things to watch; no specific event.",
+   "reason_no": "Generell oversikt over markedet; ingen konkret hendelse."
+  },
+  {
+   "url": "https://seekingalpha.com/news/4687821-4-stocks-to-watch-on-thursday-goog-lly-mu-and-hood",
+   "title": "4 stocks to watch on Thursday: GOOG, LLY, MU, and HOOD",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T14:05:53.000Z",
+   "relevant": true,
+   "score": 0,
+   "driver": "stocks",
+   "reason_en": "Stocks to watch list including large Nasdaq members; direction unclear.",
+   "reason_no": "Liste over aksjer å følge inkludert store Nasdaq-selskaper; retningen er uklar."
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/31/bwet-oil-tanker-etf-hormuz-freight-rates-2026.html",
+   "title": "Forget AI. This ETF that tracks oil shipping costs was the best trade of 2026",
+   "site": "cnbc.com",
+   "seen": "2026-12-31T14:00:49.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://seekingalpha.com/news/4687823-airline-cruise-stocks-turn-defensive-on-geopolitically-fueled-oil-spike",
+   "title": "Airline, cruise stocks turn defensive on geopolitically fueled oil spike",
+   "site": "seekingalpha.com",
+   "seen": "2026-12-31T13:38:51.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "policy",
+   "reason_en": "Geopolitically driven oil spike pushes airline and cruise stocks defensive.",
+   "reason_no": "Geopolitisk drevet oljeprisoppgang får flyselskap- og cruiseaksjer til å gå defensivt."
+  },
+  {
+   "url": "https://www.tomshardware.com/software/linux/open-source-nouveau-linux-driver-reaches-60-percent-of-nvidias-binary-performance-year-on-year-10-percent-speed-bump-is-welcome-news-for-open-source-gamers",
+   "title": "Open-source Nouveau Linux driver reaches 60% of Nvidia's binary performance — year-on-year 10% speed bump is welcome news for open-source gamers.",
+   "site": "tomshardware.com",
+   "seen": "2026-12-31T13:20:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.nbcnews.com/world/north-america/new-year-eve-day-iran-war-ukraine-russia-ai-political-upheaval-trump-rcna617207",
+   "title": "World rings in 2027 after a year of new wars, political upheaval and AI threats",
+   "site": "nbcnews.com",
+   "seen": "2026-12-31T13:19:42.000Z",
+   "relevant": false
+  },
   {
    "url": "https://www.foxbusiness.com/economy/inflation-climbed-2026-iran-war-energy-shock-pushed-gas-prices-higher",
    "title": "Inflation climbed in 2026 as Iran war energy shock pushed gas prices higher",
@@ -285,6 +823,17 @@
    "relevant": false
   },
   {
+   "url": "https://www.nbcnews.com/business/markets/trump-copper-tariffs-oil-iran-markets-rcna617217",
+   "title": "Trump shocks markets with new copper tariffs, causing prices to surge",
+   "site": "nbcnews.com",
+   "seen": "2026-12-31T13:00:58.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "policy",
+   "reason_en": "New copper tariffs surprise markets and raise prices, likely a mild negative.",
+   "reason_no": "Nye kobbertollers overrasker markedet og øker priser, sannsynligvis mild negativ effekt."
+  },
+  {
    "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
    "title": "Copper prices surge as Trump puts 15% tariff on refined product",
    "site": "cnbc.com",
@@ -296,11 +845,40 @@
    "reason_no": "Kobberrally på grunn av toll; effekten på Nasdaq-100-selskaper er uklar."
   },
   {
+   "url": "https://www.tomshardware.com/tech-industry/data-centers/smuggling-operation-sets-fire-to-data-center-as-part-of-ploy-to-move-nvidia-ai-chips-into-china-chips-allegedly-sold-at-a-50-percent-markup-fire-erases-paper-trail",
+   "title": "Smuggling operation sets fire to data center as part of ploy to move Nvidia AI chips into China — chips allegedly sold at a 50% markup, fire erases paper trail",
+   "site": "tomshardware.com",
+   "seen": "2026-12-31T12:44:28.000Z",
+   "relevant": true,
+   "score": -1,
+   "driver": "policy",
+   "reason_en": "Alleged smuggling of Nvidia chips into China points to export-control risk.",
+   "reason_no": "Påstått smugling av Nvidia-brikker til Kina peker på risiko knyttet til eksportkontroll."
+  },
+  {
+   "url": "https://www.tomshardware.com/tech-industry/semiconductors/silver-smuggling-seizures-surge-7x-in-hong-kong-semiconductor-and-electronics-industries-drive-demand-for-precious-metal",
+   "title": "Silver smuggling seizures surge 7X in Hong Kong — semiconductor and electronics industries drive demand for precious metal",
+   "site": "tomshardware.com",
+   "seen": "2026-12-31T12:40:00.000Z",
+   "relevant": false
+  },
+  {
    "url": "https://www.rttnews.com/story.aspx?Id=3726239",
    "title": "Poland Inflation Rises To 3.2% In December",
    "site": "rttnews.com",
    "seen": "2026-12-31T12:32:00.000Z",
    "relevant": false
+  },
+  {
+   "url": "https://www.cnbc.com/2026/12/31/stocks-moving-the-most-today-live-updates.html",
+   "title": "Stocks making the biggest moves Thursday: Freeport-McMoRan, ConocoPhillips, United Airlines & more",
+   "site": "cnbc.com",
+   "seen": "2026-12-31T12:31:10.000Z",
+   "relevant": true,
+   "score": 0,
+   "driver": "stocks",
+   "reason_en": "Daily list of biggest movers; headline gives no clear index direction.",
+   "reason_no": "Daglig liste over største bevegelser; overskriften gir ingen klar retning for indeksen."
   },
   {
    "url": "https://www.rttnews.com/3726281/lilly-lly-highlights-zepbound-weight-loss-benefits-as-new-savings-offer-begins-stock-down.aspx",
@@ -319,6 +897,20 @@
    "driver": "stocks",
    "reason_en": "Google consent fine story; impact on the index unclear.",
    "reason_no": "Historie om Googles samtykkebot; effekten på indeksen er uklar."
+  },
+  {
+   "url": "https://www.tomshardware.com/pc-components/storage/micron-swaps-eight-year-old-2tb-sata-ssd-for-a-4tb-pcie-5-0-crucial-t710-worth-usd794-customer-endures-57-day-rma-ordeal-and-contacts-regulators-to-get-warranty-honored",
+   "title": "Micron swaps eight-year-old 2TB SATA SSD for a 4TB PCIe 5.0 Crucial T710 worth $794 — customer endures 57-day RMA ordeal and contacts regulators to get warranty honored",
+   "site": "tomshardware.com",
+   "seen": "2026-12-31T12:00:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.nbcnews.com/tech/tech-news/tech-predictions-2027-talking-ai-gadgets-chaos-rcna616995",
+   "title": "Tech predictions for 2027: More talking, more AI gadgets and more chaos",
+   "site": "nbcnews.com",
+   "seen": "2026-12-31T12:00:00.000Z",
+   "relevant": false
   },
   {
    "url": "https://www.businessinsider.com/elon-musk-stop-calling-ai-companies-labs-researcher-title-2026-12",
@@ -360,6 +952,13 @@
    "title": "Wall Street's last test of 2026",
    "site": "cnbc.com",
    "seen": "2026-12-31T11:22:00.000Z",
+   "relevant": false
+  },
+  {
+   "url": "https://www.nbcnews.com/politics/politics-news/new-state-laws-2027-target-ai-transgender-athletes-e-bikes-rcna616055",
+   "title": "New state laws in 2027 target AI, transgender athletes and e-bikes",
+   "site": "nbcnews.com",
+   "seen": "2026-12-31T11:00:00.000Z",
    "relevant": false
   },
   {
@@ -810,525 +1409,6 @@
    "site": "cnbc.com",
    "seen": "2026-12-30T19:51:00.000Z",
    "relevant": false
-  },
-  {
-   "url": "https://www.cbsnews.com/news/smugglers-nvidia-scheme-china-chips-lawsuit/",
-   "title": "Smugglers \"paid off\" Nvidia inspector in scheme to allow $2.5 billion worth of chips to reach China, lawsuit claims",
-   "site": "cbsnews.com",
-   "seen": "2026-12-30T19:47:00.000Z",
-   "relevant": true,
-   "score": -1,
-   "driver": "policy",
-   "reason_en": "Lawsuit over smuggled Nvidia chips to China; mildly negative for Nvidia.",
-   "reason_no": "Søksmål om smuglede Nvidia-brikker til Kina; litt negativt for Nvidia."
-  },
-  {
-   "url": "https://www.cnbc.com/investingclub/2026/12/30/elon-musk-disputes-a-new-york-times-article-thats-pressuring-spacex-stock.html",
-   "title": "Elon Musk disputes a New York Times article that's pressuring SpaceX stock",
-   "site": "cnbc.com",
-   "seen": "2026-12-30T19:38:30.000Z",
-   "relevant": true,
-   "score": -1,
-   "driver": "stocks",
-   "reason_en": "NYT article pressuring SpaceX stock; SpaceX is likely not an index member.",
-   "reason_no": "NYT-artikkel som presser SpaceX-aksjen; SpaceX er trolig ikke et indeksselskap."
-  },
-  {
-   "url": "https://www.businessinsider.com/tesla-anthropic-dispute-ai-agreement-elon-musk-spacex-nyt-report-2026-12",
-   "title": "Elon Musk says Tesla signed a 'long-term' AI agreement with Anthropic after a brief dispute",
-   "site": "businessinsider.com",
-   "seen": "2026-12-30T19:32:00.000Z",
-   "relevant": true,
-   "score": 1,
-   "driver": "stocks",
-   "reason_en": "Tesla signs long-term AI deal with Anthropic; modestly positive for Tesla.",
-   "reason_no": "Tesla inngår langsiktig KI-avtale med Anthropic; moderat positivt for Tesla."
-  },
-  {
-   "url": "https://seekingalpha.com/news/4687699-fomc-minutes-show-almost-all-but-not-all-officials-see-inflation-risks-tilted-to-upside",
-   "title": "FOMC minutes show 'almost all' —but not all — officials see inflation risks tilted to upside",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T19:26:02.000Z",
-   "relevant": true,
-   "score": -2,
-   "driver": "rates",
-   "reason_en": "FOMC minutes show upside inflation risks; clearly negative for equities.",
-   "reason_no": "FOMC-protokollen viser oppside-risiko for inflasjon; klart negativt for aksjer."
-  },
-  {
-   "url": "https://seekingalpha.com/article/4981150-thrown-out-with-the-sector-3-quant-strong-buy-stocks",
-   "title": "Thrown Out With The Sector: 3 Quant Strong Buy Stocks",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T19:22:20.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
-   "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
-   "site": "cnbc.com",
-   "seen": "2026-12-30T19:12:29.000Z",
-   "relevant": true,
-   "score": -2,
-   "driver": "rates",
-   "reason_en": "Fed minutes signal more rate hikes, with some open to bigger moves.",
-   "reason_no": "Fed-protokollen viser flere renteøkninger, og noen åpner for større trekk."
-  },
-  {
-   "url": "https://www.rttnews.com/3726148/huachen-ai-parking-announces-1-for-250-reverse-stock-split-shares-drop.aspx",
-   "title": "Huachen AI Parking Announces 1-For-250 Reverse Stock Split, Shares Drop",
-   "site": "rttnews.com",
-   "seen": "2026-12-30T19:02:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.rttnews.com/3726154/canadian-stocks-move-moderately-lower-after-early-move-to-the-upside.aspx",
-   "title": "Canadian Stocks Move Moderately Lower After Early Move To The Upside",
-   "site": "rttnews.com",
-   "seen": "2026-12-30T19:01:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.rttnews.com/3726157/gold-dips-as-u-s-dollar-strengthens-ahead-of-fed-minutes.aspx",
-   "title": "Gold Dips As U.S. Dollar Strengthens Ahead Of Fed Minutes",
-   "site": "rttnews.com",
-   "seen": "2026-12-30T19:01:00.000Z",
-   "relevant": true,
-   "score": -1,
-   "driver": "rates",
-   "reason_en": "Stronger dollar ahead of Fed minutes; mildly negative for risk assets.",
-   "reason_no": "Sterkere dollar før Fed-protokollen; svakt negativt for risikoaktiva."
-  },
-  {
-   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-is-destroying-the-job-market-in-the-uk-a-recruitment-firm-reports-a-near-80-drop-in-jobs-for-graduates-and-programming-roles-are-among-the-most-impacted",
-   "title": "AI is destroying the UK job market — recruitment firm reports a near 80% drop in jobs for graduates, and programming roles are among the most impacted",
-   "site": "tomshardware.com",
-   "seen": "2026-12-30T18:59:33.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://seekingalpha.com/article/4981146-spacex-a-2-trillion-losing-bet-on-the-ai-bubble",
-   "title": "SpaceX: A $2 Trillion Losing Bet On The AI Bubble",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T18:59:16.000Z",
-   "relevant": true,
-   "score": -1,
-   "driver": "stocks",
-   "reason_en": "Opinion calling SpaceX a losing AI bet; limited direct index impact.",
-   "reason_no": "Meningsartikkel som kaller SpaceX et tapende KI-veddemål; begrenset direkte effekt på indeksen."
-  },
-  {
-   "url": "https://seekingalpha.com/news/4687701-musk-says-he-not-anthropic-cut-off-spacex-tesla-access-to-ai-models",
-   "title": "Musk says he, not Anthropic, cut off SpaceX, Tesla access to AI models",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T18:50:24.000Z",
-   "relevant": true,
-   "score": 0,
-   "driver": "stocks",
-   "reason_en": "Musk claims he cut off AI model access; mixed, limited index impact.",
-   "reason_no": "Musk hevder han stengte KI-tilgang; blandet, begrenset effekt på indeksen."
-  },
-  {
-   "url": "https://seekingalpha.com/news/4687702-qualys-adds-6-percent-amid-cybersecurity-stock-rally-after-reported-google-breach",
-   "title": "Qualys adds 6% amid cybersecurity stock rally after reported Google breach",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T18:49:28.000Z",
-   "relevant": true,
-   "score": 1,
-   "driver": "stocks",
-   "reason_en": "Cybersecurity stocks rally after reported Google breach; small index lift.",
-   "reason_no": "Cybersikkerhetsaksjer stiger etter rapportert Google-brudd; liten løft for indeksen."
-  },
-  {
-   "url": "https://www.cnbc.com/quotes/DJT",
-   "title": "Check out Trump Media & Technology Group Corp.'s stock price (DJT) in real time",
-   "site": "cnbc.com",
-   "seen": "2026-12-30T18:46:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://seekingalpha.com/news/4687700-how-frontier-became-2026s-highest-flying-airline-stock",
-   "title": "How Frontier became 2026's highest-flying airline stock",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T18:43:06.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://seekingalpha.com/article/4981141-very-undervalued-bread-financial-preferred-stocks-offer-12-plus-percent-yields",
-   "title": "Very Undervalued Bread Financial Preferred Stocks Offer 12+% Yields",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T18:34:53.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.businessinsider.com/alexandr-wangs-r-word-ai-remarks-critics-defenders-debate-2026-12",
-   "title": "Meta AI chief Alexandr Wang’s provocative remarks set off an online firestorm",
-   "site": "businessinsider.com",
-   "seen": "2026-12-30T18:32:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.rttnews.com/3726143/u-s-stocks-moving-mostly-lower-ahead-of-fed-minutes.aspx",
-   "title": "U.S. Stocks Moving Mostly Lower Ahead Of Fed Minutes",
-   "site": "rttnews.com",
-   "seen": "2026-12-30T18:32:00.000Z",
-   "relevant": true,
-   "score": -1,
-   "driver": "rates",
-   "reason_en": "US stocks mostly lower ahead of Fed minutes release.",
-   "reason_no": "US-aksjer lavere stort sett før publisering av Fed-protokollen."
-  },
-  {
-   "url": "https://seekingalpha.com/news/4687696-commvault-climbs-6-percent-amid-cybersecurity-stocks-advance-after-google-ai-code-breach",
-   "title": "Commvault climbs 6% amid cybersecurity stocks’ advance after Google AI-code breach",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T18:23:09.000Z",
-   "relevant": true,
-   "score": 1,
-   "driver": "stocks",
-   "reason_en": "Cybersecurity stocks advance after Google AI-code breach; small index lift.",
-   "reason_no": "Cybersikkerhetsaksjer stiger etter Google-brudd i KI-kode; liten løft for indeksen."
-  },
-  {
-   "url": "https://www.cnbc.com/make-it/2026/12/30/gen-z-college-career-fairs.html",
-   "title": "In-person career fairs in the age of AI: Why college kids will wait hours to talk to a human",
-   "site": "cnbc.com",
-   "seen": "2026-12-30T18:14:38.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.cnbc.com/2026/12/30/the-market-is-shifting-away-from-growth-stocks-heres-what-to-watch-in-2027.html",
-   "title": "The market is shifting away from growth stocks. Here's what to watch in 2027",
-   "site": "cnbc.com",
-   "seen": "2026-12-30T18:00:01.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.rttnews.com/story.aspx?Id=3726092",
-   "title": "Slovenia Inflation Eases To 9-month Low",
-   "site": "rttnews.com",
-   "seen": "2026-12-30T17:46:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.rttnews.com/story.aspx?Id=3726126",
-   "title": "Portugal Inflation Eases To 3.0%",
-   "site": "rttnews.com",
-   "seen": "2026-12-30T17:46:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.tomshardware.com/tech-industry/policy/chinese-chip-smuggler-builds-legitimate-data-center-business-while-selling-usd400-million-worth-of-banned-b200-chips-increasingly-common-scheme-gives-front-companies-financing-and-political-backing-to-buy-substantial-quantity-of-ai-chips",
-   "title": "Chinese chip smuggler builds legitimate data center business while selling $400 million worth of banned B200 chips — increasingly common scheme gives front companies financing and political backing to buy substantial quantity of AI chips",
-   "site": "tomshardware.com",
-   "seen": "2026-12-30T17:45:00.000Z",
-   "relevant": true,
-   "score": -1,
-   "driver": "policy",
-   "reason_en": "Chip smuggling scheme to China; mildly negative for AI chip makers.",
-   "reason_no": "Smuglingsopplegg med brikker til Kina; litt negativt for KI-brikkeprodusenter."
-  },
-  {
-   "url": "https://seekingalpha.com/news/4687663-midday-need-to-know-oracle-secures-financing-for-ai-chips-apple-agrees-to-price-hike-for-samsung-more",
-   "title": "Midday Need to Know: Oracle secures financing for AI chips, Apple agrees to price hike for Samsung & more",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T17:39:18.000Z",
-   "relevant": true,
-   "score": 1,
-   "driver": "stocks",
-   "reason_en": "Oracle secures financing for AI chips; mildly positive for tech sentiment.",
-   "reason_no": "Oracle sikrer finansiering til KI-brikker; litt positivt for teknologisentimentet."
-  },
-  {
-   "url": "https://seekingalpha.com/news/4687661-micron-set-for-eighth-consecutive-session-of-losses-as-shares-extend-decline",
-   "title": "Micron set for eighth consecutive session of losses as shares extend decline",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T17:35:08.000Z",
-   "relevant": true,
-   "score": -1,
-   "driver": "stocks",
-   "reason_en": "Micron extends losing streak; negative for a semiconductor index member.",
-   "reason_no": "Micron forlenger tapsrekken; negativt for et halvlederselskap i indeksen."
-  },
-  {
-   "url": "https://www.rttnews.com/3726124/20-20-biolabs-aidx-reports-q4-orders-exceeding-1-mln-up-more-than-150-stock-up.aspx",
-   "title": "20/20 Biolabs (AIDX) Reports Q4 Orders Exceeding $1 Mln, Up More Than 150%; Stock Up",
-   "site": "rttnews.com",
-   "seen": "2026-12-30T17:31:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.rttnews.com/3726116/60-degrees-sxtp-seeks-fda-guidance-on-tafenoquine-for-canine-babesiosis-stock-down.aspx",
-   "title": "60 Degrees (SXTP) Seeks FDA Guidance On Tafenoquine For Canine Babesiosis; Stock Down",
-   "site": "rttnews.com",
-   "seen": "2026-12-30T17:31:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
-   "title": "Google says the Gemini hack was material. It hasn’t said why",
-   "site": "cnbc.com",
-   "seen": "2026-12-30T17:20:35.000Z",
-   "relevant": true,
-   "score": -1,
-   "driver": "stocks",
-   "reason_en": "Google Gemini hack deemed material; impact on Alphabet unclear.",
-   "reason_no": "Google sier Gemini-hacket var vesentlig; effekten på Alphabet er uklar."
-  },
-  {
-   "url": "https://www.rttnews.com/story.aspx?Id=3726109",
-   "title": "Extended Slump In Oil Prices May Lead To Initial Strength On Wall Street",
-   "site": "rttnews.com",
-   "seen": "2026-12-30T17:16:00.000Z",
-   "relevant": true,
-   "score": 1,
-   "driver": "economy",
-   "reason_en": "Oil price slump may lift Wall Street early, per headline.",
-   "reason_no": "Fall i oljeprisen kan gi tidlig styrke på Wall Street, ifølge overskriften."
-  },
-  {
-   "url": "https://fortune.com/2026/12/30/code-for-powerful-google-gemini-ai-models-stolen-in-christmas-cyberattack/",
-   "title": "'Code\" for Google's Gemini 4 Carbon and Gemini 4 Hydrogen stolen in Christmas cyberattack",
-   "site": "fortune.com",
-   "seen": "2026-12-30T17:01:00.000Z",
-   "relevant": true,
-   "score": -1,
-   "driver": "stocks",
-   "reason_en": "Google Gemini code stolen in cyberattack; possible negative for Alphabet.",
-   "reason_no": "Kode til Googles Gemini stjålet i dataangrep; mulig negativt for Alphabet."
-  },
-  {
-   "url": "https://fortune.com/2026/12/30/alexandr-wang-meta-apology-humans-so-stupid-leaked-audio/",
-   "title": "‘Humans are so stupid’: Meta’s AI chief Alexandr Wang apologizes as the industry’s trust problem grows",
-   "site": "fortune.com",
-   "seen": "2026-12-30T17:01:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.businessinsider.com/stocks-flashed-death-cross-signal-what-it-means-ai-tech-2026-12",
-   "title": "The S&P 500 just flashed a dreaded 'death cross' signal. Here's what that means.",
-   "site": "businessinsider.com",
-   "seen": "2026-12-30T16:47:00.000Z",
-   "relevant": true,
-   "score": -1,
-   "driver": "stocks",
-   "reason_en": "S&P 500 death cross signal suggests technical weakness.",
-   "reason_no": "Død kors-signal i S&P 500 antyder teknisk svakhet."
-  },
-  {
-   "url": "https://www.businessinsider.com/alexandr-wang-scale-ai-meta-zuckerberg-mit-dropout-net-worth-2025-6",
-   "title": "6 things to know about Alexandr Wang, Meta's chief AI officer",
-   "site": "businessinsider.com",
-   "seen": "2026-12-30T16:46:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://finance.yahoo.com/economy/policy/article/power-shift-on-capitol-hill-next-year-provides-insulation-around-fed-independence-110000954.html",
-   "title": "Power shift on Capitol Hill next year provides insulation around Fed independence",
-   "site": "finance.yahoo.com",
-   "seen": "2026-12-30T16:46:00.000Z",
-   "relevant": true,
-   "score": 0,
-   "driver": "policy",
-   "reason_en": "Congressional shift may support Fed independence; effect unclear.",
-   "reason_no": "Maktskifte i Kongressen kan styrke Fed-uavhengighet; effekten er uklar."
-  },
-  {
-   "url": "https://www.businessinsider.com/microsoft-developer-done-software-ai-2026-12",
-   "title": "Microsoft developer is 'done with software' thanks to AI",
-   "site": "businessinsider.com",
-   "seen": "2026-12-30T16:46:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://seekingalpha.com/news/4687601-anthropic-cuts-off-spacex-tesla-access-to-ai-models-over-alleged-misuse-report",
-   "title": "SpaceX, Tesla employee cut off from Anthropic AI models over Grok training: report",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T16:40:54.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://seekingalpha.com/news/4687627-ondas-sunrun-lead-heavily-shorted-stocks-as-january-bounce-comes-into-focus",
-   "title": "Ondas, Sunrun lead heavily shorted stocks as January bounce comes into focus",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T16:39:12.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.nbcnews.com/tech/tech-news/meta-ai-chief-apologizes-r-word-alexandr-wang-humans-stupid-rcna617047",
-   "title": "Meta’s AI chief apologizes for using a slur and calling humans ‘stupid’",
-   "site": "nbcnews.com",
-   "seen": "2026-12-30T16:34:17.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://seekingalpha.com/news/4687600-intercontinental-exchange-plans-to-offer-futures-on-jobs-inflation-data",
-   "title": "Intercontinental Exchange plans to offer futures on jobs, inflation data",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T16:27:38.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://finance.yahoo.com/portfolios",
-   "title": "Stock Portfolio Management & Tracker - Yahoo Finance",
-   "site": "finance.yahoo.com",
-   "seen": "2026-12-30T16:16:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://abcnews.com/Technology/wireStory/meta-ai-chief-apologizes-language-including-slur-private-139262111",
-   "title": "Meta AI chief apologizes for language including slur he used at a private event",
-   "site": "abcnews.com",
-   "seen": "2026-12-30T16:16:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://seekingalpha.com/news/4687727-nrg-energy-to-build-32b-texas-gas-plant-for-ai-hyperscaler-data-center",
-   "title": "NRG Energy to build $3.2B Texas gas plant for AI hyperscaler data center",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T16:11:52.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.rttnews.com/3726134/biofrontera-bfri-enters-private-placement-worth-7-mln-to-reduce-debt-stock-up.aspx",
-   "title": "Biofrontera (BFRI) Enters Private Placement Worth $7 Mln To Reduce Debt; Stock Up",
-   "site": "rttnews.com",
-   "seen": "2026-12-30T16:02:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.rttnews.com/3726107/u-s-stocks-may-move-back-to-the-upside-in-early-trading.aspx",
-   "title": "U.S. Stocks May Move Back To The Upside In Early Trading",
-   "site": "rttnews.com",
-   "seen": "2026-12-30T16:02:00.000Z",
-   "relevant": true,
-   "score": 0,
-   "driver": "economy",
-   "reason_en": "Pre-market outlook for US stocks; direction unclear.",
-   "reason_no": "Forhåndsoversikt for US-aksjer; retningen er uklar."
-  },
-  {
-   "url": "https://www.rttnews.com/3726115/our-bond-announces-2-75-mln-private-placement-deal-1-for-14-reverse-stock-split.aspx",
-   "title": "Our Bond Announces $2.75 Mln Private Placement Deal, 1-For-14 Reverse Stock Split",
-   "site": "rttnews.com",
-   "seen": "2026-12-30T16:02:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.theguardian.com/technology/2026/dec/30/ai-wrap-2026",
-   "title": "Trump as Christ and a robot kicking a child: seven dumb AI moments in 2026",
-   "site": "theguardian.com",
-   "seen": "2026-12-30T16:00:26.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://seekingalpha.com/news/4687599-cloudflare-climbs-7-percent-amid-cybersecurity-stock-gains-and-a-52-week-high",
-   "title": "Cloudflare climbs 7% amid cybersecurity stock gains and a 52-week high",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T15:45:04.000Z",
-   "relevant": true,
-   "score": 1,
-   "driver": "stocks",
-   "reason_en": "Cloudflare up 7% on cybersecurity gains; modest Nasdaq-100 positive.",
-   "reason_no": "Cloudflare opp 7 % på cybersikkerhetsgevinster; svakt positivt for Nasdaq-100."
-  },
-  {
-   "url": "https://www.cnbc.com/2026/12/30/tom-lee-fed-outlook-sp-500-2027.html",
-   "title": "Fundstrat’s Tom Lee says the Fed could be less hawkish than Wall Street thinks in 2027, boosting stocks",
-   "site": "cnbc.com",
-   "seen": "2026-12-30T15:35:36.000Z",
-   "relevant": true,
-   "score": 1,
-   "driver": "rates",
-   "reason_en": "Less hawkish Fed in 2027 could boost stocks, per analyst view.",
-   "reason_no": "Mindre hauk-aktig Fed i 2027 kan løfte aksjer, ifølge analytiker."
-  },
-  {
-   "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
-   "title": "How to get the AI pop-ups in your Google Docs to go away",
-   "site": "techcrunch.com",
-   "seen": "2026-12-30T15:27:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-researcher-claims-to-have-completely-solved-the-kv-cache-problem-with-10x-savings-lastkvs-memory-cut-is-conditionally-valid-but-the-post-follows-a-trend-of-hype",
-   "title": "AI researcher claims to have ‘completely solved’ the KV cache problem with 10x savings — LastKV’s memory cut is conditionally valid, but the post follows a trend of hype",
-   "site": "tomshardware.com",
-   "seen": "2026-12-30T15:08:53.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.cnbc.com/2026/12/30/2027-commercial-real-estate-outlook-for-investors.html",
-   "title": "Where investors see opportunity in commercial real estate in 2027",
-   "site": "cnbc.com",
-   "seen": "2026-12-30T14:46:16.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.businessinsider.com/4-key-bets-creator-economy-investors-piled-7-billion-into-2026-12",
-   "title": "4 key bets creator economy investors piled $7 billion into",
-   "site": "businessinsider.com",
-   "seen": "2026-12-30T14:46:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://seekingalpha.com/article/4981093-nvidia-why-i-just-doubled-my-position-before-2027",
-   "title": "Nvidia: Why I Just Doubled My Position Before 2027",
-   "site": "seekingalpha.com",
-   "seen": "2026-12-30T14:43:55.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.businessinsider.com/category/ai-insider",
-   "title": "AI Insider: Following the money, work, and power reshaped by AI",
-   "site": "businessinsider.com",
-   "seen": "2026-12-30T14:17:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://www.cnbc.com/investingclub/2026/12/30/our-top-10-things-to-watch-in-the-stock-market-wednesday.html",
-   "title": "Our top 10 things to watch in the stock market Wednesday",
-   "site": "cnbc.com",
-   "seen": "2026-12-30T14:10:01.000Z",
-   "relevant": true,
-   "score": 0,
-   "driver": "economy",
-   "reason_en": "Preview list of market watch items; no specific outcome.",
-   "reason_no": "Forhåndsliste over markedssaker; ingen spesifikt utfall."
-  },
-  {
-   "url": "https://www.theguardian.com/australia-news/2026/dec/31/australias-arts-sector-sounds-alarm-on-ai-copyright-plans-after-invite-only-government-briefing",
-   "title": "Australia’s arts sector sounds alarm on AI copyright plans after invite-only government briefing",
-   "site": "theguardian.com",
-   "seen": "2026-12-30T14:00:25.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://fortune.com/2026/12/30/ai-news-assistants-daily-me-licensing-deals-publishers/",
-   "title": "AI finally built the Daily Me, but only from news tech companies chose to pay for",
-   "site": "fortune.com",
-   "seen": "2026-12-30T13:46:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://fortune.com/tag/ai-agents/",
-   "title": "AI agents | Articles, Insights & Updates",
-   "site": "fortune.com",
-   "seen": "2026-12-30T13:46:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://fortune.com/article/ai-invisible-shelf-upend-retail-cmo-sharpie-yankee-candle-marketing-playbook/",
-   "title": "The CMO behind Sharpie and Yankee Candle is rewriting his marketing playbook to win AI’s ‘invisible shelf’",
-   "site": "fortune.com",
-   "seen": "2026-12-30T13:46:00.000Z",
-   "relevant": false
-  },
-  {
-   "url": "https://fortune.com/2026/12/30/employers-plan-more-entry-level-hiring-in-2027-gen-z-jobs-nace-report/",
-   "title": "Good news Gen Z: One-third of employers plan to hire more entry-level talent in 2027—and only 1% are planning to replace jobs with AI",
-   "site": "fortune.com",
-   "seen": "2026-12-30T13:46:00.000Z",
-   "relevant": false
   }
  ],
  "history": [
@@ -1413,6 +1493,13 @@
    "t": "2026-12-31T13:42:55.121Z",
    "score": -16,
    "count": 32,
+   "model": "claude-haiku-5-5",
+   "method": 2
+  },
+  {
+   "t": "2026-12-31T19:48:52.013Z",
+   "score": -26,
+   "count": 42,
    "model": "claude-haiku-5-5",
    "method": 2
   }
